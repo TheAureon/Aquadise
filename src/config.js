@@ -565,6 +565,23 @@ AQ.TUNING = {
       glow: { dark: 0.78, darkCol: [4, 4, 14], glowAll: true, windowGlow: '#c0a0ff' }           // deep dark: glowing creatures and decor shine
     }
   },
+  // Creature songs (src/creaturesongs.js): in a tank, the creatures hum their family's motif over ATARAXIA.
+  // A motif: an instrument, its steps (chord tones counted up from where the species starts: 0, 1, 2...),
+  // a beat (seconds), how long each note rings, how strong, and an octave shift.
+  creatureSongs: {
+    enabled: true,
+    everySeconds: [14, 26],   // between motifs with one kind of creature (more kinds: more often, by the square root)
+    level: 0.5,               // how loud the motifs are overall (they're on the ATARAXIA layer, under everything)
+    families: {
+      fish:        { inst: 'marimba', steps: [0, 1, 2],       beat: 0.18, len: 0.5, vel: 0.4,  octave: 1 },
+      crustacean:  { inst: 'harp',    steps: [2, 0, 2, 1],    beat: 0.16, len: 0.7, vel: 0.38, octave: 0 },
+      cephalopod:  { inst: 'glass',   steps: [0, 2, 1, 3],    beat: 0.45, len: 1.4, vel: 0.32, octave: 1 },
+      gastropod:   { inst: 'glass',   steps: [1, 0],          beat: 0.6,  len: 1.6, vel: 0.28, octave: 1 },
+      amphibian:   { inst: 'chip',    steps: [1, 2, 1],       beat: 0.14, len: 0.3, vel: 0.26, octave: 1 },
+      reptile:     { inst: 'bell',    steps: [0, 0, 2],       beat: 0.5,  len: 1.6, vel: 0.3,  octave: 0 },
+      mammal:      { inst: 'piano',   steps: [0, 2, 3, 2],    beat: 0.3,  len: 1.2, vel: 0.34, octave: 0 }
+    }
+  },
   // The family tree (src/family.js; the log: a species' entry page > FAMILY TREE)
   family: { keep: 40, rows: 4 },   // births remembered per species; generations shown at once (the newest)
   // The café & gift shop (src/cafe.js; where it is: AQ.data.station.cafe)

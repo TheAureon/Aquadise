@@ -72,6 +72,7 @@ AQ.Music = (function () {
     X().setMood(mood(game, M.current || want));
     X().tick();
     AQ.Delta.update(dt, game);
+    if (AQ.CreatureSongs) AQ.CreatureSongs.update(dt, game);       // the creatures in a tank hum their motifs
     M.layers(M.stingUntil && A.ctx.currentTime >= M.stingUntil - 0.05 ? 2.5 : 2);
     // menus: the music steps back
     const st = game.state;

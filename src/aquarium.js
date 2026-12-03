@@ -1381,6 +1381,7 @@ AQ.Aquarium = (function () {
     g.fillStyle = 'rgba(230,250,255,0.8)';
     A.bubbles.forEach((b) => g.fillRect(Math.round(b.x), Math.round(b.y), 1, 1));
     if (icons) AQ.FX.draw(g);                       // hearts, sparkles, crumbs
+    if (icons && AQ.CreatureSongs) AQ.CreatureSongs.draw(g);       // little notes over a creature humming its motif
     drawParticles(g, st.particles);
     if (st.dark > 0) drawDarkness(g, st, tank);
     if (st.glow) {                                  // a faint glow welling up from the middle of the tank (Starfall)

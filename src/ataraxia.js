@@ -119,6 +119,7 @@ AQ.Ataraxia = (function make() {
   };
   // the place's version heard right now (for tests): its id, and what depth / night it is coloured by
   X.make = make;
+  X.chordNotes = () => (X.p ? chordOf(X.p, X.chord) : null);      // the chord playing now (creature songs fit it)
   X.state = () => ({ place: X.place, chord: X.chord, mood: Object.assign({}, X.mood), feel: X.p ? feel() : null });
 
   return X;

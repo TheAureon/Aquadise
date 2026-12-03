@@ -1049,6 +1049,12 @@ before that), and pauses while the tab is hidden.
   built-in song (frequency, toast, jukebox, Sound Test), loudness-matched to them
   (`delta.fileLoudness`). Opened from disk, run `node tools/embed-music.js` first; the one-file
   build does it for you.
+- **Creature songs** (`src/creaturesongs.js`, `AQ.TUNING.creatureSongs`): every family of creature hums a
+  tiny motif (fish a quick rising marimba figure, crabs a plucked harp, squid and jellies a slow glass
+  phrase, snails two soft glass notes, frogs a chiptune chirp, reptiles a low bell, mammals a few piano
+  notes). In a tank, the creatures you keep add their motifs to ATARAXIA now and then, softly, built from
+  the chord it's playing so they always fit; the more kinds live there, the more often one sings, and a
+  tiny note rises over it. Quiet with ATARAXIA off, during a DELTA song, in photo mode and in the nursery.
 - **The music mixer and instruments** (`src/musicmix.js`, `src/instruments.js`): all synthesized.
   A felt piano, bells, glass, harp, marimba, warm / glassy / airy pads, a sub bass, a soft chiptune
   voice and hushed percussion, with small human touches (timing, velocity, slow pitch drift). The
@@ -1155,6 +1161,7 @@ src/nudges.js         friendly nudges: noticing a stuck player (net spam, no cat
 src/guide.js          the GUIDE: a paged field-guide book (title, pause menu, help-line key)
 src/savefile.js       SAVE & BACKUP: backing up (file, one file, save code), restoring (checks + confirm), erasing, reminders, the save-recovery choice
 src/starfall.js       falling stars + meteor showers: nightly plan, landings, light columns, map/HUD marks
+src/creaturesongs.js  creature songs: each family's motif, sung over a tank's ATARAXIA
 src/family.js         the family tree: birth records, generations, rare colours passed down, the tree
 src/cafe.js           the station's café & gift shop: posters, plushies, decor, the counter
 src/album.js          the photo album: kept photos, the log's PHOTOS tab, covers, its own backup

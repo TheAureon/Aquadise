@@ -141,7 +141,7 @@ down, nursery graduates.
 
 ## F. Sound extras
 
-**F1. Creature songs.** Each family hums a tiny motif. In a tank, the creatures you keep add their motifs to
+**F1. Creature songs.** *(Done.)* Each family hums a tiny motif. In a tank, the creatures you keep add their motifs to
 that tank's Ataraxia, softly, so a full tank sings a little.
 
 **F2. The nursery lullaby.** A soft lullaby (written like the Delta songs) plays in the nursery when babies
