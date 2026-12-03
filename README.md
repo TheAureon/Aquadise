@@ -141,6 +141,13 @@ straight from disk (file://) the sprites load from `assets/sprites-embedded.js` 
 `tools/gen-placeholders.js`, or run `node tools/embed-sprites.js` after replacing art), because
 browsers won't let a page save pictures made from file:// images.
 
+**The family tree** (`src/family.js`): every baby born in your tanks is recorded with its parents
+(older saves start recording from now on). In the log, a species' entry page has FAMILY TREE (or **F**):
+each generation as a row of little portraits (♂ / ♀, rare colours ✦; wild-caught parents are generation
+0), lines joining each baby to its parents, and a summary (generations, babies bred, rare colours,
+graduates). Rare colours run in families: a baby with a rare-coloured parent is a rare colour 25% of the
+time (`breeding.variantFromParent`) instead of 4%. Badge: FAMILY LINE (generation 2 / 3 / 5).
+
 **The café & gift shop** (`src/cafe.js`, `AQ.data.station.cafe`): a small room on the station's third
 floor, where the two empty tank slots were. Your latest three album photos hang on the wall as posters, a
 plushie of every kind of creature you've bred sits on the gift-shop shelves, and a few of your unlocked
@@ -1148,6 +1155,7 @@ src/nudges.js         friendly nudges: noticing a stuck player (net spam, no cat
 src/guide.js          the GUIDE: a paged field-guide book (title, pause menu, help-line key)
 src/savefile.js       SAVE & BACKUP: backing up (file, one file, save code), restoring (checks + confirm), erasing, reminders, the save-recovery choice
 src/starfall.js       falling stars + meteor showers: nightly plan, landings, light columns, map/HUD marks
+src/family.js         the family tree: birth records, generations, rare colours passed down, the tree
 src/cafe.js           the station's café & gift shop: posters, plushies, decor, the counter
 src/album.js          the photo album: kept photos, the log's PHOTOS tab, covers, its own backup
 src/friends.js        creature friendships: calm visits, friends following, gifts, hearts

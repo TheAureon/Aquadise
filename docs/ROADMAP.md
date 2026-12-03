@@ -136,7 +136,7 @@ moonlight, glow. The windows in the station show it too.
 **E3. The café / gift shop.** *(Done.)* A new small room in the station, decorated with things you've unlocked,
 plushies of creatures you've bred, posters of your photos. Purely to walk through and enjoy.
 
-**E4. The family tree.** The log shows each species' generations: who bred whom, colour variants passed
+**E4. The family tree.** *(Done.)* The log shows each species' generations: who bred whom, colour variants passed
 down, nursery graduates.
 
 ## F. Sound extras

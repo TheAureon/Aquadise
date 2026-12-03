@@ -565,6 +565,8 @@ AQ.TUNING = {
       glow: { dark: 0.78, darkCol: [4, 4, 14], glowAll: true, windowGlow: '#c0a0ff' }           // deep dark: glowing creatures and decor shine
     }
   },
+  // The family tree (src/family.js; the log: a species' entry page > FAMILY TREE)
+  family: { keep: 40, rows: 4 },   // births remembered per species; generations shown at once (the newest)
   // The café & gift shop (src/cafe.js; where it is: AQ.data.station.cafe)
   cafe: { lines: 8 },         // how many different things the counter says (cafe.order.1 .. n, in turn)
   // The photo album (src/album.js): tank photos kept in the game (the log's PHOTOS tab), apart from the save.
@@ -654,6 +656,7 @@ AQ.TUNING = {
     cooldownMinutes: 20,      // real minutes a tank rests after a new arrival
     growMinutes: 30,          // real minutes for a baby to grow up
     variantChance: 0.04,      // chance a newborn is a rare colour variant (bred babies only, never wild)
+    variantFromParent: 0.25,  // ...and when one of its parents is a rare colour (src/family.js): rare colours run in families
     checkSeconds: 5,          // how often all tanks are checked (cheap; runs anywhere in the game)
     spring: { start: 1.8, cooldown: 0.5 }   // spring (src/seasons.js): courting starts this many times as often, and
                               // tanks rest this share as long between babies: more babies in spring

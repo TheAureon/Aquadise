@@ -91,12 +91,13 @@ AQ.Breeding = (function () {
     else if (AQ.HUD) AQ.HUD.toast(text, col, life);
   }
   // a new baby, straight into the nursery (keeps species, sex, rare colour and birth time)
-  function arrive(id, from, now) {
+  function arrive(id, from, now, par) {
     const d = defOf(id), e = { uid: AQ.U.uid(), id, bornAt: now, from };
     const sex = AQ.Sex.random(d);
     if (sex) e.sex = sex;
-    const rare = Math.random() < cfg().variantChance;           // a rare colour variant (only ever bred)
+    const rare = Math.random() < (AQ.Family ? AQ.Family.rareChance(par) : cfg().variantChance);   // a rare colour variant (only ever bred; likelier from a rare parent)
     if (rare) { e.variant = true; AQ.Sex.logOf(id).variant = true; }
+    if (AQ.Family) AQ.Family.record(id, e, par, now);              // the family tree (the log)
     nursery().tank().creatures.push(e);
     AQ.Sex.logOf(id).bred = true;
     if (AQ.Badges) { AQ.Badges.add('births'); AQ.Badges.event('baby'); }
@@ -139,7 +140,7 @@ AQ.Breeding = (function () {
     const nt = N.tank();
     for (let i = (nt.eggs || []).length - 1; i >= 0; i--) {
       const egg = nt.eggs[i];
-      if (now - egg.laidAt >= B.ms('egg')) { nt.eggs.splice(i, 1); arrive(egg.id, egg.from, now); changed = true; }
+      if (now - egg.laidAt >= B.ms('egg')) { nt.eggs.splice(i, 1); arrive(egg.id, egg.from, now, egg.par); changed = true; }
     }
     for (const id in tanks) {
       if (id === nid) continue;                                     // nothing courts in the nursery
@@ -173,13 +174,13 @@ AQ.Breeding = (function () {
       }
       tank.court.progress += elapsed;
       if (tank.court.progress >= B.ms('court')) {
-        const sp = tank.court.id, d = defOf(sp), parents = [tank.court.a, tank.court.b];
+        const sp = tank.court.id, d = defOf(sp), parents = [tank.court.a, tank.court.b], par = AQ.Family ? AQ.Family.parents(sp, parents[0], parents[1]) : null;
         tank.court = null; tank.lastBirth = now; changed = true;
         if (d && B.laysEggs(d)) {
-          (nt.eggs = nt.eggs || []).push({ uid: AQ.U.uid(), id: sp, laidAt: now, x: 30 + Math.floor(Math.random() * 260), from: id });
+          (nt.eggs = nt.eggs || []).push(Object.assign({ uid: AQ.U.uid(), id: sp, laidAt: now, x: 30 + Math.floor(Math.random() * 260), from: id }, par ? { par } : {}));
           AQ.Sex.logOf(sp);
           announce(AQ.t('breed.egg', { name: d.name }));
-        } else arrive(sp, id, now);
+        } else arrive(sp, id, now, par);
         if (AQ.Aquarium && AQ.Aquarium.sparkleParents) AQ.Aquarium.sparkleParents(id, parents);   // only if you're looking at their tank
       }
     }

@@ -191,6 +191,7 @@ AQ.LogUI = (function () {
     if (L.entry) {                                                    // entry page: browse the biome's species
       ui.push({ id: 'eprev', x: 268, y: 20, w: 10, h: 10, label: '<' });
       ui.push({ id: 'enext', x: 302, y: 20, w: 10, h: 10, label: '>' });
+      if (AQ.Family && AQ.Family.has(L.entry.id)) ui.push({ id: 'efamily', x: 8, y: 154, w: 76, h: 10, label: AQ.t('log.familyBtn') });   // its family tree
       return ui;
     }
     if (L.tab === 'species') {
@@ -249,9 +250,14 @@ AQ.LogUI = (function () {
       if (Math.abs(L[to] - L[cur]) < 0.4) L[cur] = L[to];
     }
     L.ui = layout();
+    if (L.family) {                                                   // a family tree: any key or click closes it
+      if (I.wasPressed('Escape', 'Enter', 'Space', 'Backspace', 'KeyF') || m.pressed[0]) { L.family = null; AQ.Audio.play('page_turn'); }
+      return;
+    }
     if (L.entry) {                                                    // a species' full entry page
       L.hover = L.ui.find((r) => m.x >= r.x && m.y >= r.y && m.x < r.x + r.w && m.y < r.y + r.h);
       const h = m.pressed[0] && L.hover;
+      if ((h && h.id === 'efamily') || (I.wasPressed('KeyF') && AQ.Family && AQ.Family.has(L.entry.id))) { L.family = L.entry; AQ.Audio.play('page_turn'); return; }
       if (I.wasPressed('ArrowLeft', 'KeyA', 'KeyQ') || (h && h.id === 'eprev')) stepEntry(-1);
       else if (I.wasPressed('ArrowRight', 'KeyD', 'KeyE') || (h && h.id === 'enext')) stepEntry(1);
       else if (I.wasPressed('Escape', 'Enter', 'Space', 'Backspace') || m.pressed[0]) { L.entry = null; AQ.Audio.play('page_turn'); }
@@ -393,6 +399,7 @@ AQ.LogUI = (function () {
 
   // ---------------------------------------------------------------- draw
   L.draw = function (g) {
+    if (L.family && AQ.Family) { AQ.Family.draw(g, L.family, C); return; }   // a species' family tree
     g.fillStyle = C.bg; g.fillRect(0, 0, 320, 180);
     // header bar: title, tabs, bottles found, close
     g.fillStyle = C.bar; g.fillRect(0, 0, 320, 14); g.fillStyle = C.line; g.fillRect(0, 14, 320, 1);
@@ -688,7 +695,7 @@ AQ.LogUI = (function () {
     const X = 92, W = 312 - X;
     F().draw(g, has ? d.name.toUpperCase() : AQ.t('log.unknown'), X, 21, has ? C.title : C.dim);
     F().draw(g, AQ.t('log.kindAndPlace', { kind: catLabel(d.category).toUpperCase(), place: biome.toUpperCase() }), X, 30, C.info);
-    for (const r of L.ui) if (r.id === 'eprev' || r.id === 'enext') AQ.Aquarium.button(g, r, L.hover === r);
+    for (const r of L.ui) if (r.id === 'eprev' || r.id === 'enext' || r.id === 'efamily') AQ.Aquarium.button(g, r, L.hover === r);
     F().draw(g, `${L.sel + 1}/${list.length}`, 290, 22, C.dim, { align: 'center', shadow: false });
     const tl = wrap(AQ.t('log.tipLine', { hint: d.hint || '' }), Math.floor(W / 4));
     tl.slice(0, 3).forEach((l, i) => F().draw(g, l, X, 40 + i * 7, C.text));
