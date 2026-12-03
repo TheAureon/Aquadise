@@ -141,6 +141,12 @@ straight from disk (file://) the sprites load from `assets/sprites-embedded.js` 
 `tools/gen-placeholders.js`, or run `node tools/embed-sprites.js` after replacing art), because
 browsers won't let a page save pictures made from file:// images.
 
+**The café & gift shop** (`src/cafe.js`, `AQ.data.station.cafe`): a small room on the station's third
+floor, where the two empty tank slots were. Your latest three album photos hang on the wall as posters, a
+plushie of every kind of creature you've bred sits on the gift-shop shelves, and a few of your unlocked
+decorations are dotted about. Stand at the counter and press the interact key for a drink (a little
+line each time). Purely to walk through and enjoy; badge: THE REGULAR.
+
 **Tank lighting moods:** the small light icon left of PHOTO switches a tank between DAYLIGHT, GOLDEN HOUR
 (a warm sunset wash), MOONLIGHT (a cool blue dark with a pale beam) and GLOW (deep dark: glowing creatures
 and decor shine, and every creature gets a soft halo of its colour). Saved per tank; photos, the TANKS
@@ -1142,6 +1148,7 @@ src/nudges.js         friendly nudges: noticing a stuck player (net spam, no cat
 src/guide.js          the GUIDE: a paged field-guide book (title, pause menu, help-line key)
 src/savefile.js       SAVE & BACKUP: backing up (file, one file, save code), restoring (checks + confirm), erasing, reminders, the save-recovery choice
 src/starfall.js       falling stars + meteor showers: nightly plan, landings, light columns, map/HUD marks
+src/cafe.js           the station's café & gift shop: posters, plushies, decor, the counter
 src/album.js          the photo album: kept photos, the log's PHOTOS tab, covers, its own backup
 src/friends.js        creature friendships: calm visits, friends following, gifts, hearts
 src/grottoes.js       hidden grottoes behind cracked rock: placement, prying open, contents, letters

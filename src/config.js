@@ -565,6 +565,8 @@ AQ.TUNING = {
       glow: { dark: 0.78, darkCol: [4, 4, 14], glowAll: true, windowGlow: '#c0a0ff' }           // deep dark: glowing creatures and decor shine
     }
   },
+  // The café & gift shop (src/cafe.js; where it is: AQ.data.station.cafe)
+  cafe: { lines: 8 },         // how many different things the counter says (cafe.order.1 .. n, in turn)
   // The photo album (src/album.js): tank photos kept in the game (the log's PHOTOS tab), apart from the save.
   album: {
     max: 24,                  // most photos kept (delete some to make room)

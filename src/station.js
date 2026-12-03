@@ -62,6 +62,7 @@ AQ.Station = (function () {
     if (fl === 0 && Math.abs(P.x - L.console.x) < 11) return { kind: 'console', text: AQ.t('station.directory') };
     if (fl === 0 && L.jukebox && Math.abs(P.x - L.jukebox.x) < 9) return { kind: 'jukebox', text: AQ.t('station.jukebox') };
     if (fl === 0 && L.trophyWall && P.x > L.trophyWall.x0 + 4 && P.x < L.trophyWall.x1 - 4) return { kind: 'trophy', text: AQ.t('station.trophies') };
+    if (AQ.Cafe && AQ.Cafe.near(fl, P.x)) return { kind: 'cafe', text: AQ.t('station.cafe') };
     const t = tanks.find((k) => k.b && k.floor === fl && Math.abs(P.x - k.x) < 26);
     if (t) return { kind: 'tank', tank: t, text: AQ.t('station.tend', { tank: (t.b.short || t.b.name).toUpperCase() }) };
     return null;
@@ -82,6 +83,7 @@ AQ.Station = (function () {
         else if (n.kind === 'console') { AQ.Aquarium.open(game, 'station', AQ.Aquarium.biome || 'tide_pools'); AQ.Aquarium.openOverview(); return; }
         else if (n.kind === 'trophy') { AQ.LogUI.openBadges(game, 'play'); return; }      // the log's BADGES tab
         else if (n.kind === 'jukebox' && AQ.Jukebox) { AQ.Jukebox.open(game); return; }   // the MUSIC page
+        else if (n.kind === 'cafe' && AQ.Cafe) AQ.Cafe.order();                         // a drink at the café
       }
     } else if (St.mode === 'beamin' || St.mode === 'beamout') {
       P.t += dt; P.anim = 'stand';
@@ -215,6 +217,7 @@ AQ.Station = (function () {
   function drawTank(ctx, tk) {
     const frame = AQ.Assets.sprites['misc.tank_frame'], fw = 64, fh = 44, x0 = tk.x - fw / 2, y0 = tk.y - fh;
     const ix = x0 + 4, iy = y0 + 4, iw = fw - 8, ih = fh - 12, b = tk.b, t = AQ.Render.t;
+    if (!b && AQ.Cafe && AQ.Cafe.covers(tk.floor, tk.x)) return;   // (the café is there now)
     if (!b) {
       // an empty, unlit slot waiting for a future tank
       ctx.fillStyle = '#0a1420'; ctx.fillRect(ix, iy, iw, ih);
@@ -500,6 +503,7 @@ AQ.Station = (function () {
     // sideways, 58 up and 10 down)
     tanks.forEach((tk) => { if (tk.x + 66 >= left && tk.x - 66 <= left + vw && tk.y + 12 >= top && tk.y - 62 <= top + vh) drawTank(ctx, tk); });
     drawTrophyWall(ctx, left, vw);
+    if (AQ.Cafe) AQ.Cafe.draw(ctx, left, vw);                            // the café & gift shop (3rd floor)
     // the console: a little happy dance when a station request is done, a blink when one arrives
     const joy = consoleJoy(t), cx = L.console.x + joy.dx, cy = L.floors[0] - joy.hop;
     AQ.Assets.draw(ctx, 'misc.console', 'idle', cx, cy, { t });

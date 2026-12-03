@@ -890,6 +890,7 @@ AQ.langFiles.en = {
   'sign.directory': 'DIRECTORY',
   'sign.beampad': 'BEAM PAD',
   'sign.trophies': 'TROPHY WALL',
+  'sign.cafe': 'CAFE & GIFTS',
   'sign.station': 'AQUARIUM STATION',
   'sign.predators': 'PREDATOR WING',
 
@@ -898,6 +899,18 @@ AQ.langFiles.en = {
   'station.beamDown': 'BEAM DOWN TO THE HILL',
   'station.directory': 'TANK DIRECTORY',
   'station.jukebox': 'JUKEBOX',   // the prompt at the jukebox (opens the MUSIC page)
+  'station.cafe': 'ORDER A DRINK',   // the prompt at the café counter (src/cafe.js)
+  'cafe.shelfEmpty': 'PLUSHIES OF THE CREATURES YOU BREED',
+  'cafe.order.1': 'One sea-salt cocoa, coming up. It tastes a little like the tide pools.',
+  'cafe.order.2': 'The coffee machine gurgles happily. You are not sure what it made.',
+  'cafe.order.3': 'A kelp-mint tea. Surprisingly refreshing.',
+  'cafe.order.4': 'A slice of coral cake. The pink layer is strawberry. Probably.',
+  'cafe.order.5': 'An iced bubble drink, with real bubbles from the bubbler.',
+  'cafe.order.6': 'A warm mug of starlight latte. It sparkles a bit.',
+  'cafe.order.7': 'The machine makes a whale noise and gives you a hot chocolate.',
+  'cafe.order.8': 'Today\'s special: tide-pool toast. It\'s just toast. It\'s very good toast.',
+  'badge.regular.name': 'The Regular',
+  'badge.regular.desc': 'Order a drink at the station café.',
   'station.tend': 'TEND THE {tank} TANK',
   'station.followRobot': '{key}: FOLLOW ROBOT',   // {key} = the whole-building view key
   'station.followRobot.touch': 'EYE BUTTON: FOLLOW ROBOT',

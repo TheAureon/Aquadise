@@ -29,6 +29,8 @@ AQ.data.station = {
   // holding the TROPHY WALL (badges, src/achievements.js). x / w: its outer shell; top: its roof
   wing: { x: 700, w: 150, top: 316 },
   trophyWall: { x0: 712, x1: 838, top: 345, row: 8 },   // the shelves (one per badge group), inside the wing
+  // the café & gift shop (src/cafe.js): a small room on the 3rd floor where the two empty slots were
+  cafe: { floor: 2, x0: 436, x1: 646, counter: 614 },
   pad: { x: 572 },                          // the beam pad (ground floor)
   console: { x: 496 },                      // the tank directory (ground floor)
   jukebox: { x: 528 },                      // the jukebox: the MUSIC page (ground floor, beside the directory)
