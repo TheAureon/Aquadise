@@ -6,6 +6,7 @@
 // biomes:  tanks it matches for the vibe "theme" bonus (omit = fits anywhere, no bonus)
 // unlock:  { biome | tank, tier } - unlocked when that biome's (or predator) tank first reaches the star count for that tier
 //          { species } - unlocked when you first catch that species (the seasonal pieces)
+//          { crate: tier } - found in a loot crate (src/crates.js, data/crates.js); hidden until then
 //          (tiers 1/2/3 = AQ.TUNING.aquarium.unlockStars in config.js; `stars: n` overrides). Omit = always.
 // glow:    colour of the soft light it gives off in dark tanks (light-tagged pieces)
 // The first 13 pieces are the basic set; after them each biome has one free themed piece and
@@ -126,4 +127,15 @@ AQ.data.decorations = [
   { id: 'sun_shell', kind: 'floor', sprite_size: 'small', color: '#ffd060', accent: '#fff4c0', art: { shape: 'shell' }, tags: ['shell'], biomes: ['coral', 'tide_pools'], unlock: { species: 'sunfleck_butterflyfish' } },
   { id: 'amber_kelp', kind: 'floor', sprite_size: 'tall', color: '#c8962c', accent: '#f0c860', art: { shape: 'kelp' }, tags: ['kelp', 'plant'], biomes: ['kelp'], unlock: { species: 'amberleaf_pipefish' } },
   { id: 'snow_chunk', kind: 'floor', sprite_size: 'medium', color: '#eef6fc', accent: '#bcd8ee', art: { shape: 'icechunk' }, tags: ['ice', 'rock'], biomes: ['ice'], unlock: { species: 'frostfin_icefish' } },
+
+  // ---- Loot crates: crate-only pieces (src/crates.js), by rarity
+  { id: 'brass_buoy', kind: 'float', hang: 10, sprite_size: 'small', color: '#c8963a', accent: '#f4e0b0', art: { shape: 'buoy' }, tags: ['metal', 'light'], glow: '#ffe8a8', unlock: { crate: 'uncommon' } },
+  { id: 'blue_glass_float', kind: 'float', hang: 8, sprite_size: 'small', color: '#4a7ae8', accent: '#a8c8ff', art: { shape: 'glassfloat' }, tags: ['bubbles', 'light'], glow: '#b8d0ff', unlock: { crate: 'uncommon' } },
+  { id: 'ship_wheel', kind: 'floor', sprite_size: 'medium', color: '#5a3a24', accent: '#e8e0d0', art: { shape: 'wheel' }, tags: ['wood', 'arch'], unlock: { crate: 'uncommon' } },
+  { id: 'pink_shell_cradle', kind: 'floor', sprite_size: 'small', color: '#ff9fc0', accent: '#fff0f6', art: { shape: 'shellcradle' }, tags: ['shell', 'hideout'], unlock: { crate: 'uncommon' } },
+  { id: 'sea_lantern', kind: 'floor', sprite_size: 'small', color: '#2a4a5a', accent: '#7ff0e0', art: { shape: 'lantern', metal: '#2a4a5a' }, tags: ['light', 'metal'], glow: '#7ff0e0', unlock: { crate: 'rare' } },
+  { id: 'violet_geode', kind: 'floor', sprite_size: 'medium', color: '#4a3a5a', accent: '#e0a0ff', art: { shape: 'geode' }, tags: ['crystal', 'rock', 'treasure', 'light'], glow: '#e0a0ff', unlock: { crate: 'rare' } },
+  { id: 'jade_idol', kind: 'floor', sprite_size: 'small', color: '#4ac08a', art: { shape: 'idol' }, tags: ['treasure', 'light'], glow: '#a0ffd0', unlock: { crate: 'rare' } },
+  { id: 'gilded_idol', kind: 'floor', sprite_size: 'medium', color: '#ffd23a', art: { shape: 'idol' }, tags: ['treasure', 'light'], glow: '#fff0a0', unlock: { crate: 'legendary' } },
+  { id: 'gilded_anchor', kind: 'floor', sprite_size: 'medium', color: '#e8b83a', art: { shape: 'anchor' }, tags: ['metal', 'treasure', 'light'], glow: '#ffe8a0', unlock: { crate: 'legendary' } },
 ];

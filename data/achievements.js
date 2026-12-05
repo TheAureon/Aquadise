@@ -8,7 +8,7 @@
 //   icon      the icon's picture: shell | fish | heart | egg | bottle | moon | star | camera | crown | ear | secret
 //             (sprite 'badge.<icon>', tools/gen-placeholders.js)
 //   hidden    true = shown as "???" until earned
-//   reward    reserved for cosmetic rewards later (unused for now; leave null)
+//   reward    (unused; every badge tier earned comes with a loot crate, src/crates.js)
 //   cond      what earns it. Three kinds:
 //     { counter: 'chests' }                 a number the game keeps (AQ.Badges.add('chests')); a "set" counter
 //                                           (AQ.Badges.addTo('biomes', id)) counts its distinct members
@@ -101,6 +101,8 @@ AQ.data.badges = [
   { id: 'weather_watcher', group: 'sky', icon: 'moon', cond: { counter: 'weathers' }, tiers: [{ target: 3 }, { target: 'all' }] },   // (src/weather.js counts each kind you're out in)
   { id: 'family_line', group: 'breed', icon: 'egg', cond: { counter: 'topGeneration' }, tiers: [{ target: 2 }, { target: 3 }, { target: 5 }] },   // (src/family.js: the deepest generation bred)
   { id: 'regular', group: 'aquarium', icon: 'heart', cond: { event: 'cafe' } },   // (src/cafe.js: a drink at the café)
+  { id: 'crate_opener', group: 'aquarium', icon: 'star', cond: { counter: 'cratesOpened' }, tiers: [{ target: 1 }, { target: 10 }, { target: 50 }] },   // (src/crates.js)
+  { id: 'jackpot', group: 'aquarium', icon: 'crown', hidden: true, cond: { event: 'crate', match: { tier: 'legendary' } } },
   { id: 'mood_lighting', group: 'aquarium', icon: 'heart', cond: { counter: 'tankLights' }, target: 'all' },   // (try every LIGHT mood)
   { id: 'album_keeper', group: 'aquarium', icon: 'camera', cond: { counter: 'albumPhotos' }, tiers: [{ target: 1 }, { target: 10 }, { target: 24 }] },   // (src/album.js)
   { id: 'cover_story', group: 'aquarium', icon: 'camera', cond: { event: 'cover' } },

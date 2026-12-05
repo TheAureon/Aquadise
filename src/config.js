@@ -568,6 +568,10 @@ AQ.TUNING = {
   // Creature songs (src/creaturesongs.js): in a tank, the creatures hum their family's motif over ATARAXIA.
   // A motif: an instrument, its steps (chord tones counted up from where the species starts: 0, 1, 2...),
   // a beat (seconds), how long each note rings, how strong, and an octave shift.
+  // Loot crates (src/crates.js; what's inside and the odds: data/crates.js). Earned by playing only: a sea
+  // crate washes up every seaEveryMinutes [min, max] of play at sea, one per badge tier earned, and an older
+  // save's welcome gift (one per badge it already has, at most welcomeMax). Opened at the gift-shop counter.
+  crates: { enabled: true, welcomeMax: 5, shakeSeconds: 0.9, seaEveryMinutes: [7, 14] },
   creatureSongs: {
     enabled: true,
     everySeconds: [14, 26],   // between motifs with one kind of creature (more kinds: more often, by the square root)

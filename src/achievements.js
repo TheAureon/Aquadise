@@ -130,6 +130,7 @@ AQ.Badges = (function () {
     e.tier = tier;
     AQ.Save && AQ.Save.dirty();
     if (!silent) B.announce(b, tier, from);
+    if (!silent && AQ.Crates) AQ.Crates.give(tier - from, 'badge');          // a crate for each tier earned
     return true;
   }
   // ---------------------------------------------------------------- the toast + chime queue

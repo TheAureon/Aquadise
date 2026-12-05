@@ -62,7 +62,7 @@ AQ.Station = (function () {
     if (fl === 0 && Math.abs(P.x - L.console.x) < 11) return { kind: 'console', text: AQ.t('station.directory') };
     if (fl === 0 && L.jukebox && Math.abs(P.x - L.jukebox.x) < 9) return { kind: 'jukebox', text: AQ.t('station.jukebox') };
     if (fl === 0 && L.trophyWall && P.x > L.trophyWall.x0 + 4 && P.x < L.trophyWall.x1 - 4) return { kind: 'trophy', text: AQ.t('station.trophies') };
-    if (AQ.Cafe && AQ.Cafe.near(fl, P.x)) return { kind: 'cafe', text: AQ.t('station.cafe') };
+    if (AQ.Cafe && AQ.Cafe.near(fl, P.x)) { const n = AQ.Crates ? AQ.Crates.have() : 0; return { kind: 'cafe', text: n ? AQ.t('station.openCrates', { n }) : AQ.t('station.cafe') }; }
     const t = tanks.find((k) => k.b && k.floor === fl && Math.abs(P.x - k.x) < 26);
     if (t) return { kind: 'tank', tank: t, text: AQ.t('station.tend', { tank: (t.b.short || t.b.name).toUpperCase() }) };
     return null;
@@ -83,6 +83,7 @@ AQ.Station = (function () {
         else if (n.kind === 'console') { AQ.Aquarium.open(game, 'station', AQ.Aquarium.biome || 'tide_pools'); AQ.Aquarium.openOverview(); return; }
         else if (n.kind === 'trophy') { AQ.LogUI.openBadges(game, 'play'); return; }      // the log's BADGES tab
         else if (n.kind === 'jukebox' && AQ.Jukebox) { AQ.Jukebox.open(game); return; }   // the MUSIC page
+        else if (n.kind === 'cafe' && AQ.Crates && AQ.Crates.have()) AQ.Crates.open();   // crates to open at the gift shop
         else if (n.kind === 'cafe' && AQ.Cafe) AQ.Cafe.order();                         // a drink at the café
       }
     } else if (St.mode === 'beamin' || St.mode === 'beamout') {

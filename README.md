@@ -154,6 +154,24 @@ plushie of every kind of creature you've bred sits on the gift-shop shelves, and
 decorations are dotted about. Stand at the counter and press the interact key for a drink (a little
 line each time). Purely to walk through and enjoy; badge: THE REGULAR.
 
+**Loot crates** (`src/crates.js`, `data/crates.js`, `AQ.TUNING.crates`): wooden crates holding a surprise,
+earned only by playing (never bought) and only ever holding cosmetic things:
+- a **sea crate** washes up every 7–14 minutes of play at sea, floating at the surface somewhere you can
+  reach (a toast says so and the map shows it); swim into it to take it;
+- every **badge** you earn, and every badge tier, comes with a crate;
+- an older save gets a **welcome gift**: one crate per badge it already has (at most 5).
+
+Open them at the café's gift-shop counter (the prompt becomes OPEN YOUR CRATES). The crate shakes, pops
+open in its rarity's colour (REDUCE FLASHING: a soft glow instead of rays) and shows what was inside:
+- Common (70%): 2–4 glass panes;
+- Uncommon (22%), Rare (7%), Legendary (1%): a crate-only decoration you don't have yet (9 in all:
+  `unlock: { crate: tier }` in data/decorations.js). Once you have them all, a duplicate turns into glass
+  panes (5 / 8 / 15).
+
+The chances are always shown on the crate screen, and at least one Rare (or better) is guaranteed in every
+10 crates. A count of crates to open sits under the glass panes, top right. Badges: CRATE OPENER (1 / 10 /
+50) and JACKPOT (secret: a legendary piece). Saved as numbers only (`AQ.State.crates`).
+
 **Tank lighting moods:** the small light icon left of PHOTO switches a tank between DAYLIGHT, GOLDEN HOUR
 (a warm sunset wash), MOONLIGHT (a cool blue dark with a pale beam) and GLOW (deep dark: glowing creatures
 and decor shine, and every creature gets a soft halo of its colour). Saved per tank; photos, the TANKS
@@ -1120,6 +1138,7 @@ index.html, style.css
 data/world.js         world layout: floor profile, biome rects/palettes/props, terrain shapes, tide pools
 data/creatures.js     every creature + plant (behaviour, params, spawn rules, hints)
 data/decorations.js   aquarium decorations (tags, theme biomes, unlock tiers, glow)
+data/crates.js        loot crates: rarities, their chances, pity, the crate-only decorations
 data/aquarium.js      per-biome tank looks (water colours, light, darkness, particles)
 data/scenes.js        layout of the aquarium building (floors, ladders, tank spots, pad, windows)
 data/sprite-spec.js   sprite size classes + animation rows
@@ -1164,6 +1183,7 @@ src/starfall.js       falling stars + meteor showers: nightly plan, landings, li
 src/creaturesongs.js  creature songs: each family's motif, sung over a tank's ATARAXIA
 src/family.js         the family tree: birth records, generations, rare colours passed down, the tree
 src/cafe.js           the station's café & gift shop: posters, plushies, decor, the counter
+src/crates.js         loot crates: sea crates, badge rewards, the crate screen (odds, pity), what's inside
 src/album.js          the photo album: kept photos, the log's PHOTOS tab, covers, its own backup
 src/friends.js        creature friendships: calm visits, friends following, gifts, hearts
 src/grottoes.js       hidden grottoes behind cracked rock: placement, prying open, contents, letters

@@ -107,6 +107,11 @@ AQ.Save = (function () {
     // badges: a save from before badges existed earns everything its progress shows, silently
     if (st.badges && typeof st.badges === 'object' && st.badges.earned) AQ.State.badges = st.badges;
     if (AQ.Badges) AQ.Badges.loaded(!(st.badges && st.badges.earned));
+    // loot crates (numbers only); a save from before crates gets a small welcome gift (AQ.Crates.loaded)
+    const cr = st.crates && typeof st.crates === 'object' ? st.crates : {}, num = (v) => (typeof v === 'number' && isFinite(v) ? Math.max(0, Math.floor(v)) : 0);
+    AQ.State.crates = { have: num(cr.have), opened: num(cr.opened), pity: num(cr.pity), welcomed: cr.welcomed ? 1 : 0 };
+    if (typeof cr.sea === 'number' && isFinite(cr.sea)) AQ.State.crates.sea = cr.sea;
+    if (AQ.Crates) { AQ.Crates.sea = null; AQ.Crates.loaded(false); }
     // station requests: older saves start unasked (the question comes at a calm moment)
     AQ.State.quests = st.quests && typeof st.quests === 'object' && st.quests.done ? st.quests : null;
     if (AQ.Quests) AQ.Quests.loaded();
@@ -185,6 +190,8 @@ AQ.Save = (function () {
     AQ.State.friends = { visits: {}, keepsakes: 0 };
     AQ.State.tankLight = {};
     AQ.State.family = {};
+    AQ.State.crates = { have: 0, opened: 0, pity: 0, welcomed: 1 };   // (a new game earns its crates by playing)
+    if (AQ.Crates) AQ.Crates.sea = null;
     AQ.State.starfall = { night: 0, lastStar: 0, phase: null, plan: null, landings: [] };
     if (AQ.Creatures) AQ.Creatures.list.filter((c) => c.landing).forEach((c) => { c.fadedOut = true; AQ.Creatures.remove(c); });   // no stars waiting in a new game
     AQ.State.upgrades = { net: 1, speed: 1, lantern: 0, depth: 0, hydro: 0 };

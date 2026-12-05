@@ -165,7 +165,9 @@ const SCREENS = [
   ['quest-done', () => { const Q = AQ.Quests; Q.confirm = false; AQ.Badges.cur = null; if (AQ.Touch) AQ.Touch.menuOpen = false; Q.streak = 3; Q.lastDoneAt = Date.now(); Q.complete(Q.byId('four_stars')); Q.freeT = 9; }],   // the celebration (banner, streak x4)
   ['quest-chapter', () => { const Q = AQ.Quests; Q.cel = null; const ch = AQ.data.quests.filter((q) => q.chapter === 'home'); ch.slice(0, -1).forEach((q) => Q.complete(q, true)); Q.complete(ch[ch.length - 1]); Q.freeT = 9; }],
   ['quest-icon', () => { const Q = AQ.Quests; Q.cel = null; Q.celebs.length = 0; AQ.State.quests.cur = 'species25'; AQ.State.quests.collapsed = true; }],
-  ['touch-test', () => { AQ.TouchTest.open(AQ.Game, 'title'); }],
+  ['crate-ready', () => { AQ.Quests.cel = null; AQ.Crates.give(2); AQ.Crates.open(); }],
+  ['crate-reveal', () => { AQ.Crates.screen = { phase: 'reveal', t: 0, res: { tier: AQ.data.crates.tiers[1], dupe: 'pink_shell_cradle', panes: 5 } }; }],
+  ['touch-test', () => { AQ.Crates.screen = null; AQ.TouchTest.open(AQ.Game, 'title'); }],
   ['save-hub', () => { AQ.SaveFile.openHub(AQ.Game, 'title'); }],
   ['save-remind', () => { AQ.SaveFile.showReminder(AQ.Game); }],
   ['save-one', () => { if (!AQ.SaveFile.one) AQ.SaveFile.one = { name: 'Aquadise-backup.aquadise' }; AQ.SaveFile.openHub(AQ.Game, 'title'); }],

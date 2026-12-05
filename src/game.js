@@ -114,6 +114,8 @@ AQ.Game = (function () {
 
     if (AQ.Touch && AQ.Touch.updateMenu(G)) {
       // the touch MENU panel is open: the game waits underneath
+    } else if (AQ.Crates && AQ.Crates.screen) {
+      AQ.Crates.update(dt);                        // the crate screen (the gift shop): the game waits underneath
     } else if (G.state === 'play' || G.state === 'map') {
       const frozen = AQ.Transition.blocking(), inWorld = G.scene === 'world';
       AQ.Clock.update(dt);                         // one day/night clock for everywhere (the sea, the hill, the station)
@@ -170,6 +172,7 @@ AQ.Game = (function () {
     if (AQ.Seasons && G.player) AQ.Seasons.update(dt, G);
     if (AQ.NightLights && G.player) AQ.NightLights.update(dt, G);
     if (AQ.Migrations && G.player) AQ.Migrations.update(dt, G);
+    if (AQ.Crates && G.player) AQ.Crates.update2(dt, G);             // a sea crate washing up now and then
     if (AQ.Grottoes && G.player) AQ.Grottoes.update(dt, G);         // a grotto's message bottle
     if (AQ.Friends && G.player) AQ.Friends.update(dt, G);           // creature friendships: calm visits, friends following, gifts   // a whale, mantas or turtles crossing the open ocean now and then   // glowing plankton in your wake, glowing creatures' trails   // the season: redraws plants when it turns, drifting specks
     if (AQ.Weather && G.player) AQ.Weather.update(dt, G);   // each sea region's weather (rain, fog, waves, storms)
@@ -218,6 +221,7 @@ AQ.Game = (function () {
     if (AQ.Chests) AQ.Chests.draw(ctx, G);
     if (AQ.Grottoes && !title) AQ.Grottoes.draw(ctx, G);                   // cracks in the rock, open grottoes
     if (AQ.Bottles && !title) AQ.Bottles.draw(ctx);
+    if (AQ.Crates && !title) AQ.Crates.drawSea(ctx);
     if (!title) AQ.Scenes.drawEntranceCue(ctx, G);
     if (AQ.Doors) AQ.Doors.draw(ctx);
     if (AQ.Creatures) AQ.Creatures.drawBack(ctx, G);
@@ -260,6 +264,7 @@ AQ.Game = (function () {
     if (G.state === 'map') AQ.MapUI.draw(ctx, G);
     if (G.state === 'log') AQ.LogUI.draw(ctx, G);
     if (G.state === 'pause') AQ.PauseUI.draw(ctx, G);
+    if (AQ.Crates && AQ.Crates.screen) AQ.Crates.draw(ctx);           // the crate screen, over everything
     if (AQ.Badges) AQ.Badges.drawOverlay(ctx);   // (testing only: every badge counter)
     if (AQ.Quests) AQ.Quests.drawOverlay(ctx);   // (testing only: the current request)
     if (AQ.Touch) AQ.Touch.drawGame(ctx);             // the touch MENU panel

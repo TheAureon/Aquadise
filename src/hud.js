@@ -103,6 +103,7 @@ AQ.HUD = (function () {
     if (AQ.Starfall) AQ.Starfall.drawHud(ctx, vw - 27, 13, game.time);   // a star waiting / a meteor-shower night
     // glass panes (top-right, under the clock), once you've found any
     if (AQ.Panes && AQ.Panes.known()) { ctx.globalAlpha = 0.85; AQ.Panes.drawCounter(ctx, vw - 3, 22); ctx.globalAlpha = 1; }
+    if (AQ.Crates) AQ.Crates.drawHud(ctx, vw);                       // crates waiting to be opened (under the panes)
     // collection progress (top-right)
     // (it's also the collection-log button, with a little book: src/logbutton.js)
     if (AQ.LogButton) AQ.LogButton.draw(ctx, game);

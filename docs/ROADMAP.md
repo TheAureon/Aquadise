@@ -147,6 +147,13 @@ that tank's Ataraxia, softly, so a full tank sings a little.
 **F2. The nursery lullaby.** A soft lullaby (written like the Delta songs) plays in the nursery when babies
 are growing. It's listed in the jukebox once heard.
 
+## Extra: loot crates
+
+**Loot crates.** *(Done; added on request, between F1 and F2.)* Crates earned by playing (sea crates that
+wash up, one per badge tier, a welcome gift for older saves), opened at the café's gift-shop counter. They
+hold glass panes or one of 9 crate-only decorations, by rarity; the chances are shown on screen and a Rare
+or better is guaranteed within 10 crates. Nothing is bought and nothing affects play.
+
 ## G. Comfort
 
 **G1. Idle mode.** Leave the game untouched (or choose IDLE in the pause menu) and the camera drifts slowly

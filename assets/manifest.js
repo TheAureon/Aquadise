@@ -15802,6 +15802,204 @@ AQ.manifest = {
     22,
     23
    ]
+  },
+  "decor.brass_buoy": {
+   "file": "sprites/decor/brass_buoy.png",
+   "fw": 16,
+   "fh": 16,
+   "anchor": [
+    8,
+    15
+   ],
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 1,
+     "fps": 1
+    }
+   },
+   "vis": [
+    4,
+    2,
+    12,
+    15
+   ]
+  },
+  "decor.blue_glass_float": {
+   "file": "sprites/decor/blue_glass_float.png",
+   "fw": 16,
+   "fh": 16,
+   "anchor": [
+    8,
+    15
+   ],
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 1,
+     "fps": 1
+    }
+   },
+   "vis": [
+    1,
+    3,
+    14,
+    13
+   ]
+  },
+  "decor.ship_wheel": {
+   "file": "sprites/decor/ship_wheel.png",
+   "fw": 24,
+   "fh": 24,
+   "anchor": [
+    12,
+    23
+   ],
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 1,
+     "fps": 1
+    }
+   },
+   "vis": [
+    2,
+    2,
+    22,
+    23
+   ]
+  },
+  "decor.pink_shell_cradle": {
+   "file": "sprites/decor/pink_shell_cradle.png",
+   "fw": 16,
+   "fh": 16,
+   "anchor": [
+    8,
+    15
+   ],
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 1,
+     "fps": 1
+    }
+   },
+   "vis": [
+    1,
+    4,
+    14,
+    15
+   ]
+  },
+  "decor.sea_lantern": {
+   "file": "sprites/decor/sea_lantern.png",
+   "fw": 16,
+   "fh": 16,
+   "anchor": [
+    8,
+    15
+   ],
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 1,
+     "fps": 1
+    }
+   },
+   "vis": [
+    3,
+    1,
+    12,
+    15
+   ]
+  },
+  "decor.violet_geode": {
+   "file": "sprites/decor/violet_geode.png",
+   "fw": 24,
+   "fh": 24,
+   "anchor": [
+    12,
+    23
+   ],
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 1,
+     "fps": 1
+    }
+   },
+   "vis": [
+    4,
+    9,
+    19,
+    23
+   ]
+  },
+  "decor.jade_idol": {
+   "file": "sprites/decor/jade_idol.png",
+   "fw": 16,
+   "fh": 16,
+   "anchor": [
+    8,
+    15
+   ],
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 1,
+     "fps": 1
+    }
+   },
+   "vis": [
+    2,
+    1,
+    13,
+    15
+   ]
+  },
+  "decor.gilded_idol": {
+   "file": "sprites/decor/gilded_idol.png",
+   "fw": 24,
+   "fh": 24,
+   "anchor": [
+    12,
+    23
+   ],
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 1,
+     "fps": 1
+    }
+   },
+   "vis": [
+    5,
+    2,
+    18,
+    23
+   ]
+  },
+  "decor.gilded_anchor": {
+   "file": "sprites/decor/gilded_anchor.png",
+   "fw": 24,
+   "fh": 24,
+   "anchor": [
+    12,
+    23
+   ],
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 1,
+     "fps": 1
+    }
+   },
+   "vis": [
+    4,
+    1,
+    21,
+    23
+   ]
   }
  }
 };
