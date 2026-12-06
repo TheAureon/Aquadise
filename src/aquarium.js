@@ -533,6 +533,7 @@ AQ.Aquarium = (function () {
       };
       const all = [];
       AQ.data.decorations.forEach((d, i) => {
+        if (d.visitor) return;                                       // (a daily surprise's guest: never placed by hand)
         // locked pieces: this tank's show as a goal; other biomes' stay hidden until unlocked
         const locked = !AQ.Vibe.isUnlocked(d);
         if (locked && (d.unlock.tank || d.unlock.biome) !== A.biome) return;
@@ -569,6 +570,7 @@ AQ.Aquarium = (function () {
 
   A.update = function (dt, game) {
     const I = AQ.Input, m = I.mouse, tank = AQ.Collection.tank(A.biome);
+    if (A.idleView) { A.t += dt; simulate(dt, tank); return; }      // idle mode (src/idle.js): the creatures live, nothing else
     if (A.photo.on) { updatePhoto(dt, game, tank); return; }
     A.t += dt;
     if (A.view === 'overview') { updateOverview(dt, game); return; }
@@ -655,6 +657,7 @@ AQ.Aquarium = (function () {
   // carrying a piece. In a size-0 tank none of this does anything (the arrows still switch tanks).
   const scrollCfg = () => AQ.TUNING.aquarium.scroll;
   function scrollBy(px) { A.camX = U.clamp(A.camX + px, 0, maxCam()); A.camMem[A.biome] = A.camX; }
+  A.maxScroll = maxCam;
   A.scrollTo = (x) => { A.camX = U.clamp(x, 0, maxCam()); A.camMem[A.biome] = A.camX; };
   // Q / E always switch tanks; the arrow keys too, unless they're scrolling a bigger tank
   function tankKey(action) {
@@ -1296,6 +1299,7 @@ AQ.Aquarium = (function () {
     const mark = () => { if (AQ.Gfx) AQ.Gfx.markWorld(); };            // the tank is the world; its interface goes on top
     if (A.view === 'overview') { mark(); drawOverview(g); return; }    // (every tank at a glance: a menu, all interface)
     const b = AQ.Tanks.get(A.biome), tank = AQ.Collection.tank(A.biome);
+    if (A.idleView) { drawView(g, b, tank, false); mark(); return; }   // idle mode: just the tank
     if (A.photo.on) { drawView(g, b, tank, A.photo.icons); mark(); drawPhotoUI(g, b, tank); return; }
     drawView(g, b, tank, true);
     mark();
@@ -1353,6 +1357,8 @@ AQ.Aquarium = (function () {
     const items = [];
     tank.decor.forEach((d) => items.push({ z: zOf(d), d }));
     (tank.eggs || []).forEach((egg) => items.push({ z: TANK.sandTop + 5, egg }));
+    const vis = AQ.Daily && AQ.Daily.visitorIn(A.biome), vd = vis && decorDef(vis.id);   // today's visitor (a daily surprise)
+    if (vd) { const y = vd.kind === 'float' ? placeY('float', 0, vd.hang) : TANK.sandTop + 6 + (vis.seed % 8); items.push({ z: y, d: { type: 'decor', id: vis.id, x: TANK.x + 24 + (vis.seed % Math.max(1, TANK.w - 48)), y } }); }
     A.fish.forEach((f) => items.push({ z: f.zDraw != null ? f.zDraw : f.z, f }));
     items.sort((a, b) => a.z - b.z);
     for (const it of items) {

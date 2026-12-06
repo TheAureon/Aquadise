@@ -50,7 +50,8 @@ AQ.data.tutorial = {
     { id: 'touch', icon: 'ui.touch:1', lines: 6 },
     { id: 'requests', icon: 'ui.radio', needs: 'Quests', lines: 6 },
     { id: 'settings', icon: 'ui:5', lines: 7 },
-    { id: 'music', icon: 'misc.jukebox', scale: 2, lines: 6 }
+    { id: 'music', icon: 'misc.jukebox', scale: 2, lines: 6 },
+    { id: 'quiet', icon: 'misc.bottle', scale: 2, lines: 5, lineNeeds: { 1: 'Idle', 2: 'Idle', 3: 'Daily', 4: 'Daily' } }
   ],
   tips: [
     { id: 'noticed', on: ['noticed'], where: 'play', known: ['caughtAny'], icon: 'ui:0' },

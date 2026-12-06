@@ -753,7 +753,8 @@ AQ.MapUI = (function () {
       if (AQ.Starfall) AQ.Starfall.drawMap(g, ox, oy, S, game.time);
       if (AQ.Weather) AQ.Weather.drawMap(g, ox, oy, S);           // today's weather above each region
       if (AQ.Grottoes) AQ.Grottoes.drawMap(g, ox, oy, S);
-      if (AQ.Crates) AQ.Crates.drawMap(g, ox, oy, S);             // a sea crate floating somewhere         // the hidden grottoes you've found
+      if (AQ.Crates) AQ.Crates.drawMap(g, ox, oy, S);
+      if (AQ.Daily) AQ.Daily.drawMap(g, ox, oy, S);               // today's bottle or shell             // a sea crate floating somewhere         // the hidden grottoes you've found
       const P = game.player;
       if (AQ.U.calm() || Math.floor(game.time * 4) % 2) { g.fillStyle = '#ff5a7a'; g.fillRect(Math.round(ox + P.x / S) - 1, Math.round(oy + P.y / S) - 1, 3, 3); }
       F().draw(g, AQ.t('map.you'), ox + P.x / S, oy + P.y / S + 4, '#ff9fb0', { align: 'center' });
@@ -766,7 +767,7 @@ AQ.MapUI = (function () {
 AQ.PauseUI = (function () {
   const F = () => AQ.Font;
   const P = { ui: [], confirm: 0, sel: 0 };
-  const BOX = { x: 98, y: 15, w: 124, h: 133 };
+  const BOX = { x: 98, y: 15, w: 124, h: 137 };
   function act(id, game) {
     AQ.Audio.play('menu_select');
     if (id === 'resume') game.state = 'play';
@@ -777,14 +778,15 @@ AQ.PauseUI = (function () {
     if (id === 'sound') { P.panel = 'sound'; AQ.SoundUI.open(); }
     if (id === 'music' && AQ.Jukebox) AQ.Jukebox.open(game);       // the MUSIC page (the jukebox)
     if (id === 'home') { AQ.Save.save(game); AQ.Title.open(game); }
+    if (id === 'idle' && AQ.Idle) { game.state = 'play'; AQ.Idle.start(game); }   // IDLE: the screensaver, now
   }
   P.update = function (dt, game) {
     const I = AQ.Input, m = I.mouse;
     if (P.panel === 'sound') { AQ.SoundUI.update(game, () => { P.panel = null; }, () => AQ.SoundTest.open(game, 'pause')); return; }
     if (AQ.SaveFile && AQ.SaveFile.update(game)) return;        // a save-file panel (import confirm, messages) is up
-    const T = AQ.t, rows = [['resume', T('pause.resume')], ['help', T('pause.help')], ['guide', T('pause.guide')], ['redo', T('redo.btn')], ['sound', T('pause.settings')], ['music', T('pause.music')], ['saves', T('title.saves')], ['home', T('pause.home')]];
+    const T = AQ.t, rows = [['resume', T('pause.resume')], ['help', T('pause.help')], ['guide', T('pause.guide')], ['redo', T('redo.btn')], ['sound', T('pause.settings')], ['music', T('pause.music')], ['idle', T('pause.idle')], ['saves', T('title.saves')], ['home', T('pause.home')]];
     P.ui = [];
-    rows.forEach(([id, label], i) => P.ui.push({ id, x: 110, y: 34 + i * 14, w: 100, h: 12, label }));
+    rows.forEach(([id, label], i) => P.ui.push({ id, x: 110, y: 33 + i * 13, w: 100, h: 12, label }));
     if (I.wasPressed('Escape')) { game.state = 'play'; return; }
     P.sel = Math.min(P.sel, P.ui.length - 1);
     // the keyboard: up / down to pick, Enter or Space to choose

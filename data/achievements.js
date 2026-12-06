@@ -101,6 +101,8 @@ AQ.data.badges = [
   { id: 'weather_watcher', group: 'sky', icon: 'moon', cond: { counter: 'weathers' }, tiers: [{ target: 3 }, { target: 'all' }] },   // (src/weather.js counts each kind you're out in)
   { id: 'family_line', group: 'breed', icon: 'egg', cond: { counter: 'topGeneration' }, tiers: [{ target: 2 }, { target: 3 }, { target: 5 }] },   // (src/family.js: the deepest generation bred)
   { id: 'regular', group: 'aquarium', icon: 'heart', cond: { event: 'cafe' } },   // (src/cafe.js: a drink at the café)
+  { id: 'beachcomber', group: 'explore', icon: 'bottle', cond: { counter: 'dailySurprises' }, tiers: [{ target: 1 }, { target: 7 }, { target: 30 }] },   // (src/daily.js)
+  { id: 'shell_collector', group: 'explore', icon: 'shell', cond: { counter: 'shells' }, target: 'all' },
   { id: 'crate_opener', group: 'aquarium', icon: 'star', cond: { counter: 'cratesOpened' }, tiers: [{ target: 1 }, { target: 10 }, { target: 50 }] },   // (src/crates.js)
   { id: 'jackpot', group: 'aquarium', icon: 'crown', hidden: true, cond: { event: 'crate', match: { tier: 'legendary' } } },
   { id: 'mood_lighting', group: 'aquarium', icon: 'heart', cond: { counter: 'tankLights' }, target: 'all' },   // (try every LIGHT mood)

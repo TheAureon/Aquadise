@@ -11,6 +11,7 @@
 // glow:    colour of the soft light it gives off in dark tanks (light-tagged pieces)
 // The first 13 pieces are the basic set; after them each biome has one free themed piece and
 // three that unlock at tiers 1, 2 and 3.
+// visitor: true = a daily surprise's guest (src/daily.js): never in the decor tray, never placed or unlocked
 var AQ = (typeof AQ !== 'undefined') ? AQ : {};
 AQ.data = AQ.data || {};
 
@@ -138,4 +139,11 @@ AQ.data.decorations = [
   { id: 'jade_idol', kind: 'floor', sprite_size: 'small', color: '#4ac08a', art: { shape: 'idol' }, tags: ['treasure', 'light'], glow: '#a0ffd0', unlock: { crate: 'rare' } },
   { id: 'gilded_idol', kind: 'floor', sprite_size: 'medium', color: '#ffd23a', art: { shape: 'idol' }, tags: ['treasure', 'light'], glow: '#fff0a0', unlock: { crate: 'legendary' } },
   { id: 'gilded_anchor', kind: 'floor', sprite_size: 'medium', color: '#e8b83a', art: { shape: 'anchor' }, tags: ['metal', 'treasure', 'light'], glow: '#ffe8a0', unlock: { crate: 'legendary' } },
+  // ---- Daily surprise visitors (src/daily.js): a tank's guest for a day, never placed by hand (visitor: true)
+  { id: 'sandcastle', kind: 'floor', sprite_size: 'medium', color: '#e8cc8a', accent: '#c8a060', art: { shape: 'castle' }, tags: [], visitor: true },
+  { id: 'toy_pail', kind: 'floor', sprite_size: 'small', color: '#ff6a5a', accent: '#ffe070', art: { shape: 'pail' }, tags: [], visitor: true },
+  { id: 'star_friend', kind: 'floor', sprite_size: 'small', color: '#ff9a4a', accent: '#ffd0a0', art: { shape: 'starfish' }, tags: [], visitor: true },
+  { id: 'toy_lighthouse', kind: 'floor', sprite_size: 'medium', color: '#f0f0f0', accent: '#e85a4a', art: { shape: 'lighthouse' }, tags: [], visitor: true },
+  { id: 'red_float', kind: 'float', hang: 8, sprite_size: 'small', color: '#e8524a', accent: '#ffffff', art: { shape: 'buoy' }, tags: [], visitor: true },
+  { id: 'old_amphora', kind: 'floor', sprite_size: 'medium', color: '#c8784a', accent: '#8a4a2a', art: { shape: 'amphora' }, tags: [], visitor: true },
 ];

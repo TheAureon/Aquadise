@@ -16000,6 +16000,138 @@ AQ.manifest = {
     21,
     23
    ]
+  },
+  "decor.sandcastle": {
+   "file": "sprites/decor/sandcastle.png",
+   "fw": 24,
+   "fh": 24,
+   "anchor": [
+    12,
+    23
+   ],
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 1,
+     "fps": 1
+    }
+   },
+   "vis": [
+    4,
+    2,
+    19,
+    23
+   ]
+  },
+  "decor.toy_pail": {
+   "file": "sprites/decor/toy_pail.png",
+   "fw": 16,
+   "fh": 16,
+   "anchor": [
+    8,
+    15
+   ],
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 1,
+     "fps": 1
+    }
+   },
+   "vis": [
+    2,
+    2,
+    14,
+    15
+   ]
+  },
+  "decor.star_friend": {
+   "file": "sprites/decor/star_friend.png",
+   "fw": 16,
+   "fh": 16,
+   "anchor": [
+    8,
+    15
+   ],
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 1,
+     "fps": 1
+    }
+   },
+   "vis": [
+    1,
+    3,
+    14,
+    14
+   ]
+  },
+  "decor.toy_lighthouse": {
+   "file": "sprites/decor/toy_lighthouse.png",
+   "fw": 24,
+   "fh": 24,
+   "anchor": [
+    12,
+    23
+   ],
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 1,
+     "fps": 1
+    }
+   },
+   "vis": [
+    6,
+    1,
+    17,
+    23
+   ]
+  },
+  "decor.red_float": {
+   "file": "sprites/decor/red_float.png",
+   "fw": 16,
+   "fh": 16,
+   "anchor": [
+    8,
+    15
+   ],
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 1,
+     "fps": 1
+    }
+   },
+   "vis": [
+    4,
+    2,
+    12,
+    15
+   ]
+  },
+  "decor.old_amphora": {
+   "file": "sprites/decor/old_amphora.png",
+   "fw": 24,
+   "fh": 24,
+   "anchor": [
+    12,
+    23
+   ],
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 1,
+     "fps": 1
+    }
+   },
+   "vis": [
+    4,
+    1,
+    19,
+    23
+   ]
   }
  }
 };

@@ -144,7 +144,7 @@ down, nursery graduates.
 **F1. Creature songs.** *(Done.)* Each family hums a tiny motif. In a tank, the creatures you keep add their motifs to
 that tank's Ataraxia, softly, so a full tank sings a little.
 
-**F2. The nursery lullaby.** A soft lullaby (written like the Delta songs) plays in the nursery when babies
+**F2. The nursery lullaby.** *(Done.)* A soft lullaby (written like the Delta songs) plays in the nursery when babies
 are growing. It's listed in the jukebox once heard.
 
 ## Extra: loot crates
@@ -156,10 +156,10 @@ or better is guaranteed within 10 crates. Nothing is bought and nothing affects 
 
 ## G. Comfort
 
-**G1. Idle mode.** Leave the game untouched (or choose IDLE in the pause menu) and the camera drifts slowly
+**G1. Idle mode.** *(Done.)* Leave the game untouched (or choose IDLE in the pause menu) and the camera drifts slowly
 through your tanks and the sea with the music, like a screensaver. Any key or tap ends it.
 
-**G2. Daily surprises.** Each new real day, a bottle washes up, a shell appears or a tank gets a visitor
+**G2. Daily surprises.** *(Done.)* Each new real day, a bottle washes up, a shell appears or a tank gets a visitor
 decoration. There are no streaks and no penalty for missing days.
 
 ## H. German (Deutsch)

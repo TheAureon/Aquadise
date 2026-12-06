@@ -568,6 +568,16 @@ AQ.TUNING = {
   // Creature songs (src/creaturesongs.js): in a tank, the creatures hum their family's motif over ATARAXIA.
   // A motif: an instrument, its steps (chord tones counted up from where the species starts: 0, 1, 2...),
   // a beat (seconds), how long each note rings, how strong, and an octave shift.
+  // Daily surprises (src/daily.js, data/daily.js): one each new real day. A bottle gives bottlePanes glass
+  // panes, a shell shellPanes; shells lie on sand at most shellDepth px below the surface. The toast comes
+  // announceDelay s after the day's surprise appears; pickupRange: how close you swim. dayOffset: TESTING
+  // ONLY (pretend it's this many days later).
+  daily: { enabled: true, bottlePanes: 3, shellPanes: 2, shellDepth: 120, announceDelay: 5, pickupRange: 12, dayOffset: 0 },
+  // Idle mode (src/idle.js): after defaultMinutes untouched (SETTINGS > OPTIONS > IDLE MODE: off / 2 / 5 / 10)
+  // the camera drifts through the sea (sceneSeconds per view, after a creature within seaRange px of you, else
+  // drifting at driftSpeed px/s, easing at `ease`) and your tanks (tankSeconds), fading fadeSeconds between;
+  // each view's name shows for nameSeconds, and the first view says how to come back for hintSeconds.
+  idle: { defaultMinutes: 5, sceneSeconds: 22, tankSeconds: 18, seaRange: 500, driftSpeed: 9, ease: 0.6, fadeSeconds: 1.8, nameSeconds: 4, hintSeconds: 6 },
   // Loot crates (src/crates.js; what's inside and the odds: data/crates.js). Earned by playing only: a sea
   // crate washes up every seaEveryMinutes [min, max] of play at sea, one per badge tier earned, and an older
   // save's welcome gift (one per badge it already has, at most welcomeMax). Opened at the gift-shop counter.
@@ -927,6 +937,8 @@ AQ.TUNING = {
     jitter: 0.25,             // intervals vary this much either way (0.25 = 75% .. 125%)
     defaultFrequency: 'sometimes',
     recent: 4,                // songs heard among the last this many are picked less often (never the same twice in a row)
+    lullabyDelay: 4,          // the nursery's lullaby begins this many seconds after you open the nursery (babies or eggs there)
+    lullabyFade: 4,           // ...and fades over this many seconds when you leave
     titleDelay: 2.5,          // the title screen's DELTA begins this many seconds after the title appears
     offFade: 3,               // turning songs OFF fades a playing song out over this many seconds
     tailSeconds: 6,           // after a song's last note, this long for it to ring out before it counts as ended

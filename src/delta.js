@@ -307,7 +307,7 @@ AQ.Delta = (function () {
     const H = heard(), last = H.recent[H.recent.length - 1];
     const fits = (s) => (s.time === 'night' ? night : s.time === 'day' ? !night : true);
     let list = DL.all().filter((s) => fits(s) && (s.places || []).indexOf(place) >= 0);
-    if (!list.length) list = DL.all().filter((s) => fits(s) && s.id !== 'delta');
+    if (!list.length) list = DL.all().filter((s) => fits(s) && s.id !== 'delta' && !s.only);
     if (list.length > 1) list = list.filter((s) => s.id !== last);
     const recent = H.recent.slice(-cfg().recent);
     const season = AQ.Seasons && AQ.Seasons.on() ? AQ.Seasons.id() : null;   // (a song made for this season: picked more often)
@@ -363,6 +363,31 @@ AQ.Delta = (function () {
     DL.loadFiles(mix.ctx);
     songs().forEach((s) => DL.compile(s).errors.forEach((e) => console.warn('[songs] ' + e)));   // a song with a mistake says so
   };
+  // the nursery's lullaby (LITTLE TIDES): a little while after you open the nursery with babies or eggs in
+  // it, it begins (in place of any other song, unless songs are OFF); it fades when you leave. Once a visit.
+  DL.babiesHere = function (game) {
+    const A = AQ.Aquarium;
+    if (game.state !== 'aquarium' || !A || !A.biome || !AQ.Tanks || !AQ.Tanks.isNursery(A.biome)) return false;
+    const t = AQ.State.tanks && AQ.State.tanks[A.biome];
+    return !!t && ((t.creatures || []).length > 0 || (t.eggs || []).length > 0);
+  };
+  function lullaby(dt, game, f) {
+    const song = DL.byId('lullaby'), here = !!song && DL.babiesHere(game), cur = DL.playing();
+    if (!here) {
+      DL.lullT = null; DL.lullVisit = false;
+      if (cur && cur === song && DL.how === 'auto' && !DL.leaving) { DL.leaving = true; DL.player.stop(cfg().lullabyFade); }   // you left the nursery: it fades
+      if (!cur) DL.leaving = false;
+      return false;
+    }
+    DL.leaving = false;
+    if (!DL.lullVisit) { DL.lullVisit = true; DL.lullT = cfg().lullabyDelay; }
+    if (DL.lullT != null) {
+      DL.lullT -= dt;
+      if (DL.lullT <= 0 && !DL.blocked(game)) { DL.lullT = null; if (f !== 'off' && cur !== song) begin(song); }
+    }
+    return true;                                                   // (no other song begins in the nursery)
+  }
+
   // once a frame (and on the music timer, with game = null: only keeps notes flowing)
   DL.update = function (dt, game) {
     if (!DL.player) return;
@@ -385,6 +410,7 @@ AQ.Delta = (function () {
     }
     if (AQ.Jukebox && AQ.Jukebox.active()) return;                 // the jukebox chooses for now
     const f = DL.frequency(), st = game.state;
+    if (lullaby(dt, game, f)) return;
     // the title screen: DELTA itself, once each time you arrive there (unless songs are OFF)
     const atTitle = st === 'title' || (st === 'log' && AQ.LogUI && AQ.LogUI.from === 'title');
     if (!atTitle) DL.titleVisit = false;

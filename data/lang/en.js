@@ -93,6 +93,11 @@ AQ.langFiles.en = {
   'settings.seasons': 'SEASONS',   // pause the seasons (stay in this one) or let them change (src/seasons.js)
   'settings.seasons.flowing': 'CHANGING',
   'settings.seasons.paused': 'STAY IN {season}',
+  'settings.idle': 'IDLE MODE',   // the screensaver after a while untouched (src/idle.js)
+  'settings.idle.0': 'OFF',
+  'settings.idle.2': 'AFTER 2 MIN',
+  'settings.idle.5': 'AFTER 5 MIN',
+  'settings.idle.10': 'AFTER 10 MIN',
   'settings.lowEffects': 'LOW EFFECTS',   // lighter lighting and fewer particles, for slow phones
   'perf.slowHint': 'Running a bit slowly? Try LOW EFFECTS in SETTINGS > OPTIONS.',   // a toast, once, on a slow device (src/slowwatch.js)
   'settings.reduced': 'REDUCED',
@@ -156,6 +161,8 @@ AQ.langFiles.en = {
   'pause.help': 'SHOW CONTROLS',
   'pause.guide': 'GUIDE',
   'pause.settings': 'SETTINGS',
+  'pause.idle': 'IDLE',   // idle mode now: the camera drifts through the sea and your tanks
+  'idle.hint': 'ANY KEY OR TAP TO COME BACK',
   'pause.music': 'MUSIC',   // the JUKEBOX: every song you've heard, to play again
   'pause.home': 'HOME',
   'pause.title': 'PAUSED',
@@ -835,6 +842,12 @@ AQ.langFiles.en = {
   'guide.music.4': 'MUSIC (pause menu) or the station\'s jukebox lists the songs you have heard.',
   'guide.music.5': 'Play them again, with SHUFFLE or REPEAT ONE. Unheard ones show as ???.',
   'guide.music.6': 'Just for listening: nothing in the game needs it.',
+  'guide.quiet.title': 'Quiet moments',
+  'guide.quiet.1': 'Leave the game a while (or choose IDLE when paused): a slow tour of the sea and your tanks.',
+  'guide.quiet.2': 'Any key or tap brings you back. IDLE MODE (SETTINGS > OPTIONS) sets when, or turns it off.',
+  'guide.quiet.3': 'Each new day you play brings a small surprise: a bottle with a note, a shell, or a visitor in a tank.',
+  'guide.quiet.4': 'A bottle or shell shows on the map. Nothing is lost on days you don\'t play.',
+  'guide.quiet.5': 'In the nursery, while babies or eggs are there, a soft lullaby plays.',
   'guide.settings.title': 'Sound and settings',
   'guide.settings.1': 'Pause ({k:pause}) > SOUND: music and effects volume, mute and a SOUND TEST.',
   'guide.settings.1.touch': 'MENU > SETTINGS: music and effects volume, mute and a SOUND TEST.',
@@ -912,6 +925,46 @@ AQ.langFiles.en = {
   'cafe.order.8': 'Today\'s special: tide-pool toast. It\'s just toast. It\'s very good toast.',
   'badge.regular.name': 'The Regular',
   'badge.regular.desc': 'Order a drink at the station café.',
+
+  // ---------------------------------------------------------------- daily surprises (src/daily.js, data/daily.js)
+  'daily.new.bottle': 'A new day: a bottle has washed up somewhere at sea. (It shows on the map.)',
+  'daily.new.shell': 'A new day: a shell is waiting on the sand in shallow water. (It shows on the map.)',
+  'daily.new.visitor': 'A new day: the {tank} tank has a visitor today, a {name}.',
+  'daily.note': 'A note in the bottle: "{text}"',
+  'daily.note.1': 'Whoever finds this: the sea says good morning.',
+  'daily.note.2': 'I counted forty-two fish today. Then they swam off and I lost count.',
+  'daily.note.3': 'If you see a crab wearing a tiny hat, it was not me who gave it the hat.',
+  'daily.note.4': 'The tide comes in, the tide goes out. Take a deep breath with it.',
+  'daily.note.5': 'Somewhere a jellyfish is glowing just for you.',
+  'daily.note.6': 'Today\'s weather report: wet, mostly. Very wet underneath.',
+  'daily.note.7': 'A turtle once told me: there is no hurry. I believe it.',
+  'daily.note.8': 'Please return this bottle to the sea when done. It likes it there.',
+  'daily.note.9': 'The kelp waves at everyone. Wave back, it means a lot.',
+  'daily.note.10': 'I hid a shell under the third rock from the left. Or the fourth.',
+  'daily.note.11': 'Even the deepest trench has a bit of light somewhere.',
+  'daily.note.12': 'Thank you for looking after the little ones in your tanks.',
+  'daily.shellNew': 'A new shell: the {name}! ({n} of {total} found; they sit on the café counter.)',
+  'daily.shellAgain': 'Another {name}. A lovely one.',
+  'shell.cowrie': 'Cowrie',
+  'shell.scallop': 'Coral Scallop',
+  'shell.whelk': 'Whelk',
+  'shell.moon_snail': 'Moon Snail',
+  'shell.cone': 'Golden Cone',
+  'shell.abalone': 'Abalone',
+  'shell.murex': 'Pearl Murex',
+  'shell.sunrise_tellin': 'Sunrise Tellin',
+  'decor.sandcastle': 'Sandcastle',
+  'decor.toy_pail': 'Toy Pail',
+  'decor.star_friend': 'Starfish Friend',
+  'decor.toy_lighthouse': 'Toy Lighthouse',
+  'decor.red_float': 'Red Float',
+  'decor.old_amphora': 'Old Amphora',
+  'badge.beachcomber.name': 'Beachcomber',
+  'badge.beachcomber.desc': { one: 'Find a daily surprise.', other: 'Find {n} daily surprises.' },
+  'badge.beachcomber.tier2': 'Week by the Sea',
+  'badge.beachcomber.tier3': 'Old Salt',
+  'badge.shell_collector.name': 'Shell Collector',
+  'badge.shell_collector.desc': 'Find every kind of shell (one washes up on some days).',
 
   // ---------------------------------------------------------------- loot crates (src/crates.js, data/crates.js)
   'station.openCrates': { one: 'OPEN YOUR CRATE', other: 'OPEN YOUR {n} CRATES' },   // the gift-shop counter, with crates waiting
@@ -2473,6 +2526,7 @@ AQ.langFiles.en = {
   'music.ice': 'ICE SHELF',
   'music.cave': 'CAVE',
   'music.lush_cave': 'LUSH CAVE',
+  'music.nursery': 'NURSERY',
   'music.shower': 'METEOR SHOWER',
   'music.reward': 'REWARD',
   'music.nightVersion': '{name} NIGHT',   // the night version of a piece in the sound test
@@ -2507,6 +2561,7 @@ AQ.langFiles.en = {
   'song.hill': 'KITE WEATHER',
   'song.station': 'ORBIT GARDEN',
   'song.night': 'MOON POOL',
+  'song.lullaby': 'LITTLE TIDES',   // the nursery lullaby
 
   // ---------------------------------------------------------------- sound effects (sound test)
   'sfx.swing': 'NET SWING',

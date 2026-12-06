@@ -79,6 +79,8 @@ AQ.Cafe = (function () {
     ctx.fillStyle = '#e8524a'; ctx.fillRect(cx + 13, fy - 27, 2, 1);                                   // its little red light
     if (!U.calm()) for (let k = 0; k < 3; k++) { const a = (t * 0.6 + k / 3) % 1; ctx.fillStyle = `rgba(240,240,250,${(0.5 * (1 - a)).toFixed(2)})`; ctx.fillRect(cx + 9 + Math.round(Math.sin(t * 2 + k) * 1.5), fy - 32 - Math.round(a * 10), 1, 1); }   // steam
     ctx.fillStyle = '#f0e0d0'; ctx.fillRect(cx - 16, fy - 21, 9, 1); ctx.fillStyle = '#ffb8c8'; ctx.fillRect(cx - 15, fy - 24, 7, 3); ctx.fillStyle = '#ffe0a0'; ctx.fillRect(cx - 15, fy - 25, 7, 1);   // a cake
+    // a little ledge of the shells you've found (daily surprises, src/daily.js)
+    if (AQ.Daily && AQ.Daily.shellCount()) { ctx.fillStyle = '#8a6448'; ctx.fillRect(cx - 24, fy - 41, 44, 2); AQ.Daily.drawShells(ctx, cx - 22, fy - 42); }   // (on the wall, over the counter)
     for (const sx of [cx - 32, c.x1 - 8]) { ctx.fillStyle = '#4a3a30'; ctx.fillRect(sx, fy - 9, 1, 5); ctx.fillStyle = '#c86a50'; ctx.fillRect(sx - 2, fy - 10, 5, 2); }   // stools
   };
 

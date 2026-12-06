@@ -4,6 +4,7 @@
 //
 // A song:
 //   id, places (where it is picked; see AQ.data.music.ataraxia for the place ids), time: day | night | any
+//   only: true = played only by its own rule, never picked as a place's song (the nursery's lullaby)
 //   seasons: optional ['spring', ...]: picked more often in those seasons (AQ.TUNING.delta.seasonFavour)
 //   bpm, meter (beats in a bar: 4 or 3), lead (the melody's instrument), counter, bass (instrument), pad (true)
 //   form: the order its sections play in (a section can come back)
@@ -261,5 +262,27 @@ AQ.data.songs = [
       A3: { like: 'A2', dyn: 0.64, to: 0.68, arp: { inst: 'chip', pat: '0+ . . 2+ . . 3+ .', vel: 0.4 } },
       outro: { bars: 4, dyn: 0.45, to: 0.25, chords: 'Bbmaj7 | Ebmaj7 | Bbmaj7 | Bbmaj7',
         melody: 'D5:1 F5:1 C6:1.5 Bb5:0.5 | Bb5:2 G5:2 | F5:2 D5:2 | r:4', bass: 'Bb1:4 | Eb2:4 | Bb1:4 | Bb1:4' }
+    } },
+
+  // ---------------------------------------------------------------- LITTLE TIDES: the nursery lullaby (F major, a slow music-box waltz)
+  // Only in the nursery, while babies or eggs are there (src/delta.js); never picked anywhere else.
+  { id: 'lullaby', places: ['nursery'], only: true, time: 'any', bpm: 56, meter: 3, lead: 'bell', counter: 'glass', bass: 'bass', pad: true, ring: 9, echo: 1.5,
+    form: ['intro', 'A', 'B', 'A2', 'outro'],
+    sections: {
+      intro: { bars: 4, dyn: 0.22, to: 0.3, chords: 'F | Bbmaj7 | F | Csus4:2 C:1',
+        arp: { inst: 'harp', pat: '0 . 1 . 2 .', vel: 0.45 }, bass: 'F2:3 | Bb1:3 | F2:3 | C2:3' },
+      A: { bars: 8, dyn: 0.3, to: 0.36, chords: 'F | Dm7 | Bbmaj7 | C | F | Am7 | Bbmaj7:2 C:1 | F',
+        melody: 'C5:1 A4:1 G4:1 | F4:1.5 G4:1.5 | D5:2 C5:1 | C5:3 | C5:1 A4:1 G4:1 | E4:1.5 A4:1.5 | G4:1 A4:1 G4:1 | F4:3',
+        arp: { inst: 'harp', pat: '0 . 1 . 2 .', vel: 0.42 },
+        bass: 'F2:3 | D2:3 | Bb1:3 | C2:3 | F2:3 | A1:3 | Bb1:2 C2:1 | F2:3' },
+      B: { bars: 8, dyn: 0.32, to: 0.38, chords: 'Bbmaj7 | F/A | Gm7 | C | Bbmaj7 | F/A | Gm7:2 C:1 | Csus4:2 C:1', mel: 'glass',
+        melody: 'D5:1 C5:1 Bb4:1 | A4:3 | Bb4:1 A4:1 G4:1 | E4:3 | D5:1 C5:1 Bb4:1 | A4:1.5 C5:1.5 | Bb4:1 A4:1 G4:1 | G4:3',
+        arp: { inst: 'harp', pat: '0 . 2 . 1 .', vel: 0.4 },
+        bass: 'Bb1:3 | A1:3 | G1:3 | C2:3 | Bb1:3 | A1:3 | G1:2 C2:1 | C2:3' },
+      A2: { like: 'A', dyn: 0.32, to: 0.26,
+        counter: 'r:3 | r:1 F5:2 | r:3 | r:1 E5:2 | r:3 | r:1 C5:2 | r:3 | A4:3', ctr: 'harp' },
+      outro: { bars: 4, dyn: 0.24, to: 0.12, chords: 'Bbmaj7 | F | Bbmaj7:2 C:1 | F',
+        melody: 'C5:1 A4:1 G4:1 | F4:3 | G4:3 | F4:3', arp: { inst: 'harp', pat: '0 . 1 . 2 .', vel: 0.3 },
+        bass: 'Bb1:3 | F2:3 | Bb1:2 C2:1 | F2:3' }
     } }
 ];

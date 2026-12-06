@@ -112,7 +112,11 @@ AQ.Game = (function () {
     // REDO TUTORIAL's question (from any screen) has the input to itself while it's up
     if (AQ.Redo && AQ.Redo.dialog && !AQ.Transition.active) { AQ.Redo.update(G); AQ.Transition.update(dt); I.endFrame(); return; }
 
-    if (AQ.Touch && AQ.Touch.updateMenu(G)) {
+    if (AQ.Idle && AQ.Idle.watch(dt, G)) { AQ.Transition.update(dt); I.endFrame(); return; }   // (the key / tap that ended idle mode is used up)
+
+    if (AQ.Idle && AQ.Idle.on) {
+      AQ.Idle.tick(dt, G);                         // idle mode: the camera drifts through the sea and your tanks
+    } else if (AQ.Touch && AQ.Touch.updateMenu(G)) {
       // the touch MENU panel is open: the game waits underneath
     } else if (AQ.Crates && AQ.Crates.screen) {
       AQ.Crates.update(dt);                        // the crate screen (the gift shop): the game waits underneath
@@ -172,7 +176,8 @@ AQ.Game = (function () {
     if (AQ.Seasons && G.player) AQ.Seasons.update(dt, G);
     if (AQ.NightLights && G.player) AQ.NightLights.update(dt, G);
     if (AQ.Migrations && G.player) AQ.Migrations.update(dt, G);
-    if (AQ.Crates && G.player) AQ.Crates.update2(dt, G);             // a sea crate washing up now and then
+    if (AQ.Crates && G.player) AQ.Crates.update2(dt, G);
+    if (AQ.Daily && G.player) AQ.Daily.update(dt, G);               // the day's surprise: a bottle, a shell or a tank's visitor             // a sea crate washing up now and then
     if (AQ.Grottoes && G.player) AQ.Grottoes.update(dt, G);         // a grotto's message bottle
     if (AQ.Friends && G.player) AQ.Friends.update(dt, G);           // creature friendships: calm visits, friends following, gifts   // a whale, mantas or turtles crossing the open ocean now and then   // glowing plankton in your wake, glowing creatures' trails   // the season: redraws plants when it turns, drifting specks
     if (AQ.Weather && G.player) AQ.Weather.update(dt, G);   // each sea region's weather (rain, fog, waves, storms)
@@ -188,6 +193,7 @@ AQ.Game = (function () {
     if (AQ.Gfx) AQ.Gfx.markWorld();             // (if a screen didn't mark it: everything so far is the world)
     if (AQ.Redo) AQ.Redo.draw(AQ.Render.ctx);  // REDO TUTORIAL's question, over whatever screen asked
     AQ.Transition.draw(AQ.Render.ctx);
+    if (AQ.Idle) AQ.Idle.draw(AQ.Render.ctx);   // idle mode: the fades between views, each view's name
     if (AQ.Gfx) { AQ.Gfx.drawOverlay(AQ.Render.ctx); AQ.Gfx.present(G); }   // show the frame (CLASSIC: #game as it is); (testing: frame times)
     if (AQ.Touch) AQ.Touch.drawOverlay(G);     // the on-screen touch controls (their own canvas, screen px)
   }
@@ -199,7 +205,7 @@ AQ.Game = (function () {
     if (G.state === 'aquarium' || (G.state === 'log' && AQ.LogUI.from === 'aquarium')) {
       AQ.Aquarium.draw(ctx, G);                  // (marks the world itself, between the tank and its interface)
       if (G.state === 'log') { mark(); AQ.LogUI.draw(ctx, G); }
-      else { if (AQ.Tips) AQ.Tips.draw(ctx, G); if (AQ.Badges) AQ.Badges.drawToast(ctx, G); }
+      else if (!(AQ.Idle && AQ.Idle.on)) { if (AQ.Tips) AQ.Tips.draw(ctx, G); if (AQ.Badges) AQ.Badges.drawToast(ctx, G); }
       return;
     }
     const title = G.state === 'title' || (G.state === 'log' && AQ.LogUI.from === 'title') || (G.state === 'guide' && AQ.Guide.from === 'title');
@@ -208,7 +214,7 @@ AQ.Game = (function () {
       const sc = AQ.Scenes.cur(G);
       sc.draw(ctx, G);
       mark();
-      if (sc.drawUI) sc.drawUI(ctx, G);                                 // (its prompts and labels: interface)
+      if (sc.drawUI && !(AQ.Idle && AQ.Idle.on)) sc.drawUI(ctx, G);                                 // (its prompts and labels: interface)
       drawOverlays(ctx);
       return;
     }
@@ -222,6 +228,7 @@ AQ.Game = (function () {
     if (AQ.Grottoes && !title) AQ.Grottoes.draw(ctx, G);                   // cracks in the rock, open grottoes
     if (AQ.Bottles && !title) AQ.Bottles.draw(ctx);
     if (AQ.Crates && !title) AQ.Crates.drawSea(ctx);
+    if (AQ.Daily && !title) AQ.Daily.drawSea(ctx);
     if (!title) AQ.Scenes.drawEntranceCue(ctx, G);
     if (AQ.Doors) AQ.Doors.draw(ctx);
     if (AQ.Creatures) AQ.Creatures.drawBack(ctx, G);
@@ -253,6 +260,7 @@ AQ.Game = (function () {
     drawOverlays(ctx);
   }
   function drawOverlays(ctx) {
+    if (AQ.Idle && AQ.Idle.on) return;                                   // idle mode: just the view (src/idle.js draws its fades)
     if (G.state === 'guide') { AQ.Guide.draw(ctx); return; }              // the book covers the HUD (no text underneath)
     if (G.state === 'jukebox') { AQ.Jukebox.draw(ctx); return; }          // the MUSIC page too
     AQ.HUD.draw(ctx, G);

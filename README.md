@@ -172,6 +172,24 @@ The chances are always shown on the crate screen, and at least one Rare (or bett
 10 crates. A count of crates to open sits under the glass panes, top right. Badges: CRATE OPENER (1 / 10 /
 50) and JACKPOT (secret: a legendary piece). Saved as numbers only (`AQ.State.crates`).
 
+**Idle mode** (`src/idle.js`, `AQ.TUNING.idle`): leave the game untouched for a while (SETTINGS > OPTIONS >
+IDLE MODE: after 2, 5 (the default) or 10 minutes, or OFF), or choose IDLE in the pause menu, and it
+becomes a slow screensaver with the music: the camera drifts through the sea after its creatures (along
+the station or the hill if you're there), then into one of your tanks, then back out, fading between
+views and showing each one's name for a moment. Nothing plays for you: you don't move, catch or earn
+anything. Any key, click or tap ends it and puts you back exactly where you were (in a tank, that tank).
+
+**Daily surprises** (`src/daily.js`, `data/daily.js`, `AQ.TUNING.daily`): each new real day you play (your
+own midnight) brings one small surprise, announced by a toast:
+- a **bottle** washed up at the surface somewhere you can reach, with a short note (12, in turn) and
+  3 glass panes;
+- a **shell** on the sand in shallow water (8 kinds, 2 glass panes; your shells sit on a little ledge
+  over the café counter);
+- a **visitor** in one of your tanks for the day (a sandcastle, a toy pail, a starfish friend, a toy
+  lighthouse, a red float or an old amphora). It doesn't count for the tank's vibe and can't be moved.
+A bottle or shell shows on the map. No streaks: a day you don't play costs nothing, and an uncollected
+surprise just makes way for the next. Badges: BEACHCOMBER (1 / 7 / 30) and SHELL COLLECTOR (every shell).
+
 **Tank lighting moods:** the small light icon left of PHOTO switches a tank between DAYLIGHT, GOLDEN HOUR
 (a warm sunset wash), MOONLIGHT (a cool blue dark with a pale beam) and GLOW (deep dark: glowing creatures
 and decor shine, and every creature gets a soft halo of its colour). Saved per tank; photos, the TANKS
@@ -1073,6 +1091,10 @@ before that), and pauses while the tab is hidden.
   notes). In a tank, the creatures you keep add their motifs to ATARAXIA now and then, softly, built from
   the chord it's playing so they always fit; the more kinds live there, the more often one sings, and a
   tiny note rises over it. Quiet with ATARAXIA off, during a DELTA song, in photo mode and in the nursery.
+- **The nursery lullaby** (LITTLE TIDES, `lullaby` in data/songs.js): a slow music-box waltz in F that
+  quotes DELTA's motif. A few seconds after you open the nursery with babies or eggs in it, it begins
+  (in place of any other song, unless DELTA is OFF; `delta.lullabyDelay`), and it fades when you leave
+  (`delta.lullabyFade`). Never picked anywhere else (`only: true`); in the jukebox once heard.
 - **The music mixer and instruments** (`src/musicmix.js`, `src/instruments.js`): all synthesized.
   A felt piano, bells, glass, harp, marimba, warm / glassy / airy pads, a sub bass, a soft chiptune
   voice and hushed percussion, with small human touches (timing, velocity, slow pitch drift). The
@@ -1139,6 +1161,7 @@ data/world.js         world layout: floor profile, biome rects/palettes/props, t
 data/creatures.js     every creature + plant (behaviour, params, spawn rules, hints)
 data/decorations.js   aquarium decorations (tags, theme biomes, unlock tiers, glow)
 data/crates.js        loot crates: rarities, their chances, pity, the crate-only decorations
+data/daily.js         daily surprises: the kinds, the shells, the tank visitors, how many notes
 data/aquarium.js      per-biome tank looks (water colours, light, darkness, particles)
 data/scenes.js        layout of the aquarium building (floors, ladders, tank spots, pad, windows)
 data/sprite-spec.js   sprite size classes + animation rows
@@ -1184,6 +1207,8 @@ src/creaturesongs.js  creature songs: each family's motif, sung over a tank's AT
 src/family.js         the family tree: birth records, generations, rare colours passed down, the tree
 src/cafe.js           the station's café & gift shop: posters, plushies, decor, the counter
 src/crates.js         loot crates: sea crates, badge rewards, the crate screen (odds, pity), what's inside
+src/idle.js           idle mode: the screensaver tour of the sea and your tanks, waking on any input
+src/daily.js          daily surprises: a bottle, a shell or a tank's visitor each new real day
 src/album.js          the photo album: kept photos, the log's PHOTOS tab, covers, its own backup
 src/friends.js        creature friendships: calm visits, friends following, gifts, hearts
 src/grottoes.js       hidden grottoes behind cracked rock: placement, prying open, contents, letters

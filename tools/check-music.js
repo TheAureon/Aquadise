@@ -61,7 +61,7 @@ function dataCheck() {
     if (ids.has(s.id)) out.errors.push(`song ${s.id}: the id is used twice`); ids.add(s.id);
     if (!AQ.Lang.has(`song.${s.id}`, 'en')) out.errors.push(`song ${s.id}: no name (song.${s.id} in data/lang/en.js)`);
     if (!s.form || !s.form.length) out.errors.push(`song ${s.id}: no form`);
-    (s.places || []).forEach((p) => { if (places.indexOf(p) < 0) out.errors.push(`song ${s.id}: unknown place "${p}"`); });
+    (s.places || []).forEach((p) => { if (places.indexOf(p) < 0 && !(s.only && p === 'nursery')) out.errors.push(`song ${s.id}: unknown place "${p}"`); });
     if (['day', 'night', 'any'].indexOf(s.time) < 0) out.errors.push(`song ${s.id}: time must be day, night or any`);
     s._compiled = null;
     const c = D.compile(s);

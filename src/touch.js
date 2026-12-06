@@ -108,7 +108,7 @@ AQ.Touch = (function () {
     if (!T.active() || T.portrait || !game) return {};
     if (game.state === 'map') return { menu: true, close: true };                 // (a tap anywhere on the map closes it too)
     if (game.state === 'touchtest') return { stick: true, jump: true, bait: true, sneak: true, interact: true, listen: true };   // TOUCH TEST: all of them, to try
-    if (game.state !== 'play' || (AQ.Crates && AQ.Crates.screen)) return {};   // (the crate screen has its own buttons)
+    if (game.state !== 'play' || (AQ.Crates && AQ.Crates.screen) || (AQ.Idle && AQ.Idle.on)) return {};   // (the crate screen has its own buttons)
     return { menu: true, stick: true, jump: true, sneak: true, bait: game.scene === 'world', interact: interactUp(), listen: game.scene === 'world' && !!AQ.Hydro && AQ.Hydro.unlocked(),
       view: game.scene === 'station' };                                             // the building's whole view (the V key)
   }
