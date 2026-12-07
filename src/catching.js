@@ -54,6 +54,9 @@ AQ.Catching = (function () {
       if (s.t >= T().activeFrom && s.t <= T().activeTo) {
         const net = netCircle(game, s.aim, U.lerp(-0.8, 0.8, U.clamp((s.t - T().activeFrom) / (T().activeTo - T().activeFrom), 0, 1)));
         s.net = net;
+        // a swoosh: a few glints trail behind the hoop, a bubble now and then
+        if (!s.last || Math.hypot(net.x - s.last.x, net.y - s.last.y) > 2) { AQ.FX.add({ type: 'trail', x: net.x + R.range(-2, 2), y: net.y + R.range(-2, 2), life: 0.35, color: '#e8fbff' }); s.last = { x: net.x, y: net.y }; }
+        if (R.chance(0.25) && AQ.World.water(net.x, net.y)) AQ.FX.bubble(net.x, net.y, false);
         checkHits(game, net, s);
       }
       if (prog >= 1) { K.swing = null; K.holdAim = s.aim; nearMisses(game, s); }
@@ -131,6 +134,7 @@ AQ.Catching = (function () {
         s.msg = true;
         AQ.HUD.toast(AQ.t(c.hidden ? (c.pryable ? 'catch.wedged' : 'catch.hiding') : (c.bhv.missKey && !c.decoy) ? c.bhv.missKey : 'catch.slipped'), '#cfe8ff');
         AQ.FX.puff(cx, cy, 'rgba(255,255,255,0.5)', 3);
+        if (AQ.Juice) AQ.Juice.kick(AQ.TUNING.juice.kick.miss);
       }
     }
   }
@@ -157,6 +161,8 @@ AQ.Catching = (function () {
     const isNew = AQ.Collection.recordHarvest(c.def);
     if (AQ.Nudges) AQ.Nudges.caught();
     AQ.FX.sparkle(c.x, c.y - 5, '#cfffbf', 8);
+    AQ.FX.ring(c.x, c.y - 5, '#cfffbf', 10);
+    if (isNew && AQ.Juice) AQ.Juice.bump = AQ.TUNING.juice.bumpSeconds;
     AQ.HUD.toast(AQ.t(isNew ? 'catch.harvestedNew' : 'catch.harvested', { name: c.def.name }), isNew ? '#ffe36b' : '#cfffbf');
     AQ.Audio.play('harvest');
   }
@@ -178,9 +184,10 @@ AQ.Catching = (function () {
     const isNew = AQ.Collection.recordCatch(c.def, c.sex);
     if (AQ.Nudges) AQ.Nudges.caught();
     AQ.FX.sparkle(c.x, c.y, '#fff7c2', 12);
-    AQ.FX.text(c.x, c.y - 8, AQ.t(pried ? 'catch.pried' : 'catch.gotIt'), '#ffe36b');
+    if (AQ.Juice) AQ.Juice.caught(c.x, c.y, { isNew, rare: !!c.def.rare });   // hit-stop, shake, ring, confetti, chains
+    AQ.FX.pop(c.x, c.y - 8, AQ.t(pried ? 'catch.pried' : 'catch.gotIt'), '#ffe36b');
     AQ.HUD.toast(AQ.t(isNew ? 'catch.caughtNew' : 'catch.caught', { name: c.def.name }), isNew ? '#ffe36b' : '#ffffff', 3);
-    AQ.Audio.play('catch', { rare: !!c.def.rare });
+    AQ.Audio.play('catch', { rare: !!c.def.rare, up: AQ.Juice ? AQ.Juice.chainPitch() : 0 });
     if (AQ.Tips) AQ.Tips.event('catch'); if (AQ.Touch) AQ.Touch.buzz('catch');   // a light buzz (touch, VIBRATION on)
     if (AQ.Dive) AQ.Dive.event('catch');
   }

@@ -1063,6 +1063,7 @@ AQ.langFiles.en = {
   'catch.tooStrong': 'Too strong for this net! Find a better net in a chest.',
   'catch.pried': 'PRIED!',
   'catch.gotIt': 'GOT IT!',
+  'catch.chain': 'CHAIN x{n}!',
   'catch.caught': 'Caught {name}!',
   'catch.caughtNew': 'Caught {name}!  NEW!',
   'catch.shove': '{name} shoves you away!',
