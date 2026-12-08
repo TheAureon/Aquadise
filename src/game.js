@@ -179,7 +179,8 @@ AQ.Game = (function () {
     if (AQ.NightLights && G.player) AQ.NightLights.update(dt, G);
     if (AQ.Migrations && G.player) AQ.Migrations.update(dt, G);
     if (AQ.Crates && G.player) AQ.Crates.update2(dt, G);
-    if (AQ.Daily && G.player) AQ.Daily.update(dt, G);               // the day's surprise: a bottle, a shell or a tank's visitor             // a sea crate washing up now and then
+    if (AQ.Daily && G.player) AQ.Daily.update(dt, G);
+    if (AQ.Retention && G.player) AQ.Retention.update(dt, G);       // dive days (a crate every few days you play)               // the day's surprise: a bottle, a shell or a tank's visitor             // a sea crate washing up now and then
     if (AQ.Grottoes && G.player) AQ.Grottoes.update(dt, G);         // a grotto's message bottle
     if (AQ.Friends && G.player) AQ.Friends.update(dt, G);           // creature friendships: calm visits, friends following, gifts   // a whale, mantas or turtles crossing the open ocean now and then   // glowing plankton in your wake, glowing creatures' trails   // the season: redraws plants when it turns, drifting specks
     if (AQ.Weather && G.player) AQ.Weather.update(dt, G);   // each sea region's weather (rain, fog, waves, storms)
