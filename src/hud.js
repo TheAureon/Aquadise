@@ -120,7 +120,8 @@ AQ.HUD = (function () {
     const base = helpOn ? vh - 28 : vh - 20;                     // above the controls hint while it's showing
     shown.forEach((t, i) => {
       ctx.globalAlpha = Math.min(1, t.t * 5, (t.life - t.t) * 2.5);
-      F.draw(ctx, t.text, vw / 2, base - (shown.length - 1 - i) * 8, t.color, { align: 'center', shadow: SH });
+      const q = Math.min(1, t.t * 6), rise = Math.round((1 - q) * (1 - q) * 6);   // slides up into place
+      F.draw(ctx, t.text, vw / 2, base - (shown.length - 1 - i) * 8 + rise, t.color, { align: 'center', shadow: SH });
       ctx.globalAlpha = 1;
     });
     // help (first moments only, or when H is pressed)

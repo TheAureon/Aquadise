@@ -16,8 +16,11 @@ var AQ = (typeof AQ !== 'undefined') ? AQ : {};
   reg('swing', 'net', (c, o, t) => H.noise(c, o, t, { f: 500, f2: 1700, q: 0.8, a: 0.05, d: 0.16, v: 0.13 }), { minGap: 0.12 });
   reg('catch', 'net', (c, o, t, op) => {
     if (op && op.rare) return A.sounds.catch_rare.fn(c, o, t, op);
-    H.tone(c, o, t, { f: m(60), v: 0.06, d: 0.5, a: 0.01, type: 'triangle', lp: 1200 });
-    return run(c, o, t, [72, 76, 79, 84], 0.07, 0.09, 0.7);
+    const up = (op && op.up) || 0;                                   // catch chains: the jingle climbs a semitone a link
+    H.tone(c, o, t, { f: m(60 + up), v: 0.06, d: 0.5, a: 0.01, type: 'triangle', lp: 1200 });
+    const d = run(c, o, t, [72, 76, 79, 84].map((n) => n + up), 0.07, 0.09, 0.7);
+    if (up >= 3) H.bell(c, o, t + 0.32, m(91 + up), 0.03, 0.5);      // a high sparkle on a long chain
+    return d;
   }, { important: true, minGap: 0.2 });
   reg('catch_rare', 'net', (c, o, t) => {
     H.tone(c, o, t, { f: m(60), v: 0.06, d: 0.9, a: 0.02, type: 'triangle', lp: 1200 });

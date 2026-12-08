@@ -451,6 +451,20 @@ AQ.TUNING = {
       lowest: 'classic'       // the lowest level it may step down to ('low' keeps the shader layer on)
     }
   },
+  // Game feel ("juice", src/juice.js): a soft camera shake, a tiny pause on a catch (hit-stop), rings
+  // and confetti, popping text, a bump on the HUD counter and catch chains. Gentle on purpose (a cozy game).
+  // REDUCE FLASHING turns the shake and the white flash ring off; LOW EFFECTS uses fewer particles.
+  juice: {
+    enabled: true,
+    shake: true,              // the camera shake (false: never)
+    shakeMax: 3,              // px at full strength
+    shakeDecay: 1.8,          // strength lost per second (1 = gone in a second)
+    hitStop: { catch: 0.05, catchNew: 0.09, rare: 0.13, chest: 0.07 },   // seconds the world holds still
+    kick: { catch: 0.28, catchNew: 0.45, rare: 0.6, miss: 0.12, knock: 0.4, chest: 0.5 },   // shake strength (0-1)
+    chainSeconds: 6,          // catches this close together make a CHAIN (x2, x3, ...)
+    chainMaxPitch: 7,         // the catch jingle climbs a semitone per chain link, up to this many
+    bumpSeconds: 0.5          // the HUD counter's little jump when a new species is logged
+  },
   // LOW EFFECTS (SETTINGS > OPTIONS, for slow phones): lighter lighting (3 light rings instead of 8, no
   // coloured glow), no marine snow or light shafts, fewer particles, and the aquarium's whole-building view
   // redrawn every few frames. Off by default.

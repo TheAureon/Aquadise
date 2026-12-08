@@ -107,6 +107,7 @@ AQ.Game = (function () {
     const I = AQ.Input;
     G.time += dt;
     AQ.Render.t = G.time;
+    if (AQ.Juice) AQ.Juice.update(dt);          // game feel: the camera shake fades, hit-stop counts down
     if (AQ.Touch) AQ.Touch.update(dt, G);
     if (AQ.Gfx) AQ.Gfx.update(G);               // (testing keys for the graphics, when debug.gfx is on)
     // REDO TUTORIAL's question (from any screen) has the input to itself while it's up
@@ -143,7 +144,8 @@ AQ.Game = (function () {
         if (AQ.Keys.pressed('guide') && AQ.Guide) { AQ.Guide.open(G, 'play'); I.endFrame(); return; }
         if (AQ.Keys.pressed('pause')) { if (G.state === 'map') G.state = 'play'; else { G.state = 'pause'; AQ.PauseUI.sel = 0; I.endFrame(); return; } }
       }
-      AQ.Scenes.cur(G).update(dt, G, frozen ? NO_INPUT : I);
+      if (!(AQ.Juice && AQ.Juice.frozen())) AQ.Scenes.cur(G).update(dt, G, frozen ? NO_INPUT : I);   // (hit-stop: the world holds still a blink)
+      else AQ.FX.update(dt * 0.25, AQ.World);       // ...while the catch's sparkles keep blooming, slowly
       if (AQ.Gulls) AQ.Gulls.update(dt, G);         // distant seagulls in the sky (sea + hill)
       if (AQ.ShootingStars) AQ.ShootingStars.update(dt, G);   // night streaks (sky, water glow, portholes)
       AQ.HUD.update(dt, G);
