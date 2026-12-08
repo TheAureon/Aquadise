@@ -680,6 +680,8 @@ AQ.LogUI = (function () {
     const T = AQ.t, times = (n) => T('log.rec.times', { n });
     if (has) rec.push([T('log.rec.caught'), times(AQ.State.collection[d.id]), C.title]);
     if (has && AQ.Sex.has(d)) { rec.push([T('log.rec.male'), T(lg.m ? 'log.rec.yes' : 'log.rec.notYet'), lg.m ? AQ.Sex.COLOR.m : C.hint]); rec.push([T('log.rec.female'), T(lg.f ? 'log.rec.yes' : 'log.rec.notYet'), lg.f ? AQ.Sex.COLOR.f : C.hint]); }
+    const best = AQ.Retention ? AQ.Retention.best(d.id) : 0;
+    if (has && best) rec.push([T('log.rec.best'), T('log.rec.cm', { size: AQ.Retention.fmt(best) }), '#9ff3ff']);
     if (lg.bred) rec.push([T('log.rec.bred'), T('log.rec.bredYes'), '#ff9fc0']);
     const inNursery = AQ.Nursery ? AQ.Nursery.tank().creatures.filter((e) => e.id === d.id).length + (AQ.Nursery.tank().eggs || []).filter((e) => e.id === d.id).length : 0;
     if (inNursery) rec.push([T('log.rec.inNursery'), times(inNursery), '#ffd8e8']);

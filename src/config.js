@@ -465,6 +465,18 @@ AQ.TUNING = {
     chainMaxPitch: 7,         // the catch jingle climbs a semitone per chain link, up to this many
     bumpSeconds: 0.5          // the HUD counter's little jump when a new species is logged
   },
+  // Reasons to come back (src/retention.js). Nothing is ever lost: dive days are a running total, not a streak.
+  retention: {
+    enabled: true,
+    crateEveryDays: 3,        // every this many days you play gives a crate
+    sizeSpread: 0.35,         // how much catch sizes vary around a species' usual size
+    giantChance: 0.04,        // chance a catch is a GIANT...
+    giant: [1.4, 1.8],        // ...this many times the usual size
+    almostLeft: 3,
+    skipBiomes: ['starfall'],   // no biome progress for these            // a new species with this many or fewer left in its biome says so
+    chainPanesEvery: 5,       // every this many catch chain links drops glass panes...
+    chainPanes: 2             // ...this many (plus one more for each further step)
+  },
   // LOW EFFECTS (SETTINGS > OPTIONS, for slow phones): lighter lighting (3 light rings instead of 8, no
   // coloured glow), no marine snow or light shafts, fewer particles, and the aquarium's whole-building view
   // redrawn every few frames. Off by default.
