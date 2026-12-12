@@ -163,6 +163,7 @@ AQ.Catching = (function () {
     AQ.FX.sparkle(c.x, c.y - 5, '#cfffbf', 8);
     AQ.FX.ring(c.x, c.y - 5, '#cfffbf', 10);
     if (isNew && AQ.Juice) AQ.Juice.bump = AQ.TUNING.juice.bumpSeconds;
+    if (AQ.Retention) AQ.Retention.harvested(c.def, c.x, c.y - 5, isNew);
     AQ.HUD.toast(AQ.t(isNew ? 'catch.harvestedNew' : 'catch.harvested', { name: c.def.name }), isNew ? '#ffe36b' : '#cfffbf');
     AQ.Audio.play('harvest');
   }
@@ -184,7 +185,8 @@ AQ.Catching = (function () {
     const isNew = AQ.Collection.recordCatch(c.def, c.sex);
     if (AQ.Nudges) AQ.Nudges.caught();
     AQ.FX.sparkle(c.x, c.y, '#fff7c2', 12);
-    if (AQ.Juice) AQ.Juice.caught(c.x, c.y, { isNew, rare: !!c.def.rare });   // hit-stop, shake, ring, confetti, chains
+    const link = AQ.Juice ? AQ.Juice.caught(c.x, c.y, { isNew, rare: !!c.def.rare }) : 1;   // hit-stop, shake, ring, confetti, chains
+    if (AQ.Retention) { AQ.Retention.caught(c.def, c.x, c.y, isNew); AQ.Retention.chain(link, c.x, c.y); }   // its size, the biome's progress, chain panes
     AQ.FX.pop(c.x, c.y - 8, AQ.t(pried ? 'catch.pried' : 'catch.gotIt'), '#ffe36b');
     AQ.HUD.toast(AQ.t(isNew ? 'catch.caughtNew' : 'catch.caught', { name: c.def.name }), isNew ? '#ffe36b' : '#ffffff', 3);
     AQ.Audio.play('catch', { rare: !!c.def.rare, up: AQ.Juice ? AQ.Juice.chainPitch() : 0 });
