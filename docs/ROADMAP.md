@@ -164,15 +164,15 @@ decoration. There are no streaks and no penalty for missing days.
 
 ## H. German (Deutsch)
 
-**H1. The letters.** Ä, Ö and Ü (and ß) in the pixel font, drawn in its style. Check that every screen still
+**H1. The letters.** *(Done.)* Ä, Ö and Ü (and ß) in the pixel font, drawn in its style. Check that every screen still
 fits German's longer words with the PSEUDO language and a German sample.
 
-**H2. The translation.**
+**H2. The translation.** *(Done.)*
 - All of the game's text (about 2,500 lines, by then a few hundred more), with German plural forms.
 - Uses the existing `tools/lang-csv.js`, so a native speaker can review or edit it in a spreadsheet.
 - I'll translate it carefully and naturally, but a native speaker's read is still worth it for the tone.
 
-**H3. Layout and polish.**
+**H3. Layout and polish.** *(Done.)*
 - `node tools/check-game.js --lang de` screenshots of every screen, with shorter wording where text
   squeezes.
 - The Guide, the songs' names, docs and the README.

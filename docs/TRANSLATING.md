@@ -99,6 +99,13 @@ on the right translated. Translators never need to touch the game code.
   This opens the game in a hidden browser, visits all the main screens in your language, and
   reports console errors and missing letters. With `--shots`, it saves a screenshot of every screen
   to the `shots` folder, so you can scroll through them.
+- **Find text that's too long:**
+  ```
+  node tools/check-game.js --lang de --squeeze 0.8
+  ```
+  lists, screen by screen, every text squeezed narrower than 80% of its width or cut short with
+  "..". Those are the ones worth a shorter wording. (A few labels on the building's tank windows are
+  cut in every language, because the window is half off the screen.)
 
   It needs Playwright once:
   ```
@@ -117,15 +124,15 @@ on the right translated. Translators never need to touch the game code.
 The pixel font is drawn letter by letter in `data/glyphs.js`. It has:
 
 ```
-A-Z  0-9  . , ! ? : ; - + / ( ) ' % < > [ ] = * # & ^ ~ "  ♥ ♂ ♀ ✦  (and the space)
+A-Z  0-9  . , ! ? : ; - + / ( ) ' % < > [ ] = * # & ^ ~ "  ♥ ♂ ♀ ✦  Ä Ö Ü É  (and the space)
 ```
 
-That's all; there are no accented letters yet. Any other character draws as a small box, and
-both `lang-check` and `check-game` list which ones your language uses. To add a letter (É, Ñ,
-Ü, Ç...), add one line to `AQ.data.glyphs` in `data/glyphs.js`: 5 rows of `#` (lit) and `.`
+(ß needs no glyph: in capitals it becomes SS.) Any other character draws as a small box, and
+both `lang-check` and `check-game` list which ones your language uses. To add a letter (Ñ, Ç,
+È...), add one line to `AQ.data.glyphs` in `data/glyphs.js`: 5 rows of `#` (lit) and `.`
 (empty), usually 3 wide. Nothing else needs to change. Only capitals are needed. Wider letters are
-fine, since each letter advances by its own width. The font is 5 pixels tall, so accents must fit
-inside those rows (look at how `Q` and `!` use the space).
+fine, since each letter advances by its own width. A letter with an accent can have a 6th row on
+top: that row is the accent, drawn one pixel above the line (look at `Ä` and `É`).
 
 Languages with thousands of characters (Chinese, Japanese, Korean) would need a different, larger
 font. That's a bigger job than adding glyphs.

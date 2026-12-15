@@ -64,6 +64,7 @@ AQ.Font = (function () {
     const max = Math.min(opts.max != null ? opts.max : Infinity, room(ctx, x, opts.align));
     lines.forEach((ln, li) => {
       const f = fit(ln, max), line = f.line, w = f.w * f.k;
+      if (onFit && f.k < 1) onFit(ln, f.k, line !== ln);            // (testing: tools/check-game.js --squeeze)
       let sx = Math.round(opts.align === 'center' ? x - w / 2 : opts.align === 'right' ? x - w : x);
       const sy = Math.round(y + li * LINE);
       if (f.k < 1) { ctx.save(); ctx.translate(sx, sy); ctx.scale(f.k, 1); sx = 0; }
@@ -87,5 +88,7 @@ AQ.Font = (function () {
     }
   }
 
-  return { draw, width, drawnWidth, LINE, GH, has: known, unknown };
+  // testing: onFit(line, k, cut) is told about every line squeezed narrower (k < 1) or cut short
+  let onFit = null;
+  return { draw, width, drawnWidth, LINE, GH, has: known, unknown, watchFit: (fn) => { onFit = fn; } };
 })();

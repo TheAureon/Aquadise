@@ -12,6 +12,8 @@
 //                                               in en.js are never used); add --lang none to skip the browser
 //   node tools/check-game.js --build            check the one-file build (build/Aquadise/index.html, made by
 //                                               node tools/build.js) instead of the project's index.html
+//   node tools/check-game.js --squeeze 0.8    list the text on each screen squeezed narrower than 80% of its
+//                                               width, or cut short with ".." (long translations; default 0.8)
 //   node tools/check-game.js --gfx high         draw every screen at one GRAPHICS level (high, medium, low or
 //                                               classic; by default the level the test browser picks itself)
 //
@@ -205,7 +207,10 @@ async function run(lang, pw, port, dump, shotsDir, gfx) {
     window.__rec = null;
     window.__all = window.__all || new Set();          // everything drawn, including text painted once into cached pictures
     F.draw = function (ctx, str) { if (window.__rec) window.__rec.add(String(str)); window.__all.add(String(str)); return orig.apply(this, arguments); };
+    window.__fit = null;                               // --squeeze: lines squeezed or cut on the current screen
+    if (F.watchFit) F.watchFit((line, k, cut) => { if (window.__fit) { const o = window.__fit[line]; window.__fit[line] = { k: Math.min(k, o ? o.k : 1), cut: cut || (o && o.cut) }; } });
   }, lang);
+  const squeeze = opt('--squeeze') ? (opt('--squeeze') === true ? 0.8 : +opt('--squeeze')) : 0, squeezed = [];
   if (gfx) {                                                          // --gfx: that GRAPHICS level, chosen (so the governor leaves it alone)
     const got = await page.evaluate((lv) => { AQ.Gfx.choose(lv, true); return AQ.Gfx.mode + (AQ.Gfx.failed ? ' (' + AQ.Gfx.failed + ')' : ''); }, gfx);
     if (!got.startsWith(gfx)) problems.push(`[graphics] asked for ${gfx}, drawing ${got}`);
@@ -223,8 +228,9 @@ async function run(lang, pw, port, dump, shotsDir, gfx) {
       await page.evaluate(`(${src})()`);
       await page.waitForTimeout(name === 'station-whole' ? 1200 : 450);   // (the whole-building view zooms out first)
       if (name.startsWith('tank-') || name === 'directory') await page.mouse.move(400, 15);   // over the stars: the vibe tooltip
-      await page.evaluate(() => { window.__rec = new Set(); });
+      await page.evaluate(() => { window.__rec = new Set(); window.__fit = {}; });
       await page.waitForTimeout(350);
+      if (squeeze) (await page.evaluate(() => { const f = window.__fit; window.__fit = null; return Object.entries(f); })).forEach(([line, f]) => { if (f.cut || f.k < squeeze) squeezed.push(`[${name}] ${f.cut ? 'CUT' : Math.round(f.k * 100) + '%'}  ${line}`); });
       out[name] = await page.evaluate(() => { const r = [...window.__rec].sort(); window.__rec = null;
         const dom = [document.title, (document.getElementById('loading-text') || {}).textContent, (document.getElementById('rotate') || {}).textContent].filter(Boolean);
         return r.concat(dom.map((d) => 'DOM: ' + d.replace(/\s+/g, ' ').trim())); });
@@ -238,6 +244,8 @@ async function run(lang, pw, port, dump, shotsDir, gfx) {
   await browser.close();
   console.log(`\n[${lang}${gfx ? ', graphics ' + gfx : ''}] visited ${screens.length} screens, ${problems.length ? problems.length + ' problem(s):' : 'no console errors.'}${driverNotes ? ` (${driverNotes} WebGL driver note(s) from the browser itself, not the game, set aside)` : ''}`);
   problems.forEach((p) => console.log('  ' + p));
+  if (squeeze) { const seen = new Set(), list = squeezed.filter((s) => { const t = s.replace(/^\[[^\]]*\] /, ''); if (seen.has(t)) return false; seen.add(t); return true; });
+    console.log(`  text squeezed below ${Math.round(squeeze * 100)}% or cut short: ${list.length}${list.length ? '' : ' (none)'}`); list.forEach((s) => console.log('    ' + s)); }
   return { problems: problems.length, text: out };
 }
 

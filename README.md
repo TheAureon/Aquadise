@@ -1121,7 +1121,8 @@ before that), and pauses while the tab is hidden.
 
 ## Languages
 
-The game is ready for translation; English is the only language so far. Every text the player sees
+The game speaks **English** and **German** (DEUTSCH, `data/lang/de.js`: every text, informal "du",
+with German plural forms). Every text the player sees
 comes from a language file in `data/lang/` (English: `data/lang/en.js`), looked up with `t()`
 (`src/lang.js`). A key missing in a language falls back to English. **SETTINGS > OPTIONS > LANGUAGE**
 picks the language (saved with your settings); by default the game uses the browser's language if
@@ -1149,7 +1150,8 @@ main screen (title, settings, sound test, the sea, the map, pause, the guided di
 the building, the directory, every tank, the info cards, photo mode, every log tab, every Guide page,
 the touch controls, a save panel) and reports console errors and characters missing from the font.
 Options: `--lang en` (or `pseudo`, or any language file; the default is English, then PSEUDO), `--keys` (check language keys), `--dump file.json` (save the text drawn on every screen) and
-`--compare a.json b.json` (compare two dumps), `--shots dir` (screenshots). It needs Playwright:
+`--compare a.json b.json` (compare two dumps), `--shots dir` (screenshots), `--squeeze 0.8` (list the text
+on each screen squeezed below 80% of its width or cut short: where a translation is too long). It needs Playwright:
 `npm install --no-save playwright && npx playwright install chromium` (a test tool only; the game itself
 has no dependencies).
 
