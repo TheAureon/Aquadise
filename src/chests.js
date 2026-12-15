@@ -61,6 +61,7 @@ AQ.Chests = (function () {
           if (AQ.Badges) AQ.Badges.add('chests');
           const what = reward(game), panes = AQ.Panes ? AQ.Panes.roll() : 0;
           AQ.FX.sparkle(c.x, c.y - 8, '#ffe36b', 18);
+          if (AQ.Juice) { AQ.Juice.kick(AQ.TUNING.juice.kick.chest); AQ.Juice.hold(AQ.TUNING.juice.hitStop.chest); AQ.FX.ring(c.x, c.y - 8, '#ffe36b', 20); AQ.FX.confetti(c.x, c.y - 8, 14, ['#ffe36b', '#fff7c2', '#ffb86b']); }
           AQ.Audio.play('chest');
           if (what) AQ.Audio.play({ net: 'up_net', speed: 'up_speed', lantern: 'up_lantern', depth: 'up_depth', hydro: 'up_hydro' }[what], { delay: 0.75 });
           if (what === 'net') AQ.HUD.toast(AQ.t('chest.net', { n: game.upgrades.net }), '#ffe36b', 3.5);

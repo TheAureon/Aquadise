@@ -26,6 +26,7 @@ AQ.Player = (function () {
     const L = Math.hypot(dx, dy) || 1;
     this.vx = (dx / L) * strength; this.vy = (dy / L) * strength;
     this.stun = AQ.TUNING.knockback.stun;
+    if (AQ.Juice) AQ.Juice.kick(AQ.TUNING.juice.kick.knock);
   };
 
   // Movement modes: 'swim' (submerged), 'walk' (standing on ground, head above water), 'air' (jumping/falling).
@@ -202,7 +203,9 @@ AQ.Camera = (function () {
     cam.y = U.clamp(cam.y, cam.h / 2, world.h - cam.h / 2);
   };
   // top-left in integer pixels (pixel-perfect rendering)
-  cam.left = () => Math.round(cam.x - cam.w / 2);
-  cam.top = () => Math.round(cam.y - cam.h / 2);
+  // (ox, oy: the soft camera shake from src/juice.js, whole pixels)
+  cam.ox = 0; cam.oy = 0;
+  cam.left = () => Math.round(cam.x - cam.w / 2) + cam.ox;
+  cam.top = () => Math.round(cam.y - cam.h / 2) + cam.oy;
   return cam;
 })();

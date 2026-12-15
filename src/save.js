@@ -116,6 +116,10 @@ AQ.Save = (function () {
     const dy = st.daily && typeof st.daily === 'object' ? st.daily : {}, dn = (v) => (typeof v === 'number' && isFinite(v) ? v : undefined), did = (v) => (typeof v === 'string' && /^[a-z0-9_]+$/.test(v) ? v : undefined);
     AQ.State.daily = { day: dn(dy.day), kind: did(dy.kind), x: dn(dy.x), y: dn(dy.y), item: did(dy.item), tank: did(dy.tank), seed: dn(dy.seed), lastVisitor: did(dy.lastVisitor), got: dy.got ? 1 : 0, n: dn(dy.n) || 0, notes: dn(dy.notes) || 0,
       shells: dy.shells && typeof dy.shells === 'object' ? Object.fromEntries(Object.entries(dy.shells).filter(([k, v]) => did(k) && typeof v === 'number')) : {} };
+    // dive days + best sizes (numbers and ids only)
+    const rt = st.retention && typeof st.retention === 'object' ? st.retention : {};
+    AQ.State.retention = { days: num(rt.days), best: rt.best && typeof rt.best === 'object' ? Object.fromEntries(Object.entries(rt.best).filter(([k, v]) => did(k) && typeof v === 'number' && isFinite(v) && v > 0)) : {} };
+    if (typeof rt.lastDay === 'number' && isFinite(rt.lastDay)) AQ.State.retention.lastDay = rt.lastDay;
     // station requests: older saves start unasked (the question comes at a calm moment)
     AQ.State.quests = st.quests && typeof st.quests === 'object' && st.quests.done ? st.quests : null;
     if (AQ.Quests) AQ.Quests.loaded();
@@ -197,6 +201,7 @@ AQ.Save = (function () {
     AQ.State.crates = { have: 0, opened: 0, pity: 0, welcomed: 1 };   // (a new game earns its crates by playing)
     if (AQ.Crates) AQ.Crates.sea = null;
     AQ.State.daily = { n: 0, notes: 0, shells: {} };                 // (the first surprise comes with the first day)
+    AQ.State.retention = { days: 0, best: {} };                      // dive days + best sizes start over
     AQ.State.starfall = { night: 0, lastStar: 0, phase: null, plan: null, landings: [] };
     if (AQ.Creatures) AQ.Creatures.list.filter((c) => c.landing).forEach((c) => { c.fadedOut = true; AQ.Creatures.remove(c); });   // no stars waiting in a new game
     AQ.State.upgrades = { net: 1, speed: 1, lantern: 0, depth: 0, hydro: 0 };

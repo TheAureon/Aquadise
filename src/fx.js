@@ -14,6 +14,10 @@ AQ.FX = (function () {
   FX.text = (x, y, str, color = '#fff') => FX.add({ type: 'text', x, y, vy: -12, life: 1.3, str, color });
   FX.puff = (x, y, color = 'rgba(220,230,240,0.6)', n = 8) => { for (let i = 0, m = fewer(n); i < m; i++) FX.add({ type: 'puff', x: x + U.R.range(-4, 4), y: y + U.R.range(-3, 3), vx: U.R.range(-6, 6), vy: -U.R.range(4, 16), life: U.R.range(0.8, 1.6), color, r: U.R.range(1, 3) }); };
   FX.trail = (x, y, color) => FX.add({ type: 'trail', x, y, life: 2.5, color });
+  // juice (src/juice.js): an expanding ring, confetti that tumbles and sinks, and text that pops in big and settles
+  FX.ring = (x, y, color = '#fff', r = 14, life = 0.38) => FX.add({ type: 'ring', x, y, life, color, r });
+  FX.confetti = (x, y, n = 10, colors = ['#fff7c2']) => { for (let i = 0, m = fewer(n); i < m; i++) { const a = U.R() * Math.PI * 2, s = U.R.range(18, 46); FX.add({ type: 'confetti', x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 14, life: U.R.range(0.7, 1.2), color: U.R.pick(colors), ph: U.R() * 6 }); } };
+  FX.pop = (x, y, str, color = '#fff', life = 1.3) => FX.add({ type: 'pop', x, y, vy: -10, life, str, color });
 
   FX.update = function (dt, world) {
     for (let i = list.length - 1; i >= 0; i--) {
@@ -23,6 +27,11 @@ AQ.FX = (function () {
         p.x += Math.sin(p.t * 5 + p.ph) * 6 * dt;
         p.y += p.vy * dt;
         if (!world.water(p.x, p.y - 1)) p.t = p.life;
+      } else if (p.type === 'confetti') {
+        p.vx *= Math.exp(-3 * dt); p.vy = p.vy * Math.exp(-3 * dt) + 22 * dt;   // drag, then a slow sink
+        p.x += (p.vx + Math.sin(p.t * 9 + p.ph) * 4) * dt; p.y += p.vy * dt;
+      } else if (p.type === 'ring') {
+        // stays put
       } else if (p.type === 'spark') {
         p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= Math.exp(-4 * dt); p.vy *= Math.exp(-4 * dt);
       } else {
@@ -49,6 +58,24 @@ AQ.FX = (function () {
         // soft rounded blob (plus-shaped) instead of a hard square
         ctx.fillStyle = p.color; ctx.globalAlpha = k * 0.8; const r = Math.max(1, Math.round(p.r));
         ctx.fillRect(x - r + 1, y - r, r * 2 - 2, r * 2); ctx.fillRect(x - r, y - r + 1, r * 2, r * 2 - 2); ctx.globalAlpha = 1;
+      } else if (p.type === 'ring') {
+        // a pixel circle that eases out from the middle and fades
+        const q = p.t / p.life, rr = Math.max(1, p.r * (1 - Math.pow(1 - q, 3)));
+        ctx.fillStyle = p.color; ctx.globalAlpha = k * k;
+        for (let a = 0; a < Math.PI * 2; a += 0.9 / rr) ctx.fillRect(Math.round(p.x + Math.cos(a) * rr), Math.round(p.y + Math.sin(a) * rr), 1, 1);
+        ctx.globalAlpha = 1;
+      } else if (p.type === 'confetti') {
+        ctx.fillStyle = p.color; ctx.globalAlpha = Math.min(1, k * 2);
+        if (Math.sin(p.t * 14 + p.ph) > 0) ctx.fillRect(x, y, 2, 1); else ctx.fillRect(x, y, 1, 2);   // tumbling
+        ctx.globalAlpha = 1;
+      } else if (p.type === 'pop') {
+        // pops in big, overshoots, settles (ease out back), then floats up and fades
+        const q = Math.min(1, p.t / 0.22), c1 = 2.2, back = 1 + (c1 + 1) * Math.pow(q - 1, 3) + c1 * Math.pow(q - 1, 2);
+        const sc = 0.4 + 0.6 * back;
+        ctx.globalAlpha = Math.min(1, k * 2.5);
+        ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+        AQ.Font.draw(ctx, p.str, 0, 0, p.color, { align: 'center' });
+        ctx.restore(); ctx.globalAlpha = 1;
       } else if (p.type === 'text') {
         ctx.globalAlpha = Math.min(1, k * 2);
         AQ.Font.draw(ctx, p.str, x, y, p.color, { align: 'center' });

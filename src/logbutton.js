@@ -87,7 +87,8 @@ AQ.LogButton = (function () {
 
   B.draw = function (ctx, game) {
     const r = B.rect(), on = B.enabled(game), SH = 'rgba(4,12,24,0.75)', pressed = B.down && on, gl = on ? glow() : 0;
-    const dy = pressed ? 1 : 0;
+    const bump = AQ.Juice ? AQ.Juice.bumpOffset() : 0, bk = AQ.Juice ? AQ.Juice.bumpK() : 0;   // a new species: the counter jumps
+    const dy = (pressed ? 1 : 0) + bump;
     if (gl > 0) {                                               // the gentle "I'm a button" glow
       ctx.fillStyle = `rgba(255,233,168,${(0.28 * gl).toFixed(3)})`; ctx.fillRect(r.x - 2, r.y - 1, r.w + 4, r.h + 2);
       ctx.fillStyle = `rgba(255,233,168,${(0.18 * gl).toFixed(3)})`; ctx.fillRect(r.x - 3, r.y, r.w + 6, r.h);
@@ -98,7 +99,8 @@ AQ.LogButton = (function () {
     }
     ctx.globalAlpha = on ? 0.85 + 0.15 * gl : 0.4;
     book(ctx, r.x + 2, r.y + 1 + dy, B.hover || pressed ? '#fff3c8' : '#ffe9a8', B.hover || pressed ? null : SH);
-    F().draw(ctx, r.txt, AQ.TUNING.view.w - 4, 4 + dy, B.hover || pressed ? '#fff6dc' : '#ffe9a8', { align: 'right', shadow: B.hover || pressed ? false : SH });
+    if (bk > 0.4) { ctx.fillStyle = `rgba(255,246,220,${((bk - 0.4) * 0.6).toFixed(3)})`; ctx.fillRect(r.x - 2, r.y - 1 + dy, r.w + 4, r.h + 2); }   // ...with a soft flash
+    F().draw(ctx, r.txt, AQ.TUNING.view.w - 4, 4 + dy, B.hover || pressed || bk > 0.5 ? '#fff6dc' : '#ffe9a8', { align: 'right', shadow: B.hover || pressed ? false : SH });
     ctx.globalAlpha = 1;
     if (AQ.Badges && AQ.Badges.unseen() && AQ.LogUI.newDot) AQ.LogUI.newDot(ctx, r.x - 1, r.y - 1);   // badges you haven't looked at yet
     // the tooltip (mouse only): just left of the button
