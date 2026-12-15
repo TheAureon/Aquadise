@@ -2,6 +2,9 @@
 // (empty); most are 3 wide, a few are wider (each advances by its own width + 1). Text is drawn in
 // upper case, so only capitals are needed. To support another language's letters (É, Ñ, Ü, ...), add
 // them here and nothing else needs to change; a character with no glyph draws as a small box.
+// A letter with an accent has 6 rows: the first is the accent, drawn one pixel above the line, so the
+// letter keeps the line's height (Ä: two dots, a gap, then a slightly shorter A).
+// (ß becomes SS in upper case, so it never needs a glyph of its own.)
 var AQ = (typeof AQ !== 'undefined') ? AQ : {};
 AQ.data = AQ.data || {};
 
@@ -31,7 +34,10 @@ AQ.data.glyphs = {
   '♂': ['..###', '...##', '###.#', '#.#..', '###..'], // male (5 wide)
   '♀': ['.###.', '.#.#.', '.###.', '..#..', '.###.'], // female (5 wide)
   '✦': ['..#..', '.###.', '#####', '.###.', '..#..'], // rare colour variant (5 wide)
-  ' ': ['...', '...', '...', '...', '...']
+  ' ': ['...', '...', '...', '...', '...'],
+  // accented capitals: an accent row on top (German first: Ä Ö Ü; É for "café")
+  'Ä': ['#.#', '...', '.#.', '#.#', '###', '#.#'], 'Ö': ['#.#', '...', '.#.', '#.#', '#.#', '.#.'], 'Ü': ['#.#', '...', '#.#', '#.#', '#.#', '###'],
+  'É': ['..#', '###', '#..', '##.', '#..', '###']
 };
 
 // The title screen's big logo letters (src/title.js): 5 wide, 7 tall. Only the letters of AQUADISE so far;

@@ -8,7 +8,7 @@ AQ.Font = (function () {
   const known = (ch) => G[ch] !== undefined && ch !== BOXKEY;
   const unknown = new Set();               // characters drawn that have no glyph yet (tools/check-game.js lists them)
   // most glyphs are 3 wide; a few (♂ ♀) are wider - each glyph advances by its own width + 1
-  const GW = 5, GH = 5, LINE = 7;
+  const GW = 5, GH = 5, LINE = 7, TOP = 1;   // (TOP: the row above the line for accents, Ä É)
   const gw = (k) => (G[k] ? G[k][0].length : 3);
   const adv = (ch) => gw(ch) + 1;
   const atlases = new Map();
@@ -18,13 +18,14 @@ AQ.Font = (function () {
     let a = atlases.get(color);
     if (a) return a;
     const c = document.createElement('canvas');
-    c.width = keys.length * GW; c.height = GH;
+    c.width = keys.length * GW; c.height = GH + TOP;
     const x = c.getContext('2d');
     x.fillStyle = color;
     const index = {};
     keys.forEach((k, i) => {
       index[k] = i;
-      G[k].forEach((row, ry) => { for (let rx = 0; rx < row.length; rx++) if (row[rx] === '#') x.fillRect(i * GW + rx, ry, 1, 1); });
+      const top = TOP - (G[k].length - GH);                       // a 6-row glyph's first row is its accent, above the line
+      G[k].forEach((row, ry) => { for (let rx = 0; rx < row.length; rx++) if (row[rx] === '#') x.fillRect(i * GW + rx, ry + top, 1, 1); });
     });
     a = { canvas: c, index };
     atlases.set(color, a);
@@ -81,7 +82,7 @@ AQ.Font = (function () {
       // a character the font doesn't have yet draws as a small box (never nothing, never an error)
       const k = known(ch) ? ch : BOXKEY, gi = a.index[k];
       if (k === BOXKEY) unknown.add(ch);
-      if (gi !== undefined) ctx.drawImage(a.canvas, gi * GW, 0, gw(k), GH, cx, y, gw(k), GH);
+      if (gi !== undefined) ctx.drawImage(a.canvas, gi * GW, 0, gw(k), GH + TOP, cx, y - TOP, gw(k), GH + TOP);
       cx += adv(ch);
     }
   }
