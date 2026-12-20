@@ -348,6 +348,8 @@ AQ.langFiles.en = {
   'touch.menu.mute': 'MUTE',
   'touch.menu.pause': 'PAUSE',
   'touch.menu.settings': 'SETTINGS',
+  'touch.menu.fullscreen': 'FULL SCREEN',
+  'touch.menu.exitFullscreen': 'EXIT FULL',   // (the FULL SCREEN button while the game is full screen)
   'touch.menu.close': 'CLOSE',
   'touch.menu.soundOn': 'SOUND ON',
   'touch.menu': 'MENU',
@@ -833,7 +835,7 @@ AQ.langFiles.en = {
   'guide.touch.2': 'The joystick appears wherever your thumb lands on its side. Push it up to jump or climb.',
   'guide.touch.3': 'Tap the game to swing the net there; keep your finger down to pry.',
   'guide.touch.4': 'Buttons: JUMP, BAIT, SNEAK (tap on, tap off), the hand to interact and the ear to listen.',
-  'guide.touch.5': 'MENU, in a top corner, has the log, map, guide, help, mute, pause and settings.',
+  'guide.touch.5': 'MENU, in a top corner, has the log, map, guide, help, mute, pause, settings and FULL SCREEN (where the browser allows it).',
   'guide.touch.6': 'SETTINGS > TOUCH: controls on or off, swap sides, control size, vibration and a TOUCH TEST.',
   'guide.music.title': 'Music',
   'guide.music.1': 'ATARAXIA: calm music that always plays, shaped by place and time of day.',

@@ -21,6 +21,10 @@ execFileSync(process.execPath, [path.join(__dirname, 'embed-music.js')], { stdio
 let html = read('index.html'), scripts = 0;
 const inline = (code) => code.replace(/<\/(script)/gi, '<\\/$1');            // never end the <script> early
 html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (m, f) => `<style>\n${read(f)}</style>`);
+// the home-screen icons go inside as data URLs; the web app manifest is a separate file a one-file page can't
+// carry, so it's left out (the packed game still plays full screen through MENU > FULL SCREEN)
+html = html.replace(/<link rel="(icon|apple-touch-icon)"([^>]*) href="([^"]+)">/g, (m, rel, attrs, f) => `<link rel="${rel}"${attrs} href="data:image/png;base64,${fs.readFileSync(path.join(ROOT, f)).toString('base64')}">`);
+html = html.replace(/\s*<link rel="manifest" href="[^"]+">/, '');
 html = html.replace(/<script src="([^"]+)"><\/script>/g, (m, f) => { scripts++; return `<script>/* ${f} */\n${inline(read(f))}</script>`; });
 // the packed page has no PNG files beside it: always use the embedded sprites (src/assets.js)
 html = html.replace('<head>', '<head>\n  <script>var AQ = { packed: true };</script>');

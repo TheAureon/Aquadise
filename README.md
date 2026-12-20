@@ -52,7 +52,14 @@ and the controls sit in the black side bars where there's room, or over the game
 | drop bait | **BAIT** (sea only) |
 | listen | hold **LISTEN** (an ear; in the sea, once you have a hydrophone) |
 | interact (beam up/down, a tank, the directory) | **INTERACT** (a hand) shows up whenever the game shows a prompt |
-| log, map, guide, help, mute, pause, settings | **MENU** (top corner) opens a panel with all of them |
+| log, map, guide, help, mute, pause, settings, full screen | **MENU** (top corner) opens a panel with all of them (FULL SCREEN only where the browser allows it: Android, iPad, desktop; not iPhone Safari) |
+
+**Full screen and the home screen:** MENU > FULL SCREEN hides the browser's bars (and keeps the phone
+sideways on Android); EXIT FULL brings them back. Added to the home screen (Android: Install app / Add to
+Home screen; iPhone and iPad: Share > Add to Home Screen) the game opens on its own, without the browser's
+bars, sideways, with its own icon (`manifest.webmanifest`, `assets/icons/`). On a 16:9 phone or a tablet,
+where there are no side bars, MENU sits on the right under the clock, glass panes and crates
+(`touch.menuGameRect`).
 
 Every other screen works by tapping its own buttons, and:
 

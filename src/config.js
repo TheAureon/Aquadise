@@ -274,7 +274,8 @@ AQ.TUNING = {
     gapPx: 10,                // space between buttons
     marginPx: 12,             // space from the screen edge (on top of the safe area: notches, home bar)
     menuScale: 0.75,          // the MENU button is a bit smaller than the others
-    menuGameRect: [296, 24, 22, 20],   // where MENU goes (game px: x, y, w, h) when the side bar is too narrow for it
+    menuGameRect: [296, 42, 22, 20],   // where MENU goes (game px: x, y, w, h) when the side bar is too narrow for it
+                              // (always on the right, under the clock, glass panes and crates, so it never covers them)
     stickRadiusVmin: 0.15,    // joystick ring radius, as a fraction of the shorter side
     minStickRadiusPx: 44,
     maxStickRadiusPx: 80,
