@@ -138,7 +138,7 @@ AQ.Touch = (function () {
     const ms = Math.round(size * c.menuScale), bar = swap ? g.x - sf.l : W - (g.x + g.w) - sf.r;
     if (bar >= ms + m) L.buttons.push(btn('menu', edge + inw * ms / 2, sf.t + m + ms / 2, ms));
     else {
-      const r = c.menuGameRect, mx = swap ? AQ.TUNING.view.w - r[0] - r[2] : r[0], s = T.toScreen({ x: mx, y: r[1], w: r[2], h: r[3] });
+      const r = c.menuGameRect, s = T.toScreen({ x: r[0], y: r[1], w: r[2], h: r[3] });   // (the right side even when swapped: the left has the upgrades and the station requests)
       const hs = Math.max(ms, c.minButtonPx);                                       // a fingertip-sized hit area around the small button
       L.buttons.push(Object.assign(btn('menu', s.x + s.w / 2, s.y + s.h / 2, Math.min(s.w, s.h)), { hit: { x: s.x + s.w / 2 - hs / 2, y: s.y + s.h / 2 - hs / 2, w: hs, h: hs } }));
     }
@@ -290,11 +290,33 @@ AQ.Touch = (function () {
   };
 
   // ---------------------------------------------------------------- the MENU panel (drawn in the game, game px)
-  const MENU = ['log', 'map', 'guide', 'help', 'mute', 'pause', 'settings', 'close'];   // labels: touch.menu.<id>
+  const MENU = ['log', 'map', 'guide', 'help', 'mute', 'pause', 'settings', 'fullscreen', 'close'];   // labels: touch.menu.<id>
+  // FULL SCREEN: hides the browser's own bars (Android, iPad, desktop). iPhone Safari can't do it for a page:
+  // there the button doesn't show (Add to Home Screen opens the game without bars instead).
+  const docEl = () => document.documentElement;
+  T.canFullscreen = () => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled) && !!(docEl().requestFullscreen || docEl().webkitRequestFullscreen);
+  T.isFullscreen = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  T.toggleFullscreen = function () {
+    try {
+      if (T.isFullscreen()) { const p = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen && document.webkitExitFullscreen(); if (p && p.catch) p.catch(() => {}); return; }
+      const el = docEl(), p = el.requestFullscreen ? el.requestFullscreen({ navigationUI: 'hide' }) : el.webkitRequestFullscreen();
+      // full screen on a phone: keep it sideways (Android allows the lock only in full screen; elsewhere it quietly fails)
+      const lock = () => { try { const o = screen.orientation; if (o && o.lock) o.lock('landscape').catch(() => {}); } catch (e) { /* not supported */ } };
+      if (p && p.then) p.then(lock, () => {}); else lock();
+    } catch (e) { /* the browser said no: nothing changes */ }
+  };
+  function menuIds() { return MENU.filter((id) => id !== 'fullscreen' || T.canFullscreen()); }
+  function menuRows() { return Math.ceil(menuIds().length / 2); }
   function menuLayout() {
-    const muted = AQ.Audio.settings().mute;
-    return MENU.map((id, i) => ({ id, x: 112 + (i % 2) * 50, y: 46 + Math.floor(i / 2) * 18, w: 46, h: 14, label: AQ.t(id === 'mute' && muted ? 'touch.menu.soundOn' : `touch.menu.${id}`), on: id === 'mute' && muted }));
+    const muted = AQ.Audio.settings().mute, ids = menuIds(), full = T.isFullscreen();
+    const label = (id) => AQ.t(id === 'mute' && muted ? 'touch.menu.soundOn' : id === 'fullscreen' && full ? 'touch.menu.exitFullscreen' : `touch.menu.${id}`);
+    const odd = ids.length % 2 === 1;                                             // an odd one out (CLOSE) spans the last row
+    return ids.map((id, i) => {
+      const last = odd && i === ids.length - 1;
+      return { id, x: last ? 112 : 112 + (i % 2) * 50, y: 46 + Math.floor(i / 2) * 18, w: last ? 96 : 46, h: 14, label: label(id), on: id === 'mute' && muted };
+    });
   }
+  const menuPanel = () => ({ x: 104, y: 30, w: 112, h: 16 + menuRows() * 18 + 4 });   // (as tall as its rows)
   // returns true while the panel is open (the game underneath waits)
   T.updateMenu = function (game) {
     if (!T.menuOpen) return false;
@@ -305,9 +327,10 @@ AQ.Touch = (function () {
     if (!m.pressed[0]) return true;
     m.pressed[0] = false;
     const id = T.menuHover && T.menuHover.id;
-    if (!id) { if (!inR({ x: 104, y: 30, w: 112, h: 100 }, m.x, m.y)) T.menuOpen = false; return true; }   // a tap outside closes it
+    if (!id) { if (!inR(menuPanel(), m.x, m.y)) T.menuOpen = false; return true; }   // a tap outside closes it
     AQ.Audio.play('menu_select');
     if (id === 'mute') { AQ.Audio.toggleMute(); return true; }
+    if (id === 'fullscreen') { T.toggleFullscreen(); T.menuOpen = false; return true; }
     T.menuOpen = false;
     if (id === 'log' && AQ.LogUI) AQ.LogUI.open(game);
     else if (id === 'map') { if (game.scene === 'world') game.state = game.state === 'map' ? 'play' : 'map'; else AQ.HUD.toast(AQ.t('map.onlySea'), '#cfe8ff'); }
@@ -322,7 +345,7 @@ AQ.Touch = (function () {
     AQ.Kit.enter(g, 'touchmenu');
     g.fillStyle = 'rgba(4,12,24,0.55)'; g.fillRect(0, 0, 320, 180);
     AQ.Kit.rise(g);
-    AQ.Kit.panel(g, { x: 104, y: 30, w: 112, h: 16 + Math.ceil(MENU.length / 2) * 18 + 4 }, { edge: '#6ef0ef' });   // (as tall as its rows)
+    AQ.Kit.panel(g, menuPanel(), { edge: '#6ef0ef' });
     AQ.Font.draw(g, AQ.t('touch.menu'), 160, 35, '#fff6dc', { align: 'center', shadow: false });
     for (const r of (T.menuUi.length ? T.menuUi : menuLayout())) AQ.Aquarium.button(g, r, T.menuHover === r);
     AQ.Kit.leave(g);

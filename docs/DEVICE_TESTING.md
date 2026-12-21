@@ -31,6 +31,11 @@ happened instead.
 4. Open the log, the map and the pause menu by touch, and scroll a long list. **See:** they scroll and
    close normally.
 5. Pinch and double-tap on the game. **See:** the page never zooms.
+6. Android or iPad: MENU > FULL SCREEN. **See:** the browser's bars disappear and the game grows to fill the
+   screen; on Android it stays sideways. MENU > EXIT FULL brings the bars back. (iPhone: the button isn't
+   there, because Safari can't do this for a page.)
+7. Add the game to the home screen and open it from there. **See:** the Aquadise icon (a golden axolotl),
+   and the game opens without the browser's bars.
 
 ## 3. Saving and backups
 1. Play a minute, close the tab completely, open the game again. **See:** CONTINUE brings you back where
