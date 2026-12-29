@@ -26,11 +26,43 @@ AQ.Render = (function () {
     R.canvas = canvas;
     R.ctx = canvas.getContext('2d');
     R.ctx.imageSmoothingEnabled = false;
+    R.scale = Math.max(1, Math.round(canvas.width / AQ.TUNING.view.w));
     R.light = document.createElement('canvas');
-    R.light.width = canvas.width; R.light.height = canvas.height;
+    R.light.width = AQ.TUNING.view.w; R.light.height = AQ.TUNING.view.h;
     R.lctx = R.light.getContext('2d');
     R.snow = [];
     for (let i = 0; i < 32; i++) R.snow.push({ x: Math.random() * 400, y: Math.random() * 220, s: 0.3 + Math.random() * 0.5, v: 2 + Math.random() * 4 });
+  };
+
+  // Two layers in one canvas (AQ.TUNING.view.textScale = S): the WORLD is drawn first at 1x, in the
+  // top-left 320 x 180 of the canvas, exactly as it always was; then (uiLayer, at Gfx.markWorld) it is
+  // blown up to fill the canvas and everything after it (HUD, menus, every text) is drawn at S canvas
+  // pixels per game pixel. Code keeps using game pixels throughout; only the font uses the finer pixels.
+  R.worldLayer = function () { if (R.ctx) R.ctx.setTransform(1, 0, 0, 1, 0, 0); R.ui = false; };
+  // keep: false = the world was taken away (the shader layer uploaded it): just start the interface
+  R.uiLayer = function (keep) {
+    const c = R.ctx, S = R.scale || 1;
+    if (!c || R.ui) return;
+    R.ui = true;
+    if (S === 1) return;
+    if (keep) {
+      const W = AQ.TUNING.view.w, H = AQ.TUNING.view.h;
+      c.save(); c.setTransform(1, 0, 0, 1, 0, 0);
+      c.globalAlpha = 1; c.globalCompositeOperation = 'copy'; c.imageSmoothingEnabled = false; c.filter = 'none';
+      c.drawImage(R.canvas, 0, 0, W, H, 0, 0, W * S, H * S);
+      c.restore();
+    }
+    c.setTransform(S, 0, 0, S, 0, 0);
+  };
+  // the world part of the canvas, as its own 320 x 180 image (for the shader layer's world texture)
+  let worldCopy = null;
+  R.worldImage = function () {
+    if ((R.scale || 1) === 1) return R.canvas;
+    const W = AQ.TUNING.view.w, H = AQ.TUNING.view.h;
+    if (!worldCopy) { worldCopy = document.createElement('canvas'); worldCopy.width = W; worldCopy.height = H; }
+    const x = worldCopy.getContext('2d');
+    x.globalCompositeOperation = 'copy'; x.drawImage(R.canvas, 0, 0, W, H, 0, 0, W, H);
+    return worldCopy;
   };
 
   function depthColor(depth) {

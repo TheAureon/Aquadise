@@ -140,17 +140,18 @@ both `lang-check` and `check-game` list which ones your language uses. To add a 
 fine, since each letter advances by its own width. A letter with an accent can have a 6th row on
 top: that row is the accent, drawn one pixel above the line (look at `Ä` and `É`).
 
-**Japanese (and other CJK text)** uses a second, larger font: 7×7 glyphs in `data/glyphs-cjk.js`,
-made by `tools/gen-cjk-glyphs.js` from the 8-pixel Fusion Pixel font (SIL Open Font License,
+**Japanese (and other CJK text)** uses a second font: 11×11 glyphs in `data/glyphs-cjk.js`, made by
+`tools/gen-cjk-glyphs.js` from the 12-pixel Fusion Pixel font (SIL Open Font License,
 `assets/fonts/LICENSE-fusion-pixel.txt`). It holds every kana, the common kanji (JIS level 1) and
 any other kanji the language files use. **If you add a kanji that shows as a box, rerun it:**
 `node tools/gen-cjk-glyphs.js <folder with the font's .woff2>` (it needs Playwright; the font
-comes from the npm package `@vp-tw/cjk-web-fonts-fusion-pixel-font`, `dist/8px/monospaced/ja`).
-These glyphs are 8 pixels wide, so a Japanese character takes about as much room as two Latin
-letters. They are 2 pixels taller than the Latin capitals and share their bottom line: boxes whose
-size follows their lines (tips, messages, dialogs, tooltips) give Japanese lines one extra pixel
-(`AQ.Font.pitch`), and elsewhere Japanese lines sit close together. Text wraps between any two
-Japanese characters (no spaces needed), but never puts 、。」！？ at the start of a line.
+comes from the npm package `@vp-tw/cjk-web-fonts-fusion-pixel-font`, `dist/12px/monospaced/ja`).
+Text is drawn on a layer with twice the art's pixels (`AQ.TUNING.view.textScale`), so these
+glyphs are 5.5 game pixels square: a Japanese character takes 6 pixels, about as much room as one
+and a half Latin letters, and stands half a pixel taller than the capitals on the same line. Text
+wraps between any two Japanese characters (no spaces needed), but never puts 、。」！？ at the start
+of a line. Words that belong to the world (a sign on a wall) are drawn after it, with the
+interface; drawn into the world itself they would show at 1x, shrunk and soft.
 Chinese and Korean would need their own characters added the same way.
 
 **The title logo** has its own big letters (`AQ.data.logoGlyphs`, 5×7). It spells the game name

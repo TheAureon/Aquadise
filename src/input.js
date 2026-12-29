@@ -74,9 +74,10 @@ AQ.Input = (function () {
   function updateMouse(e) {
     if (!canvas) return;
     const r = canvas.getBoundingClientRect();
-    mouse.x = ((e.clientX - r.left) / r.width) * canvas.width;
-    mouse.y = ((e.clientY - r.top) / r.height) * canvas.height;
-    mouse.inside = mouse.x >= 0 && mouse.y >= 0 && mouse.x < canvas.width && mouse.y < canvas.height;
+    const W = AQ.TUNING.view.w, H = AQ.TUNING.view.h;            // game pixels (the canvas itself may have more: textScale)
+    mouse.x = ((e.clientX - r.left) / r.width) * W;
+    mouse.y = ((e.clientY - r.top) / r.height) * H;
+    mouse.inside = mouse.x >= 0 && mouse.y >= 0 && mouse.x < W && mouse.y < H;
   }
 
   function endFrame() {

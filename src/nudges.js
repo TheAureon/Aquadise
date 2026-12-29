@@ -163,7 +163,7 @@ AQ.Nudges = (function () {
     if (!cur || game.state !== 'play' || game.scene !== 'world') { N.rect = null; return; }
     const maxW = AQ.Tips ? AQ.Tips.boxMax('play') : AQ.TUNING.tips.maxWidth, lines = wrapPx(AQ.t(cur.key).toUpperCase(), maxW - 34);
     const bw = cur.button ? Math.max(64, F().width(AQ.t('redo.btn')) + 8) : 0;
-    const lh = F().pitch(lines), w = Math.min(maxW, Math.max(...lines.map((l) => F().width(l)), bw) + 34), h = Math.max(lines.length * lh + 8, 20) + (cur.button ? 13 : 0);
+    const w = Math.min(maxW, Math.max(...lines.map((l) => F().width(l)), bw) + 34), h = Math.max(lines.length * 7 + 8, 20) + (cur.button ? 13 : 0);
     const x = Math.round(160 - w / 2), y = 16;
     N.rect = { x, y, w, h };
     const a = U.clamp(Math.min(cur.t * 6, (cur.life - cur.t) * 2), 0, 1);
@@ -171,7 +171,7 @@ AQ.Nudges = (function () {
     AQ.Kit.panel(g, { x: x, y: y, w: w, h: h }, { edge: COLOR[cur.type] });
     g.fillStyle = 'rgba(255,233,168,0.25)'; g.fillRect(x, y + h - 1, w, 1);
     icon(g, ICON[cur.type], x + 10, y + Math.min(h, 20) / 2 + (cur.button ? 0 : 0));
-    lines.forEach((l, i) => F().draw(g, l, x + 20, y + 4 + i * lh, i === 0 ? '#fff6dc' : '#d8eef8', { shadow: false }));
+    lines.forEach((l, i) => F().draw(g, l, x + 20, y + 4 + i * 7, i === 0 ? '#fff6dc' : '#d8eef8', { shadow: false }));
     if (cur.button) {
       const r = { id: 'redo', x: x + 20, y: y + h - 12, w: bw, h: 9, label: AQ.t('redo.btn') };
       N.ui.push(r);

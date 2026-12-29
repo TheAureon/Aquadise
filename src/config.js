@@ -2,7 +2,10 @@
 var AQ = (typeof AQ !== 'undefined') ? AQ : {};
 
 AQ.TUNING = {
-  view: { w: 320, h: 180 },          // internal low-res resolution (scaled up with nearest-neighbor)
+  view: { w: 320, h: 180,            // internal low-res resolution (scaled up with nearest-neighbor)
+    textScale: 2 },                  // the interface layer (everything drawn after the world: HUD, menus, text) has this many
+                                     // canvas pixels per game pixel, so text can be finer than the art (src/render.js uiLayer);
+                                     // the world itself is drawn at 1x, exactly as before. 1 = the old single-resolution canvas
 
   swim: {
     maxSpeed: 78,        // px/s at full input

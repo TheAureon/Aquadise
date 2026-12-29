@@ -17,8 +17,9 @@ AQ.Game = (function () {
 
   G.boot = async function () {
     const canvas = document.getElementById('game');
-    canvas.width = AQ.TUNING.view.w; canvas.height = AQ.TUNING.view.h;
-    AQ.Camera.w = canvas.width; AQ.Camera.h = canvas.height;
+    const ts = Math.max(1, Math.round(AQ.TUNING.view.textScale || 1));   // the interface layer's finer pixels (src/render.js)
+    canvas.width = AQ.TUNING.view.w * ts; canvas.height = AQ.TUNING.view.h * ts;
+    AQ.Camera.w = AQ.TUNING.view.w; AQ.Camera.h = AQ.TUNING.view.h;
     AQ.Input.attach(canvas);
     AQ.Audio.attach();                          // sound starts on the first click / key press / touch
     AQ.Render.init(canvas);
@@ -191,6 +192,7 @@ AQ.Game = (function () {
   }
 
   function draw() {
+    AQ.Render.worldLayer();                     // the world draws at 1x, in the canvas's top-left corner
     if (AQ.Gfx) AQ.Gfx.beginFrame(G);
     drawScene();
     if (AQ.Gfx) AQ.Gfx.markWorld();             // (if a screen didn't mark it: everything so far is the world)

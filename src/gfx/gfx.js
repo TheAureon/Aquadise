@@ -160,17 +160,20 @@ AQ.Gfx = (function () {
     if (X.dt) X.t += X.dt / 1000 * (calm() ? cfg().calmSpeed : 1);  // the effects' own clock (slower with REDUCE FLASHING)
     if (X.active()) { const c = AQ.Render.ctx; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, X.canvas.width, X.canvas.height); }   // (the world texture starts clean)
   };
-  function upload(tex) {
+  function upload(tex, src) {
     gl.bindTexture(gl.TEXTURE_2D, tex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, X.canvas);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src || X.canvas);
   }
+  // the world is done: the shader layer takes it as its own texture and the canvas starts over for the
+  // interface; CLASSIC keeps it in the canvas, blown up under the interface (both: src/render.js uiLayer)
   X.markWorld = function () {
     if (X.worldMarked) return;                                       // (once a frame: the first boundary wins)
     X.worldMarked = true;
-    if (!X.active() || !gl) return;
-    try { upload(R.world); }
-    catch (e) { X.tainted = true; fail('the game canvas could not be read by WebGL (' + (e && e.name) + ')'); X.toClassic(); return; }   // (file:// with images WebGL may not read)
+    if (!X.active() || !gl) { AQ.Render.uiLayer(true); return; }
+    try { upload(R.world, AQ.Render.worldImage()); }
+    catch (e) { X.tainted = true; fail('the game canvas could not be read by WebGL (' + (e && e.name) + ')'); X.toClassic(); AQ.Render.uiLayer(true); return; }   // (file:// with images WebGL may not read)
     const c = AQ.Render.ctx; c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, X.canvas.width, X.canvas.height); c.restore();
+    AQ.Render.uiLayer(false);
   };
   X.present = function (game) {
     if (!X.worldMarked) X.markWorld();
@@ -273,7 +276,7 @@ AQ.Gfx = (function () {
     bind(prog);
     if (fx) target(fx, fx.w, fx.h); else { gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.viewport(0, 0, ow, oh); }
     tex(0, worldTex, u.uWorld); tex(1, uiTex || R.blank, u.uUI); tex(2, bloomTex, u.uBloom);
-    gl.uniform2f(u.uTex, tw, th); if (u.uUITex) gl.uniform2f(u.uUITex, AQ.TUNING.view.w, AQ.TUNING.view.h); gl.uniform2f(u.uOut, fx ? fx.w : ow, fx ? fx.h : oh);
+    gl.uniform2f(u.uTex, tw, th); if (u.uUITex) gl.uniform2f(u.uUITex, X.canvas.width, X.canvas.height); gl.uniform2f(u.uOut, fx ? fx.w : ow, fx ? fx.h : oh);
     gl.uniform3f(u.uBg, c.background[0], c.background[1], c.background[2]);
     gl.uniform4fv(u.uGradeA, P.gradeA); gl.uniform4fv(u.uGradeB, P.gradeB); gl.uniform3fv(u.uShadow, P.shadow);
     gl.uniform4fv(u.uFog, P.fog); gl.uniform4fv(u.uFogB, P.fogB); gl.uniform4fv(u.uFx, P.fx);
@@ -299,7 +302,7 @@ AQ.Gfx = (function () {
     tex(0, fx.tex, fu.uSrc); tex(1, uiTex || R.blank, fu.uUI);
     const prev = !fb && XF.from != null ? R.fxs[XF.from] : null, xf = prev && prev.w === fx.w && prev.h === fx.h ? XF.k : 0;
     tex(2, xf > 0 ? prev.tex : R.blank, fu.uPrev); gl.uniform1f(fu.uXf, xf);
-    gl.uniform2f(fu.uSrcSize, fx.w, fx.h); gl.uniform2f(fu.uUITex, AQ.TUNING.view.w, AQ.TUNING.view.h); gl.uniform2f(fu.uOut, ow, oh);
+    gl.uniform2f(fu.uSrcSize, fx.w, fx.h); gl.uniform2f(fu.uUITex, X.canvas.width, X.canvas.height); gl.uniform2f(fu.uOut, ow, oh);
     gl.uniform4fv(fu.uFx, P.fx); gl.uniform1f(fu.uUIOn, uiTex ? 1 : 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }

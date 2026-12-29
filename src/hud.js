@@ -62,8 +62,6 @@ AQ.HUD = (function () {
       [AQ.t('hud.ear'), up.hydro || 0, AQ.TUNING.hydrophone.max, '#9ff3ff']
     ];
   }
-  // row spacing: 7 px, or 8 when a label uses the taller kana/kanji glyphs (so rows don't touch)
-  const rowPitch = (rows) => (rows.some((r) => [...r[0]].some(AQ.Font.isWide)) ? 8 : 7);
   const pipsX = (rows) => Math.max(23, 4 + Math.min(60, Math.max(...rows.map((r) => AQ.Font.width(r[0])))) + 4);   // pips sit after the longest label
   // how far right the upgrade rows reach (px): the tip and nudge boxes at the top stay clear of them
   H.leftWidth = function () {
@@ -85,11 +83,11 @@ AQ.HUD = (function () {
     // upgrades as quiet pips (top-left)
     const up = game.upgrades;
     if (up) {
-      const rows = upgradeRows(up), px = pipsX(rows), pitch = rowPitch(rows);
-      ctx.fillStyle = 'rgba(6,18,34,0.3)'; AQ.Kit.rounded(ctx, 1, 2, H.leftWidth() + 1, rows.length * pitch + 3);   // a soft backing: readable on a bright sky
+      const rows = upgradeRows(up), px = pipsX(rows);
+      ctx.fillStyle = 'rgba(6,18,34,0.3)'; AQ.Kit.rounded(ctx, 1, 2, H.leftWidth() + 1, rows.length * 7 + 3);   // a soft backing: readable on a bright sky
       ctx.globalAlpha = 0.85;
       rows.forEach(([label, lvl, max, col], r) => {
-        const y = 4 + r * pitch;
+        const y = 4 + r * 7;
         F.draw(ctx, label, 4, y, '#cfeaf5', { shadow: SH, max: 60 });
         for (let i = 0; i < max; i++) {
           ctx.fillStyle = SH; ctx.fillRect(px + 1 + i * 5, y + 2, 4, 3);
@@ -116,7 +114,7 @@ AQ.HUD = (function () {
       ctx.globalAlpha = 1;
     }
     // (no wider than the rows above it, so it stays clear of the tip box)
-    if (game.player.sneaking) { ctx.globalAlpha = 0.8; F.draw(ctx, AQ.t('hud.sneaking'), 4, game.upgrades ? 6 + 5 * rowPitch(upgradeRows(game.upgrades)) : 41, '#9fe8ff', { shadow: SH, max: H.leftWidth() - 3 }); ctx.globalAlpha = 1; }
+    if (game.player.sneaking) { ctx.globalAlpha = 0.8; F.draw(ctx, AQ.t('hud.sneaking'), 4, 41, '#9fe8ff', { shadow: SH, max: H.leftWidth() - 3 }); ctx.globalAlpha = 1; }
     // toasts: at most two, newest at the bottom
     const shown = game.state === 'pause' ? [] : H.toasts.slice(-2), helpOn = H.helpOn();   // (paused: the pause screen speaks)
     const base = helpOn ? vh - 28 : vh - 20;                     // above the controls hint while it's showing

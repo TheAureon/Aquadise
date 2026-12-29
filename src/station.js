@@ -174,8 +174,8 @@ AQ.Station = (function () {
     });
     if (L.wing) { const lx = L.wing.x + L.wing.w / 2 - 4, ly = L.wing.top + T; g.fillStyle = '#3a4a5a'; g.fillRect(lx - 5, ly, 10, 2); g.fillStyle = '#ffe6a8'; g.fillRect(lx - 4, ly + 2, 8, 1); }
     // signs
-    const sign = (x, y, text, col) => { const w = Math.min(F().width(text), 68) + 6; g.fillStyle = '#16283a'; g.fillRect(x - w / 2, y - 2, w, 9); g.fillStyle = col; g.fillRect(x - w / 2, y - 2, w, 1); F().draw(g, text, x, y, col, { align: 'center', shadow: false, max: 68 }); };   // signs stay narrow: a long name squeezes
-    (L.signs || []).forEach(([id, sx, fl, col]) => sign(sx, L.floors[fl] - (fl === 0 ? 66 : 72), AQ.t(`sign.${id}`), col));
+    // (the boards only: their words are drawn each frame, signWords, so they can be crisp)
+    signs().forEach(({ x, y, text, col }) => { const w = Math.min(F().width(text), 68) + 6; g.fillStyle = '#16283a'; g.fillRect(x - w / 2, y - 2, w, 9); g.fillStyle = col; g.fillRect(x - w / 2, y - 2, w, 1); });
     // potted plants
     L.plants.forEach(([px, fl]) => {
       const fy = L.floors[fl];
@@ -308,6 +308,10 @@ AQ.Station = (function () {
 
   // porthole centres (building space), for streaks passing outside
   St.portholes = () => (L ? L.windows : []).map(([wx, fl]) => ({ x: wx, y: L.floors[fl] - 50 }));
+  // the building's words (tank names, the café sign...) are drawn after the world, over it: crisp on the
+  // interface layer's finer pixels, and untouched by the shader layer's light and grading
+  St.textLater = () => (AQ.Gfx && AQ.Gfx.active()) || (AQ.Render.scale || 1) > 1;
+  St.deferring = () => deferText;                                      // (this frame's words wait for St.drawUI)
   St.draw = function (ctx, game) {
     if (!canvas) paint();
     if (!tanks.length) layoutTanks();
@@ -317,7 +321,7 @@ AQ.Station = (function () {
     VIEW.zoomed = zoomAmt > 0;
     if (zoomAmt <= 0) {
       VIEW.sx = cam.left(); VIEW.sy = cam.top(); VIEW.z = 1;
-      deferText = !!(AQ.Gfx && AQ.Gfx.active());
+      deferText = St.textLater();
       renderScene(ctx, game, cam.left(), cam.top(), 320, 180);
       deferText = false;
     } else {
@@ -350,10 +354,12 @@ AQ.Station = (function () {
   St.drawUI = function (ctx, game) {
     const P = game.player, sx = VIEW.sx, sy = VIEW.sy, z = VIEW.z;
     if (!VIEW.zoomed) {
-      if (AQ.Gfx && AQ.Gfx.active()) {                                   // (the tanks' words and the wall's count, held back from the world)
+      if (St.textLater()) {                                              // (the tanks' words and the wall's count, held back from the world)
         ctx.save(); ctx.translate(-sx, -sy);
         tanks.forEach((tk) => { if (tk.b && tk.x + 66 >= sx && tk.x - 66 <= sx + 320 && tk.y + 12 >= sy && tk.y - 62 <= sy + 180) tankText(ctx, tk, 0); });
         wallCount(ctx);
+        if (AQ.Cafe) { const c = AQ.Cafe.room(); if (c && c.x1 >= sx && c.x0 <= sx + 320) AQ.Cafe.drawSign(ctx); }
+        signWords(ctx, sx, 320);
         ctx.restore();
       }
       drawPrompt(ctx, P, sx, sy, 1);
@@ -478,6 +484,11 @@ AQ.Station = (function () {
     return out;
   }
 
+  // the wall signs: where, what (signs stay narrow: a long name squeezes)
+  const signs = () => (L.signs || []).map(([id, x, fl, col]) => ({ x, y: L.floors[fl] - (fl === 0 ? 66 : 72), text: AQ.t(`sign.${id}`), col }));
+  function signWords(ctx, left, vw) {
+    signs().forEach(({ x, y, text, col }) => { if (x + 40 >= left && x - 40 <= left + vw) F().draw(ctx, text, x, y, col, { align: 'center', shadow: false, max: 68, edge: false }); });
+  }
   function renderScene(ctx, game, left, top, vw, vh) {
     const t = AQ.Render.t, P = game.player;
     drawSpace(ctx, left, top, vw, vh);
@@ -490,6 +501,7 @@ AQ.Station = (function () {
     for (const x of [h.x + 120, h.x + h.w - 120]) { ctx.globalAlpha = 0.25 + 0.1 * Math.sin(t * 4 + x); ctx.fillStyle = '#9feff0'; ctx.fillRect(x - 6, h.y + h.h, 12, 3); ctx.globalAlpha *= 0.5; ctx.fillRect(x - 4, h.y + h.h + 3, 8, 4); }
     ctx.globalAlpha = 1;
     ctx.drawImage(canvas, 0, 0);
+    if (!deferText) signWords(ctx, left, vw);                            // (or later, over the world: St.drawUI)
     // warm pools of lamp light
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
     L.floors.forEach((fy, i) => {

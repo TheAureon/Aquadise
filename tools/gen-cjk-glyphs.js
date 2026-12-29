@@ -1,21 +1,23 @@
 #!/usr/bin/env node
 // Makes data/glyphs-cjk.js: the Japanese letters for the pixel font (kana, Japanese punctuation, the
-// JIS level-1 kanji and any other character the language files use), as 7x7 bitmaps taken from the
-// 8px Japanese face of Fusion Pixel Font (TakWolf; its Japanese glyphs come from the Misaki font by
-// Num Kadoma). SIL Open Font License 1.1: see assets/fonts/LICENSE-fusion-pixel.txt.
+// JIS level-1 kanji and any other character the language files use), as 11x11 bitmaps taken from the
+// 12px Japanese face of Fusion Pixel Font (TakWolf; its Japanese glyphs come from the Ark Pixel font).
+// SIL Open Font License 1.1: see assets/fonts/LICENSE-fusion-pixel.txt. The game draws them at the
+// text layer's finer resolution (2 of its pixels to one game pixel: src/font.js).
 //
 //   node tools/gen-cjk-glyphs.js <dir>
 //
-// <dir> is the folder with Fusion-Pixel-8px-Monospaced-Japanese.css and its .woff2 files (from the
+// <dir> is the folder with Fusion-Pixel-12px-Monospaced-Japanese.css and its .woff2 files (from the
 // Fusion Pixel Font release, or the npm package @vp-tw/cjk-web-fonts-fusion-pixel-font, under
-// dist/8px/monospaced/ja). Only needed to make the file again (to add letters); the game itself
+// dist/12px/monospaced/ja). Only needed to make the file again (to add letters); the game itself
 // never loads the font. Needs Playwright (see tools/check-game.js).
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http');
 const ROOT = path.join(__dirname, '..');
 const dir = process.argv[2];
-if (!dir || !fs.existsSync(path.join(dir, 'Fusion-Pixel-8px-Monospaced-Japanese.css'))) {
-  console.error('usage: node tools/gen-cjk-glyphs.js <folder with Fusion-Pixel-8px-Monospaced-Japanese.css>'); process.exit(1);
+const PX = 12, N = 11, C = 20;                 // font size, the glyph square kept, the scratch canvas
+if (!dir || !fs.existsSync(path.join(dir, 'Fusion-Pixel-12px-Monospaced-Japanese.css'))) {
+  console.error('usage: node tools/gen-cjk-glyphs.js <folder with Fusion-Pixel-12px-Monospaced-Japanese.css>'); process.exit(1);
 }
 function loadPlaywright() {
   try { return require('playwright'); } catch (e) { /* not local */ }
@@ -42,7 +44,7 @@ const list = [...chars].filter(isCJK).sort();
 (async () => {
   const server = http.createServer((q, s) => {
     const f = path.join(dir, decodeURIComponent(q.url.split('?')[0]).replace(/^\/+/, ''));
-    if (q.url === '/') { s.end('<!doctype html><link rel="stylesheet" href="Fusion-Pixel-8px-Monospaced-Japanese.css"><canvas id="c" width="14" height="14"></canvas>'); return; }
+    if (q.url === '/') { s.end('<!doctype html><link rel="stylesheet" href="Fusion-Pixel-12px-Monospaced-Japanese.css"><canvas id="c" width="${C}" height="${C}"></canvas>'); return; }
     if (!f.startsWith(path.resolve(dir)) || !fs.existsSync(f)) { s.statusCode = 404; s.end(); return; }
     s.setHeader('Content-Type', f.endsWith('.css') ? 'text/css' : 'font/woff2'); s.end(fs.readFileSync(f));
   });
@@ -51,29 +53,30 @@ const list = [...chars].filter(isCJK).sort();
   const browser = await loadPlaywright().chromium.launch();
   const page = await browser.newPage();
   await page.goto(`http://127.0.0.1:${port}/`);
-  const out = await page.evaluate(async (list) => {
-    const fam = '"Fusion Pixel 8px Monospaced Japanese"';
-    await document.fonts.load('8px ' + fam, list.join(''));
+  const out = await page.evaluate(async ([list, PX, C]) => {
+    const fam = `"Fusion Pixel ${PX}px Monospaced Japanese"`;
+    await document.fonts.load(PX + 'px ' + fam, list.join(''));
     const c = document.getElementById('c'), g = c.getContext('2d', { willReadFrequently: true });
     const res = {};
     for (const ch of list) {
-      g.clearRect(0, 0, 14, 14); g.fillStyle = '#000'; g.font = '8px ' + fam; g.textBaseline = 'top'; g.fillText(ch, 3, 3);
-      const d = g.getImageData(0, 0, 14, 14).data, rows = [];
-      for (let y = 0; y < 14; y++) { let v = 0; for (let x = 0; x < 14; x++) if (d[(y * 14 + x) * 4 + 3] > 127) v |= 1 << (13 - x); rows.push(v); }
+      g.clearRect(0, 0, C, C); g.fillStyle = '#000'; g.font = PX + 'px ' + fam; g.textBaseline = 'top'; g.fillText(ch, 4, 4);
+      const d = g.getImageData(0, 0, C, C).data, rows = [];
+      for (let y = 0; y < C; y++) { let v = 0; for (let x = 0; x < C; x++) if (d[(y * C + x) * 4 + 3] > 127) v |= 1 << (C - 1 - x); rows.push(v); }
       res[ch] = rows;
     }
     return res;
-  }, list);
+  }, [list, PX, C]);
   await browser.close(); server.close();
-  // where the glyphs fall: the box all of them share (the font draws each in a 7x7 square of its 8x8 cell)
+  // where the glyphs fall: the box all of them share (the font draws each in an 11x11 square of its 12x12 cell)
+  const bit = (v, x) => (v >> (C - 1 - x)) & 1;
   let top = 99, bot = -1, left = 99, right = -1;
-  for (const ch of list) (out[ch] || []).forEach((v, y) => { if (!v) return; top = Math.min(top, y); bot = Math.max(bot, y); for (let x = 0; x < 14; x++) if (v & (1 << (13 - x))) { left = Math.min(left, x); right = Math.max(right, x); } });
+  for (const ch of list) (out[ch] || []).forEach((v, y) => { if (!v) return; top = Math.min(top, y); bot = Math.max(bot, y); for (let x = 0; x < C; x++) if (bit(v, x)) { left = Math.min(left, x); right = Math.max(right, x); } });
   console.log(`glyph box: rows ${top}-${bot}, columns ${left}-${right}`);
-  // use the 7x7 square that holds the most ink (the odd symbol reaching the 8th row or column is cut)
+  // use the N x N square that holds the most ink (the odd symbol reaching past it is cut)
   let best = null;
-  for (let y0 = top; y0 <= Math.max(top, bot - 6); y0++) for (let x0 = left; x0 <= Math.max(left, right - 6); x0++) {
+  for (let y0 = top; y0 <= Math.max(top, bot - N + 1); y0++) for (let x0 = left; x0 <= Math.max(left, right - N + 1); x0++) {
     let ink = 0;
-    for (const ch of list) (out[ch] || []).slice(y0, y0 + 7).forEach((v) => { for (let x = x0; x < x0 + 7; x++) if (v & (1 << (13 - x))) ink++; });
+    for (const ch of list) (out[ch] || []).slice(y0, y0 + N).forEach((v) => { for (let x = x0; x < x0 + N; x++) ink += bit(v, x); });
     if (!best || ink > best.ink) best = { y0, x0, ink };
   }
   let cut = 0, body = '';
@@ -81,25 +84,27 @@ const list = [...chars].filter(isCJK).sort();
   for (const ch of list) {
     const r = out[ch];
     if (!r || r.every((v) => !v)) continue;                       // (not in the font: left out)
-    const rows = r.slice(best.y0, best.y0 + 7).map((v) => (v >> (13 - best.x0 - 6)) & 0x7f);
-    let total = 0; r.forEach((v) => { for (let x = 0; x < 14; x++) if (v & (1 << (13 - x))) total++; });
-    let kept = 0; rows.forEach((v) => { for (let x = 0; x < 7; x++) if (v & (1 << x)) kept++; });
+    const rows = r.slice(best.y0, best.y0 + N).map((v) => (v >> (C - best.x0 - N)) & ((1 << N) - 1));
+    let total = 0; r.forEach((v) => { for (let x = 0; x < C; x++) total += bit(v, x); });
+    let kept = 0; rows.forEach((v) => { for (let x = 0; x < N; x++) kept += (v >> x) & 1; });
     if (kept < total) cut++;
-    keep.push(ch); body += rows.map((v) => v.toString(16).padStart(2, '0')).join('');
+    keep.push(ch); body += rows.map((v) => v.toString(16).padStart(3, '0')).join('');
   }
   const wide = cut;
   const js = `// Japanese letters for the pixel font (made by tools/gen-cjk-glyphs.js; don't edit by hand).
-// From the 8px Japanese face of Fusion Pixel Font by TakWolf, whose Japanese glyphs come from the
-// Misaki font by Num Kadoma. SIL Open Font License 1.1: assets/fonts/LICENSE-fusion-pixel.txt.
-// chars: the characters, in order; rows: 7 rows of 7 pixels per character (2 hex digits a row, high
-// bit = left). src/font.js unpacks them; each draws 7 wide and 7 tall, sitting on the line.
+// From the 12px Japanese face of Fusion Pixel Font by TakWolf (its Japanese glyphs come from Ark Pixel
+// Font). SIL Open Font License 1.1: assets/fonts/LICENSE-fusion-pixel.txt.
+// chars: the characters, in order; rows: ${N} rows of ${N} pixels per character (3 hex digits a row,
+// high bit = left). src/font.js unpacks them; they are drawn at the text layer's 2x resolution, so
+// each is ${N / 2} game pixels square, on the line.
 var AQ = (typeof AQ !== 'undefined') ? AQ : {};
 AQ.data = AQ.data || {};
 AQ.data.glyphsCJK = {
+  size: ${N},
   chars: ${JSON.stringify(keep.join(''))},
   rows: '${body}'
 };
 `;
   fs.writeFileSync(path.join(ROOT, 'data/glyphs-cjk.js'), js);
-  console.log(`${keep.length} characters (${list.length - keep.length} not in the font) -> data/glyphs-cjk.js, ${Math.round(js.length / 1024)} KB${wide ? `; ${wide} touch the 8th row or column (cut)` : ''}`);
+  console.log(`${keep.length} characters (${list.length - keep.length} not in the font) -> data/glyphs-cjk.js, ${Math.round(js.length / 1024)} KB${wide ? `; ${wide} reach past the square (cut)` : ''}`);
 })();

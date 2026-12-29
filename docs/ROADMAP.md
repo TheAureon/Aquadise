@@ -191,3 +191,7 @@ kanji (7×7, generated from Fusion Pixel by `tools/gen-cjk-glyphs.js`), line wra
 (with the usual rule that 、。」 never start a line), all of the game's text in `data/lang/ja.js`
 (friendly, kana-heavy wording; polite for save messages), and a layout pass: a little more line
 spacing for Japanese in boxes that size themselves, and shorter wordings where text got squeezed.
+Then, on request: **text with twice the pixels.** The world is still drawn at 320×180; everything
+after it (HUD, menus, all text) goes on a layer with 2 canvas pixels per game pixel, so the Japanese
+letters are 11×11 (from Fusion Pixel 12px) and narrower, squeezed lines stay readable in every
+language, and the station's signs and labels are drawn with the interface.

@@ -130,7 +130,7 @@ AQ.Tips = (function () {
     const cur = T.cur;
     if (!cur || !fits(cur.tip, context(game))) { T.rect = null; return; }
     const w = Math.min(boxMax(game.state === 'aquarium' ? 'tank' : 'play'), Math.max(...cur.lines.map((l) => F().width(l))) + (cur.tip.icon ? 24 : 10) + 10);
-    const lh = F().pitch(cur.lines), h = Math.max(cur.lines.length * lh + 8, cur.tip.icon ? 20 : 0);
+    const h = Math.max(cur.lines.length * 7 + 8, cur.tip.icon ? 20 : 0);
     const x = game.state === 'aquarium' ? 8 : Math.round(160 - w / 2), y = game.state === 'aquarium' ? 145 - h - 3 : 16;
     T.rect = { x, y, w, h };
     const a = U.clamp(Math.min(cur.t * 6, (cur.life - cur.t) * 2), 0, 1);
@@ -139,7 +139,7 @@ AQ.Tips = (function () {
     g.fillStyle = 'rgba(255,233,168,0.25)'; g.fillRect(x, y + h - 1, w, 1);
     let tx = x + 5;
     if (cur.tip.icon) { drawIcon(g, cur.tip.icon, x + 10, y + h / 2); tx = x + 20; }
-    cur.lines.forEach((l, i) => F().draw(g, l, tx, y + 4 + i * lh, i === 0 ? '#fff6dc' : '#d8eef8', { shadow: false }));
+    cur.lines.forEach((l, i) => F().draw(g, l, tx, y + 4 + i * 7, i === 0 ? '#fff6dc' : '#d8eef8', { shadow: false }));
     // a small close mark (clicking the box also closes it)
     g.fillStyle = '#8aa4b8'; g.fillRect(x + w - 6, y + 3, 1, 1); g.fillRect(x + w - 4, y + 3, 1, 1); g.fillRect(x + w - 5, y + 4, 1, 1); g.fillRect(x + w - 6, y + 5, 1, 1); g.fillRect(x + w - 4, y + 5, 1, 1);
     g.restore();

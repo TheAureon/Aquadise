@@ -21,6 +21,13 @@ AQ.Cafe = (function () {
   const unlocked = () => AQ.data.decorations.filter((d) => d.unlock && AQ.State.unlocks && AQ.State.unlocks[d.id]).map((d) => d.id);
 
   // ---------------------------------------------------------------- drawing (building px, ctx translated)
+  // the sign's words (its board is drawn with the room)
+  CF.drawSign = function (ctx) {
+    const c = CF.room();
+    if (!c) return;
+    const S = L(), ceil = S.floors[c.floor + 1] + S.floorThick;
+    F().draw(ctx, AQ.t('sign.cafe'), c.counter, ceil + 6, '#ffc8a0', { align: 'center', shadow: false, max: 80, edge: false });
+  };
   CF.draw = function (ctx, left, vw) {
     const c = CF.room();
     if (!c || c.x1 < left || c.x0 > left + vw) return;
@@ -32,7 +39,7 @@ AQ.Cafe = (function () {
     // its sign, over the counter (drawn here: the room's wallpaper would cover a sign on the wall behind it)
     const label = AQ.t('sign.cafe'), sw = Math.min(F().width(label), 80) + 6, sx = c.counter, sy = ceil + 6;
     ctx.fillStyle = '#16283a'; ctx.fillRect(sx - sw / 2, sy - 2, sw, 9); ctx.fillStyle = '#ffc8a0'; ctx.fillRect(sx - sw / 2, sy - 2, sw, 1);
-    F().draw(ctx, label, sx, sy, '#ffc8a0', { align: 'center', shadow: false, max: 80 });
+    if (!(AQ.Station && AQ.Station.deferring())) CF.drawSign(ctx);   // (or after the world: St.drawUI)
     // a warm lamp over the counter and one over the shelves
     ctx.save(); ctx.globalCompositeOperation = 'lighter';
     for (const lx of [c.x0 + 60, c.counter]) {
