@@ -160,7 +160,7 @@ AQ.Dive = (function () {
     }
     if (!D.active() || game.state !== 'play' || game.scene !== 'world') return;
     const s = step(), lines = D.nice > 0 ? [D.niceText] : wrapPx(AQ.Keys.fill(s.text).toUpperCase(), PANEL.w - 8);
-    const h = 9 + lines.length * 7 + 15, r = { x: PANEL.x, y: PANEL.y, w: PANEL.w, h };
+    const h = 9 + lines.length * F().pitch(lines) + 15, r = { x: PANEL.x, y: PANEL.y, w: PANEL.w, h };
     D.panelRect = r; D.lines = lines;
     if (s.id === 'done') D.ui.push({ id: 'ok', x: r.x + r.w - 30, y: r.y + h - 13, w: 26, h: 10, label: AQ.t('ui.ok') });
     else {
@@ -187,7 +187,8 @@ AQ.Dive = (function () {
     g.fillStyle = '#7ef0c0'; g.fillRect(r.x, r.y, Math.round(r.w * s.step / (n - 1)), 1);           // progress along the top
     g.fillStyle = 'rgba(126,240,192,0.25)'; g.fillRect(r.x + Math.round(r.w * s.step / (n - 1)), r.y, r.w - Math.round(r.w * s.step / (n - 1)), 1);
     F().draw(g, step().id === 'done' ? AQ.t('dive.title') : AQ.t('dive.stepOf', { n: s.step + 1, total: n }), r.x + 4, r.y + 3, '#7ef0c0', { shadow: false, max: r.w - 8 });
-    D.lines.forEach((l, i) => F().draw(g, l, r.x + 4, r.y + 11 + i * 7, D.nice > 0 ? '#fff1b0' : '#e8f4ff', { shadow: false }));
+    const lh = F().pitch(D.lines);
+    D.lines.forEach((l, i) => F().draw(g, l, r.x + 4, r.y + 11 + i * lh, D.nice > 0 ? '#fff1b0' : '#e8f4ff', { shadow: false }));
     for (const b of D.ui) AQ.Aquarium.button(g, b, D.hover === b);
     g.restore();
   };

@@ -129,6 +129,9 @@ AQ.Font = (function () {
     return out;
   }
   const isWide = (ch) => WIDE.test(ch);
+  // line spacing for a block of lines: base, or one more when any line uses the taller kana/kanji glyphs
+  // (7-row glyphs at the usual 7 px pitch would touch); for boxes whose height follows their lines
+  const pitch = (texts, base = 7) => (texts.some((t) => WIDE.test(String(t))) ? base + 1 : base);
 
-  return { draw, width, drawnWidth, wrap, isWide, LINE, GH, has: known, unknown, watchFit: (fn) => { onFit = fn; } };
+  return { draw, width, drawnWidth, wrap, isWide, pitch, LINE, GH, has: known, unknown, watchFit: (fn) => { onFit = fn; } };
 })();

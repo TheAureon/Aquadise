@@ -18,7 +18,17 @@ if (!args.length) { console.log('Usage: node tools/lang-check.js <code> | --all'
 const codes = args[0] === '--all' ? fs.readdirSync(L.LANG_DIR).filter((f) => /\.js$/.test(f)).map((f) => f.slice(0, -3)).filter((c) => c !== 'en') : args;
 
 const en = L.readLang('en');
-const glyphs = (() => { const c = {}; vm.createContext(c); vm.runInContext(fs.readFileSync(path.join(L.ROOT, 'data/glyphs.js'), 'utf8'), c); return c.AQ.data.glyphs; })();
+const glyphs = (() => {
+  const c = {}; vm.createContext(c);
+  vm.runInContext(fs.readFileSync(path.join(L.ROOT, 'data/glyphs.js'), 'utf8'), c);
+  const g = Object.assign({}, c.AQ.data.glyphs);
+  const cjk = path.join(L.ROOT, 'data/glyphs-cjk.js');   // kana and kanji (made by tools/gen-cjk-glyphs.js)
+  if (fs.existsSync(cjk)) {
+    vm.runInContext(fs.readFileSync(cjk, 'utf8'), c);
+    for (const ch of (c.AQ.data.glyphsCJK || {}).chars || '') g[ch] = true;
+  }
+  return g;
+})();
 let bad = 0;
 if (!codes.length) console.log('No translations yet (only data/lang/en.js).');
 for (const code of codes) {
@@ -53,7 +63,7 @@ for (const code of codes) {
   list('Placeholders that do not match English', ph);
   list(`Plural forms (this language uses: ${forms.join(', ')})`, plural);
   list('Same as English (fine for names; otherwise untranslated?)', same, 15);
-  if (glyph.size) console.log(`Characters the font doesn't have yet (they show as boxes; add them to data/glyphs.js): ${[...glyph.keys()].join(' ')}`);
+  if (glyph.size) console.log(`Characters the font doesn't have yet (they show as boxes; add them to data/glyphs.js, or for kanji rerun tools/gen-cjk-glyphs.js): ${[...glyph.keys()].join(' ')}`);
   if (!missing.length && !extra.length && !ph.length && !plural.length) console.log('All good.');
   bad += extra.length + ph.length + plural.length;
 }

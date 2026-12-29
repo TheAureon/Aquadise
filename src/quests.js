@@ -361,13 +361,13 @@ AQ.Quests = (function () {
     } else if (md === 'intro') { const q = Q.current(); w = c.messageW; lines = wrapPx(say(`quest.${q.id}.intro`, q), w - 24).slice(0, 5); }
     else { const q = Q.current(); w = c.trackerW; lines = wrapPx(say(`quest.${q.id}`, q), w - 44).slice(0, 2); }
     const prog = md === 'track' ? Q.progress(Q.current()) : null;
-    const h = md === 'icon' ? 14 : Math.max(16, (md === 'track' || md === 'done' ? 4 : 11) + lines.length * 7 + (prog ? 7 : 0) + 3);
+    const lh = F().pitch(lines), h = md === 'icon' ? 14 : Math.max(16, (md === 'track' || md === 'done' ? 4 : 11) + lines.length * lh + (prog ? 7 : 0) + 3);
     let y = c.trackerY;
     const r = { x: X, y, w, h };
     // never under the tip box, a nudge or the guided dive's panel: below them instead
     for (const o of [AQ.Tips && AQ.Tips.rect, AQ.Nudges && AQ.Nudges.rect, AQ.Dive && AQ.Dive.panelRect]) if (o && overlaps(r, o)) r.y = Math.max(r.y, o.y + o.h + 3);
-    Q.rect = r; Q.lines = lines; Q.prog = prog;
-    Q.countAt = md === 'icon' ? { x: r.x + 7, y: r.y + 7 } : prog ? { x: r.x + 24, y: r.y + 7 + lines.length * 7 } : null;   // (where a progress spark flies to)
+    Q.rect = r; Q.lines = lines; Q.lh = lh; Q.prog = prog;
+    Q.countAt = md === 'icon' ? { x: r.x + 7, y: r.y + 7 } : prog ? { x: r.x + 24, y: r.y + 7 + lines.length * lh } : null;   // (where a progress spark flies to)
     Q.ui.push({ id: md === 'icon' ? 'expand' : md === 'track' ? 'collapse' : md === 'intro' ? 'introok' : 'doneok', x: r.x, y: r.y, w: r.w - (md === 'track' || md === 'intro' ? 13 : 0), h: r.h, body: true });
     if (md === 'track' || md === 'intro') Q.ui.push({ id: 'menu', x: r.x + r.w - 13, y: r.y, w: 13, h: 10, label: '...' });
     if (Q.menu && (md === 'track' || md === 'intro')) {
@@ -464,7 +464,7 @@ AQ.Quests = (function () {
       const TICK = [[0, 2], [1, 3], [2, 4], [3, 3], [4, 2], [5, 1], [6, 0]], k = cel.calm ? TICK.length : Math.floor(Math.min(1, Math.max(0, t - 0.1) / 0.3) * TICK.length);
       g.fillStyle = '#7ef0c0';
       for (let i = 0; i < k; i++) g.fillRect(r.x + 3 + TICK[i][0], r.y + 4 + TICK[i][1], 2, 2);
-      Q.lines.forEach((l, i) => F().draw(g, l, r.x + 14, r.y + 4 + i * 7, '#e8fbff', { shadow: false, max: r.w - 18 }));
+      Q.lines.forEach((l, i) => F().draw(g, l, r.x + 14, r.y + 4 + i * Q.lh, '#e8fbff', { shadow: false, max: r.w - 18 }));
       g.restore();
       return;
     }
@@ -477,13 +477,13 @@ AQ.Quests = (function () {
     radio(g, r.x + 8, r.y + 8);
     if (md === 'intro') {
       F().draw(g, AQ.t('quest.from', { station: AQ.t('quest.station') }), r.x + 18, r.y + 3, '#ffe9a8', { shadow: false, max: r.w - 34 });
-      Q.lines.forEach((l, i) => F().draw(g, l, r.x + 18, r.y + 11 + i * 7, '#e8fbff', { shadow: false }));
+      Q.lines.forEach((l, i) => F().draw(g, l, r.x + 18, r.y + 11 + i * Q.lh, '#e8fbff', { shadow: false }));
     } else {
       if (AQ.Badges && q) AQ.Badges.drawIcon(g, { id: q.id, icon: q.icon, group: 'first' }, r.x + r.w - 20, r.y + 8, true);
-      Q.lines.forEach((l, i) => F().draw(g, l, r.x + 18, r.y + 4 + i * 7, '#e8fbff', { shadow: false, max: r.w - 44 }));
+      Q.lines.forEach((l, i) => F().draw(g, l, r.x + 18, r.y + 4 + i * Q.lh, '#e8fbff', { shadow: false, max: r.w - 44 }));
       if (Q.prog) {
         const b = Q.bump ? Q.bump.t / 0.35 : 1, hop = Q.bump && !calm ? Math.round(Math.sin(Math.min(1, b * 1.4) * Math.PI) * 2) : 0;   // the count hops (REDUCE FLASHING: it just brightens)
-        F().draw(g, AQ.t(AQ.Lang.has(`quest.${q.id}.progress`, 'en') ? `quest.${q.id}.progress` : 'quest.progress', { n: Q.prog.n, target: Q.prog.target }), r.x + 18, r.y + 4 + Q.lines.length * 7 - hop, Q.bump ? '#fff6dc' : '#ffe9a8', { shadow: false, max: r.w - 44 });
+        F().draw(g, AQ.t(AQ.Lang.has(`quest.${q.id}.progress`, 'en') ? `quest.${q.id}.progress` : 'quest.progress', { n: Q.prog.n, target: Q.prog.target }), r.x + 18, r.y + 4 + Q.lines.length * Q.lh - hop, Q.bump ? '#fff6dc' : '#ffe9a8', { shadow: false, max: r.w - 44 });
       }
     }
     // the "..." button and its little menu

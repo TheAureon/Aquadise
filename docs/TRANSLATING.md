@@ -126,6 +126,7 @@ The pixel font is drawn letter by letter in `data/glyphs.js`. It has:
 ```
 A-Z  0-9  . , ! ? : ; - + / ( ) ' % < > [ ] = * # & ^ ~ "  ♥ ♂ ♀ ✦  Ä Ö Ü É  (and the space)
 А-Я Ё (the whole Cyrillic alphabet)  — « »
+Japanese: hiragana, katakana, about 3,000 kanji and full-width punctuation (、。「」！？（）・ー～)
 ```
 
 The Cyrillic letters that look like Latin ones (А В Е К М Н О Р С Т Х) share their glyphs; wide ones
@@ -139,8 +140,18 @@ both `lang-check` and `check-game` list which ones your language uses. To add a 
 fine, since each letter advances by its own width. A letter with an accent can have a 6th row on
 top: that row is the accent, drawn one pixel above the line (look at `Ä` and `É`).
 
-Languages with thousands of characters (Chinese, Japanese, Korean) would need a different, larger
-font. That's a bigger job than adding glyphs.
+**Japanese (and other CJK text)** uses a second, larger font: 7×7 glyphs in `data/glyphs-cjk.js`,
+made by `tools/gen-cjk-glyphs.js` from the 8-pixel Fusion Pixel font (SIL Open Font License,
+`assets/fonts/LICENSE-fusion-pixel.txt`). It holds every kana, the common kanji (JIS level 1) and
+any other kanji the language files use. **If you add a kanji that shows as a box, rerun it:**
+`node tools/gen-cjk-glyphs.js <folder with the font's .woff2>` (it needs Playwright; the font
+comes from the npm package `@vp-tw/cjk-web-fonts-fusion-pixel-font`, `dist/8px/monospaced/ja`).
+These glyphs are 8 pixels wide, so a Japanese character takes about as much room as two Latin
+letters. They are 2 pixels taller than the Latin capitals and share their bottom line: boxes whose
+size follows their lines (tips, messages, dialogs, tooltips) give Japanese lines one extra pixel
+(`AQ.Font.pitch`), and elsewhere Japanese lines sit close together. Text wraps between any two
+Japanese characters (no spaces needed), but never puts 、。」！？ at the start of a line.
+Chinese and Korean would need their own characters added the same way.
 
 **The title logo** has its own big letters (`AQ.data.logoGlyphs`, 5×7). It spells the game name
 (`game.name`) and only has A, Q, U, D, I, S and E. If you translate the game's name, its letters
@@ -151,7 +162,6 @@ contains words.
 
 - **Right-to-left languages** (Arabic, Hebrew, Persian...) are **not supported**. The game draws
   every line left to right, and the layout assumes it.
-- Languages that need a bigger font (see above).
 - Keyboard hints still name the keyboard keys ("X: FLIP").
 
 ## Checklist: adding new text to the game

@@ -183,3 +183,11 @@ fits German's longer words with the PSEUDO language and a German sample.
 **Russian (РУССКИЙ).** *(Done; added on request after H3.)* The Cyrillic alphabet in the pixel font
 (plus — « »), all of the game's text in `data/lang/ru.js` with Russian's four plural forms, and a
 layout pass with `check-game --squeeze`.
+
+## Extra: Japanese
+
+**Japanese (日本語).** *(Done; added on request after Russian.)* A second pixel font for kana and
+kanji (7×7, generated from Fusion Pixel by `tools/gen-cjk-glyphs.js`), line wrapping without spaces
+(with the usual rule that 、。」 never start a line), all of the game's text in `data/lang/ja.js`
+(friendly, kana-heavy wording; polite for save messages), and a layout pass: a little more line
+spacing for Japanese in boxes that size themselves, and shorter wordings where text got squeezed.

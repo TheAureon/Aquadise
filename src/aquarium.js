@@ -833,10 +833,10 @@ AQ.Aquarium = (function () {
     const btns = [{ id: 'd_ok', label: d.ok, w: Math.max(46, T(d.ok) + 8), h: 11, warn: !!d.warn, on: !d.warn }, { id: 'd_cancel', label: d.cancel, w: Math.max(46, T(d.cancel) + 8), h: 11 }];
     const bw = btns[0].w + btns[1].w + 6;
     const w = Math.min(300, Math.max(150, bw + 12, T(d.title) + 12, ...lines.map((l) => T(l[0]) + 12)));
-    const h = 14 + lines.length * 7 + 18, x = Math.round(160 - w / 2), y = Math.round(TANK.y + 8 + Math.max(0, (TANK.h - 8 - h) / 2 - 10));
+    const lh = F().pitch(lines.map((l) => l[0])), h = 14 + lines.length * lh + 18, x = Math.round(160 - w / 2), y = Math.round(TANK.y + 8 + Math.max(0, (TANK.h - 8 - h) / 2 - 10));
     let bx = Math.round(160 - bw / 2);
     btns.forEach((b) => { b.x = bx; b.y = y + h - 15; bx += b.w + 6; });
-    return { x, y, w, h, btns };
+    return { x, y, w, h, lh, btns };
   }
   function updateDialog(dt, game, tank) {
     const I = AQ.Input, m = I.mouse, L = dialogLayout();
@@ -856,7 +856,7 @@ AQ.Aquarium = (function () {
     AQ.Kit.rise(g);
     AQ.Kit.panel(g, { x: L.x, y: L.y, w: L.w, h: L.h }, { edge: d.warn ? '#ffb08a' : '#5fc6d9' });
     F().draw(g, d.title, 160, L.y + 4, d.warn ? '#ffcf8a' : '#ffe9a8', { align: 'center', shadow: false, max: L.w - 10 });
-    (d.lines || []).forEach(([t, c], i) => F().draw(g, t, 160, L.y + 13 + i * 7, c || '#cfe8ff', { align: 'center', shadow: false, max: L.w - 10 }));
+    (d.lines || []).forEach(([t, c], i) => F().draw(g, t, 160, L.y + 13 + i * L.lh, c || '#cfe8ff', { align: 'center', shadow: false, max: L.w - 10 }));
     L.btns.forEach((b) => button(g, b, A.dHover && A.dHover.id === b.id));
     AQ.Kit.leave(g);
   }
@@ -2059,11 +2059,12 @@ AQ.Aquarium = (function () {
     if (v.breeding && v.breeding.also) lines.push(['♥ ' + v.breeding.also.text, '#ffb0d0']);
     lines.push(nx ? [AQ.t('vibe.next', { n: nx.stars, name: nx.def.name.toUpperCase() }), '#ffe08a'] : [AQ.t('vibe.allUnlocked'), '#ffe08a']);
     if (best > v.stars) lines.push([AQ.t('vibe.best', { n: best }), '#8fb6cc']);
-    const w = Math.min(316, Math.max(120, ...lines.map((l) => F().width(l[0]))) + 10), h = 14 + lines.length * 7;   // (longer text squeezes)
+    const lh = F().pitch(lines.map((l) => l[0]));
+    const w = Math.min(316, Math.max(120, ...lines.map((l) => F().width(l[0]))) + 10), h = 14 + lines.length * lh;   // (longer text squeezes)
     const x = Math.max(2, Math.min(84, 318 - w)), y = 15;
     AQ.Kit.panel(g, { x, y, w: w, h: h }, { edge: '#5fc6d9' });
     F().draw(g, AQ.t('vibe.title', { n: v.stars }), x + 5, y + 4, '#ffe9a8', { shadow: false, max: w - 10 });
-    lines.forEach(([t, c], i) => F().draw(g, t, x + 5, y + 12 + i * 7, c, { shadow: false, max: w - 10 }));
+    lines.forEach(([t, c], i) => F().draw(g, t, x + 5, y + 12 + i * lh, c, { shadow: false, max: w - 10 }));
   }
 
   // the nursery's counter on the sand, bottom left: "14/40, 5 READY TO GRADUATE" (amber when full)
@@ -2080,10 +2081,11 @@ AQ.Aquarium = (function () {
     const growing = t.creatures.filter((e) => AQ.Breeding.isJuvenile(e, now)).length, grown = t.creatures.length - growing, eggs = (t.eggs || []).length;
     const T = AQ.t, lines = [[T('nursery.tip.about'), '#cfe8ff'], [T('nursery.tip.counts', { growing, grown, eggs: T('nursery.tip.eggs', { n: eggs }) }), '#ffd8e8'],
       N.full() ? [T('nursery.tip.full'), '#ffcf8a'] : [T('nursery.tip.room', { n: N.room() }), '#8ff0b0'], [T('nursery.tip.noStars'), '#8fb6cc']];
-    const w = Math.min(316, Math.max(...lines.map((l) => F().width(l[0]))) + 10), h = 14 + lines.length * 7, x = Math.max(2, Math.min(84, 318 - w)), y = 15;
+    const lh = F().pitch(lines.map((l) => l[0]));
+    const w = Math.min(316, Math.max(...lines.map((l) => F().width(l[0]))) + 10), h = 14 + lines.length * lh, x = Math.max(2, Math.min(84, 318 - w)), y = 15;
     AQ.Kit.panel(g, { x, y, w: w, h: h }, { edge: '#ffb0d0' });
     F().draw(g, AQ.t('nursery.tip.title', { n: N.occupancy(), total: N.capacity() }), x + 5, y + 4, '#ffe9a8', { shadow: false, max: w - 10 });
-    lines.forEach(([tx, c], i) => F().draw(g, tx, x + 5, y + 12 + i * 7, c, { shadow: false, max: w - 10 }));
+    lines.forEach(([tx, c], i) => F().draw(g, tx, x + 5, y + 12 + i * lh, c, { shadow: false, max: w - 10 }));
   }
   // a new egg or baby on its way to the nursery: a little sparkle by the parents, if you're watching their tank
   A.sparkleParents = function (tankId, uids) {
@@ -2114,11 +2116,12 @@ AQ.Aquarium = (function () {
       if (tg.length) lines.push([tg.map((t) => T(`tag.${t}`)).join(T('ui.commaSep')).toUpperCase(), '#8fb6cc']);
       lines.push([it.kind === 'plant' ? T('tank.item.stock', { n: it.count }) : T('tank.item.place'), '#cfe8ff']);
     }
-    const w = Math.min(316, Math.max(...lines.map((l) => F().width(l[0]))) + 8), h = lines.length * 7 + 5;
+    const lh = F().pitch(lines.map((l) => l[0]));
+    const w = Math.min(316, Math.max(...lines.map((l) => F().width(l[0]))) + 8), h = lines.length * lh + 5;
     const x = U.clamp(Math.round(it.x + it.w / 2 - w / 2), 2, 318 - w), y = TRAY_Y - h - 3;
     if (AQ.Tips && AQ.Tips.overlaps(x, y, w, h)) return;                   // a tutorial tip is there: step aside
     AQ.Kit.panel(g, { x, y, w: w, h: h }, { edge: '#5fc6d9' });
-    lines.forEach(([t, c], i) => F().draw(g, t, x + 4, y + 3 + i * 7, c, { shadow: false, max: w - 8 }));
+    lines.forEach(([t, c], i) => F().draw(g, t, x + 4, y + 3 + i * lh, c, { shadow: false, max: w - 8 }));
   }
 
   const button = (g, r, hover) => AQ.Kit.button(g, r, hover);   // the shared look (src/uikit.js)

@@ -40,8 +40,8 @@ AQ.Redo = (function () {
   };
   function layout() {
     const d = R.dialog, T = AQ.t, lines = [T('redo.q')].concat(d.away ? [T('redo.away1'), T('redo.away2')] : []);
-    const w = Math.min(300, Math.max(190, ...lines.map((l) => F().width(l) + 14))), h = 22 + lines.length * 7 + 30;
-    const x = Math.round(160 - w / 2), y = Math.round(90 - h / 2), ty = y + 14 + lines.length * 7 + 3;
+    const lh = F().pitch(lines), w = Math.min(300, Math.max(190, ...lines.map((l) => F().width(l) + 14))), h = 22 + lines.length * lh + 30;
+    const x = Math.round(160 - w / 2), y = Math.round(90 - h / 2), ty = y + 14 + lines.length * lh + 3;
     const tw = F().width(T('redo.tipsQ')), bx = Math.round(160 - (tw + 4 + 30 + 2 + 30) / 2) + tw + 4;
     const ui = [
       { id: 'tips_yes', x: bx, y: ty - 2, w: 30, h: 9, label: T('redo.yes'), on: d.tips },
@@ -49,7 +49,7 @@ AQ.Redo = (function () {
       { id: 'go', x: Math.round(160 - 64), y: y + h - 15, w: 62, h: 11, label: T('redo.go'), on: true },
       { id: 'cancel', x: Math.round(160 + 2), y: y + h - 15, w: 62, h: 11, label: T('ui.cancel') }
     ];
-    return { x, y, w, h, lines, ty, tx: bx - tw - 4, ui };
+    return { x, y, w, h, lines, lh, ty, tx: bx - tw - 4, ui };
   }
   // while the question is up it has the keyboard and mouse to itself (any screen); true = it used the frame
   R.update = function (game) {
@@ -81,7 +81,7 @@ AQ.Redo = (function () {
     AQ.Kit.rise(g);
     AQ.Kit.panel(g, { x: L.x, y: L.y, w: L.w, h: L.h }, { edge: '#7ef0c0' });
     F().draw(g, AQ.t('redo.title'), 160, L.y + 4, '#ffe9a8', { align: 'center', shadow: false, max: L.w - 10 });
-    L.lines.forEach((l, i) => F().draw(g, l, 160, L.y + 13 + i * 7, i ? '#9fd3ee' : '#e8fbff', { align: 'center', shadow: false, max: L.w - 10 }));
+    L.lines.forEach((l, i) => F().draw(g, l, 160, L.y + 13 + i * L.lh, i ? '#9fd3ee' : '#e8fbff', { align: 'center', shadow: false, max: L.w - 10 }));
     F().draw(g, AQ.t('redo.tipsQ'), L.tx, L.ty, '#cfe8ff', { shadow: false });
     L.ui.forEach((b) => AQ.Aquarium.button(g, b, R.hover === b));
     AQ.Kit.leave(g);
