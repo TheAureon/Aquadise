@@ -177,3 +177,9 @@ fits German's longer words with the PSEUDO language and a German sample.
   squeezes.
 - The Guide, the songs' names, docs and the README.
 - The game picks German automatically on a German browser.
+
+## Extra: Russian
+
+**Russian (РУССКИЙ).** *(Done; added on request after H3.)* The Cyrillic alphabet in the pixel font
+(plus — « »), all of the game's text in `data/lang/ru.js` with Russian's four plural forms, and a
+layout pass with `check-game --squeeze`.

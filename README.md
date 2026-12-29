@@ -1128,8 +1128,9 @@ before that), and pauses while the tab is hidden.
 
 ## Languages
 
-The game speaks **English** and **German** (DEUTSCH, `data/lang/de.js`: every text, informal "du",
-with German plural forms). Every text the player sees
+The game speaks **English**, **German** (DEUTSCH, `data/lang/de.js`: informal "du") and **Russian**
+(РУССКИЙ, `data/lang/ru.js`: informal "ты", with Russian's four plural forms; the pixel font has the
+whole Cyrillic alphabet). Every text the player sees
 comes from a language file in `data/lang/` (English: `data/lang/en.js`), looked up with `t()`
 (`src/lang.js`). A key missing in a language falls back to English. **SETTINGS > OPTIONS > LANGUAGE**
 picks the language (saved with your settings); by default the game uses the browser's language if

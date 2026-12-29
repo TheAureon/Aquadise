@@ -125,7 +125,12 @@ The pixel font is drawn letter by letter in `data/glyphs.js`. It has:
 
 ```
 A-Z  0-9  . , ! ? : ; - + / ( ) ' % < > [ ] = * # & ^ ~ "  ♥ ♂ ♀ ✦  Ä Ö Ü É  (and the space)
+А-Я Ё (the whole Cyrillic alphabet)  — « »
 ```
+
+The Cyrillic letters that look like Latin ones (А В Е К М Н О Р С Т Х) share their glyphs; wide ones
+(Д Ж Ш Щ Ю Ф) are 5 pixels, a few (И Ц Ъ Ы) 4. Other alphabets that use Cyrillic (Ukrainian Ї Є І,
+Serbian Ђ Ћ...) need just their extra letters.
 
 (ß needs no glyph: in capitals it becomes SS.) Any other character draws as a small box, and
 both `lang-check` and `check-game` list which ones your language uses. To add a letter (Ñ, Ç,
