@@ -1285,10 +1285,7 @@ AQ.Aquarium = (function () {
   function note(text, color = '#ffffff', life = 3) {
     A.notes = A.notes || [];
     // a long message wraps onto a second line (the notes stack under each other)
-    const words = text.toUpperCase().split(' '), lines = [];
-    let cur = '';
-    for (const w of words) { const t = cur ? cur + ' ' + w : w; if (cur && F().width(t) > 290) { lines.push(cur); cur = w; } else cur = t; }
-    if (cur) lines.push(cur);
+    const lines = F().wrap(text.toUpperCase(), 290);
     lines.forEach((l) => A.notes.push({ text: l, color, t: 0, life }));
     while (A.notes.length > 3) A.notes.shift();
   }

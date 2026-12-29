@@ -353,13 +353,8 @@ AQ.LogUI = (function () {
     return c;
   }
   L.silhouette = silhouette;
-  function wrap(text, max) {
-    const words = text.toUpperCase().split(' '), lines = [];
-    let cur = '';
-    for (const w of words) { if ((cur + ' ' + w).trim().length > max) { lines.push(cur); cur = w; } else cur = (cur + ' ' + w).trim(); }
-    if (cur) lines.push(cur);
-    return lines;
-  }
+  // (max: in letters of the 3x5 font, 4 px each)
+  const wrap = (text, max) => F().wrap(text.toUpperCase(), max * 4 - 1);
   L.wrap = wrap;
   const keyOf = (d) => d.spriteKey || ((d.is_plant ? 'plant.' : 'creature.') + d.id);
   // draw a sprite (or its silhouette) centred at (cx, cy), scaled to fit w x h; small sprites are

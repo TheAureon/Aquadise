@@ -113,12 +113,7 @@ AQ.Tips = (function () {
     AQ.Audio.play('tip_new');
     AQ.Save && AQ.Save.dirty();
   };
-  function wrapPx(text, px) {
-    const out = []; let cur = '';
-    for (const word of text.split(' ')) { const t = cur ? cur + ' ' + word : word; if (cur && F().width(t) > px) { out.push(cur); cur = word; } else cur = t; }
-    if (cur) out.push(cur);
-    return out;
-  }
+  const wrapPx = (text, px) => AQ.Font.wrap(text, px);   // (src/font.js: spaces, and between Japanese characters)
   // the widest the box gets: out in the world it's centred at the top, clear of the HUD's upgrade rows
   // on the left (and as much on the right, by the counter), however long their labels are
   function boxMax(where) { return where === 'tank' || !AQ.HUD.leftWidth ? cfg().maxWidth : Math.min(cfg().maxWidth, 320 - 2 * (AQ.HUD.leftWidth() + 3)); }

@@ -148,11 +148,7 @@ AQ.Dive = (function () {
   // ---------------------------------------------------------------- layout + drawing
   const F = () => AQ.Font;
   const PANEL = { x: 4, y: 56, w: 108 };
-  function wrapPx(text, px) {
-    const out = []; let cur = '';
-    for (const w of text.split(' ')) { const t = cur ? cur + ' ' + w : w; if (cur && F().width(t) > px) { out.push(cur); cur = w; } else cur = t; }
-    if (cur) out.push(cur); return out;
-  }
+  const wrapPx = (text, px) => AQ.Font.wrap(text, px);   // (src/font.js: spaces, and between Japanese characters)
   D.layout = function (game) {
     D.ui = []; D.panelRect = null;
     if (D.prompt) {

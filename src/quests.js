@@ -317,11 +317,7 @@ AQ.Quests = (function () {
 
   // ---------------------------------------------------------------- layout (game px)
   const X = 4, MENU_W = 96;
-  function wrapPx(text, px) {
-    const out = []; let cur = '';
-    for (const w of String(text).split(' ')) { const t = cur ? cur + ' ' + w : w; if (cur && F().width(t) > px) { out.push(cur); cur = w; } else cur = t; }
-    if (cur) out.push(cur); return out;
-  }
+  const wrapPx = (text, px) => AQ.Font.wrap(text, px);   // (src/font.js: spaces, and between Japanese characters)
   const vars = (q) => { const p = Q.progress(q) || { n: 0, target: targetOf(q) }; return { station: AQ.t('quest.station'), n: p.n, target: p.target, min: cfg().fillMin }; };
   const say = (key, q) => AQ.Keys.fill(AQ.t(key, vars(q))).toUpperCase();
   const overlaps = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;

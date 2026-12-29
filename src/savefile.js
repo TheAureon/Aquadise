@@ -613,11 +613,7 @@ AQ.SaveFile = (function () {
 
   // ---------------------------------------------------------------- panel input + drawing
   const BOX_W = 248;
-  function wrapPx(text, px) {
-    const out = []; let cur = '';
-    for (const w of text.split(' ')) { const t = cur ? cur + ' ' + w : w; if (cur && F().width(t) > px) { out.push(cur); cur = w; } else cur = t; }
-    if (cur) out.push(cur); return out;
-  }
+  const wrapPx = (text, px) => AQ.Font.wrap(text, px);   // (src/font.js: spaces, and between Japanese characters)
   function layout() {
     const p = SF.panel, n = p.buttons.length, bw = n === 1 ? 60 : n === 3 ? 74 : 92;
     const tx = (l) => (Array.isArray(l) ? AQ.t(l[0], l[1]) : AQ.t(l));
