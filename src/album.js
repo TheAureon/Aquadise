@@ -55,13 +55,15 @@ AQ.Album = (function () {
     const k = AQ.TUNING.photo.scale, c = document.createElement('canvas');
     c.width = im.naturalWidth * k; c.height = im.naturalHeight * k;
     const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(im, 0, 0, c.width, c.height);
+    const name = `Aquadise-${String(p.tank).replace(/[^a-z0-9]+/gi, '-')}-${dateOf(p)}.png`, host = AQ.Host && AQ.Host.canDownload();
     const run = () => c.toBlob((blob) => {
       if (!blob) return;
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Aquadise-${String(p.tank).replace(/[^a-z0-9]+/gi, '-')}-${dateOf(p)}.png`;
+      if (host) { AQ.Host.download(name, blob).then((r) => toast(r === 'saved' ? 'album.saved' : 'save.notShared')); return; }   // (a Claude artifact: the viewer confirms)
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
       document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
     }, 'image/png');
     if (AQ.SaveFile && AQ.SaveFile.inGesture) AQ.SaveFile.inGesture(run); else run();
-    toast('album.saved');
+    if (!host) toast('album.saved');
   }
   function setCover(p) {
     const c = load().covers;
@@ -80,18 +82,19 @@ AQ.Album = (function () {
   // the album's own backup: one file with every photo in it
   function backUp() {
     const text = JSON.stringify({ game: 'aquadise-photos', v: 1, photos: AL.photos(), covers: load().covers });
+    const d = new Date(), day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, host = AQ.Host && AQ.Host.canDownload();
     const run = () => {
+      if (host) { AQ.Host.download(`Aquadise-photos-${day}.json`, text).then((r) => (r === 'saved' ? toast('album.backedUp', { n: AL.count() }) : toast('save.notShared'))); return; }   // (a Claude artifact: a common file type, the viewer confirms)
       const a = document.createElement('a'), blob = new Blob([text], { type: 'application/octet-stream' });
-      const d = new Date();
-      a.href = URL.createObjectURL(blob); a.download = `Aquadise-photos-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.aquadise-photos`;
+      a.href = URL.createObjectURL(blob); a.download = `Aquadise-photos-${day}.aquadise-photos`;
       document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
     };
     if (AQ.SaveFile && AQ.SaveFile.inGesture) AQ.SaveFile.inGesture(run); else run();
-    toast('album.backedUp', { n: AL.count() });
+    if (!host) toast('album.backedUp', { n: AL.count() });
   }
   function restore() {
     const run = () => {
-      const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.aquadise-photos,application/json,application/octet-stream';
+      const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.aquadise-photos,.json,application/json,application/octet-stream';
       inp.onchange = () => {
         const f = inp.files && inp.files[0];
         if (!f) return;

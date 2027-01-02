@@ -20,6 +20,7 @@ AQ.SaveFile = (function () {
   const cfg = () => AQ.TUNING.saveFile;
   const pad = (n) => String(n).padStart(2, '0');
   const shownDate = (iso) => { const d = iso ? new Date(iso) : null; return d && !isNaN(d) ? AQ.Lang.date(d) : AQ.t('save.unknownDate'); };
+  SF.shownDate = shownDate;
   SF.open = () => !!SF.panel;
   // panels hold language keys; the text is looked up when drawn (title, lines: keys or [key, values])
   const message = (title, lines, buttons) => { SF.panel = { kind: 'msg', title, lines, buttons: buttons || [['ok', 'ui.ok']] }; };
@@ -126,7 +127,7 @@ AQ.SaveFile = (function () {
   // never clashes. A generic file type (application/octet-stream), so browsers keep the .aquadise ending
   // instead of adding .json or .txt.
   const stamp = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}`;
-  SF.fileName = (d) => `Aquadise-backup-${stamp(d)}.aquadise`;
+  SF.fileName = (d) => `Aquadise-backup-${stamp(d)}.${AQ.Host && AQ.Host.canDownload() ? 'json' : 'aquadise'}`;   // (a Claude artifact saves only common file types)
   SF.MIME = 'application/octet-stream';
   const touchy = () => !!(AQ.Touch && AQ.Touch.active()) || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
   // the backup's contents (it records itself as the last backup, so a restore keeps that date). The game's
@@ -155,6 +156,11 @@ AQ.SaveFile = (function () {
       AQ.Audio.play('menu_select');
     };
     const failed = () => message('save.backupFailed', ['save.backupFailed.1', 'save.backupFailed.2']);
+    // a Claude artifact: the host offers the file (the viewer confirms it)
+    if (AQ.Host && AQ.Host.canDownload()) {
+      AQ.Host.download(name, text).then((r) => (r === 'saved' ? done(false) : r === 'declined' ? message('save.notShared', ['host.declined.1']) : failed()));
+      return;
+    }
     // phones: the share sheet (Save to Files, Drive, a message...), when the browser can share files
     try {
       const file = typeof File === 'function' ? new File([text], name, { type: SF.MIME }) : null;
@@ -566,7 +572,7 @@ AQ.SaveFile = (function () {
       } else AQ.Aquarium.button(g, Object.assign({}, r, { on: lit && !r.warn }), lit);
     });
     // the plain explainer (and, with nothing saved yet, where to restore)
-    const hint = AQ.t(prog ? 'save.explain' : 'save.explainNew'), ty = SF.hubTextY || y + 93, room = y + HUB.h - 22 - ty;
+    const hint = AQ.t(prog ? (AQ.Host && AQ.Host.cloudOn() ? 'host.cloud.on' : 'save.explain') : 'save.explainNew'), ty = SF.hubTextY || y + 93, room = y + HUB.h - 22 - ty;
     const hl = wrapPx(hint.toUpperCase(), w - 24), hlh = hl.length * 8 <= room ? 8 : 7;
     hl.slice(0, Math.floor(room / hlh)).forEach((l, i) => F().draw(g, l, cx, ty + i * hlh, '#8aa4b8', { align: 'center', shadow: false }));
     g.fillStyle = '#1c3a52'; g.fillRect(x + 6, y + HUB.h - 20, w - 12, 1);
@@ -670,6 +676,7 @@ AQ.SaveFile = (function () {
     else if (pick === 'fresh') SF.panel = { kind: 'freshconfirm', title: 'save.fresh', lines: ['save.fresh.1', 'save.fresh.2'], buttons: [['freshyes', 'save.freshBtn'], ['back', 'ui.back']] };
     else if (pick === 'freshyes') { S().setAsideUnreadable(); SF.panel = null; }
     else if (pick === 'back') SF.openRecover();
+    else if (AQ.Host && AQ.Host.onPick(pick, p, game)) { /* the account's copy: LOAD IT / KEEP THIS ONE */ }
     else if (SF.onPick) SF.onPick(pick, p, game);                   // (later additions)
     return true;
   };

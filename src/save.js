@@ -140,6 +140,7 @@ AQ.Save = (function () {
       if (prev) { try { if (S.check(S.parse(prev)) === 'ok') store.setItem(backupKey(), prev); } catch (e) { /* unreadable: never copied over the backup */ } }
       store.setItem(key(), JSON.stringify(S.snapshot(game)));
       S.isDirty = false; S.lastSavedAt = new Date().toISOString();
+      if (AQ.Host) AQ.Host.saved();                                           // (a Claude artifact: the account's copy follows)
       if (S.failed) { S.failed = false; if (AQ.HUD) AQ.HUD.toast(AQ.t('save.worksAgain'), '#8ff0b0', 3); }
       return true;
     } catch (e) {

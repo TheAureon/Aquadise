@@ -1583,13 +1583,17 @@ AQ.Aquarium = (function () {
     if (kept === 'full') note(AQ.t('album.full', { max: AQ.TUNING.album.max }), '#ffcf8a', 5);
     const done = (ok) => {
       P.preview = shot.small; P.previewT = ok ? pcfg().previewSeconds : 0;
-      P.saved = ok ? 'saved' : 'failed';                              // shown as photo.saved / photo.couldNotSave
+      P.saved = ok === 'kept' ? 'kept' : ok ? 'saved' : 'failed';    // shown as photo.kept / photo.saved / photo.couldNotSave
       if (!ok) { P.previewT = pcfg().previewSeconds; }
       A.lastPhoto = { file, ok, w: shot.out.width, h: shot.out.height };
     };
+    // a Claude artifact: no download with every snap (each would ask); the album keeps it, and its
+    // SAVE PNG offers the file
+    if (AQ.Host && AQ.Host.inArtifact() && kept === 'kept') { done('kept'); return; }
     try {
       shot.out.toBlob((blob) => {
         if (!blob) { done(false); return; }
+        if (AQ.Host && AQ.Host.canDownload()) { AQ.Host.download(file, blob).then((r) => done(r === 'saved')); return; }   // (the album is full: the host offers the file)
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob); a.download = file;
         document.body.appendChild(a); a.click();
@@ -1622,7 +1626,7 @@ AQ.Aquarium = (function () {
       g.globalAlpha = Math.min(1, P.previewT * 3);
       g.fillStyle = '#0b1a2c'; g.fillRect(px - 2, py - 10, pw + 4, ph + 12);
       g.save(); g.imageSmoothingEnabled = true; g.drawImage(P.preview, px, py, pw, ph); g.restore();
-      F().draw(g, AQ.t(P.saved === 'failed' ? 'photo.couldNotSave' : 'photo.saved'), px + pw / 2, py - 8, P.saved === 'failed' ? '#ffb08a' : '#8ff0b0', { align: 'center' });
+      F().draw(g, AQ.t(P.saved === 'failed' ? 'photo.couldNotSave' : P.saved === 'kept' ? 'photo.kept' : 'photo.saved'), px + pw / 2, py - 8, P.saved === 'failed' ? '#ffb08a' : '#8ff0b0', { align: 'center' });
       g.globalAlpha = 1;
     }
     if (P.flash > 0) {

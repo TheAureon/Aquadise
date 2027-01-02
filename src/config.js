@@ -980,6 +980,14 @@ AQ.TUNING = {
   },
 
   save: { key: 'aquadise.save.v1', autosaveEvery: 10 },
+  // the game as a Claude artifact (src/host.js; nothing changes anywhere else)
+  host: { enabled: true,
+    cloud: true,                           // keep a copy of the save in the viewer's Claude account
+    pushEvery: 20,                         // the copy follows the browser's save at most this often (seconds), and when the page is hidden
+    readTimeoutMs: 10000,                  // no answer from the account this soon: this visit uses the browser only
+    sameWithinMs: 5000,                    // a copy this close to the browser's save counts as the same game (no question)
+    maxChars: 240000,                      // a save bigger than this isn't copied (a real one is a few KB; one copy holds 256 KB)
+    restoredKey: 'aquadise.cloudRestored' },   // (a note across the reload after a cleared browser took the copy)
   saveFile: { maxImportBytes: 5000000,    // RESTORE A BACKUP refuses files bigger than this (a normal save is a few KB)
     gestureWaitMs: 400,                    // a download / file picker waits this long for the click to finish (browsers need it)
     remindPlaySeconds: 3600,               // the backup reminder needs real progress: this much play...

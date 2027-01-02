@@ -62,6 +62,7 @@ AQ.Game = (function () {
     document.getElementById('loading').style.display = 'none';
     AQ.Title.open(G);
     if (AQ.SaveFile) { AQ.SaveFile.checkPersisted(); AQ.SaveFile.loadOneFile(); }   // is the save kept? which one backup file this browser remembers
+    if (AQ.Host) AQ.Host.start(G);              // as a Claude artifact: downloads, and the copy in the viewer's account (src/host.js)
     if (AQ.Save && AQ.Save.blocked && AQ.SaveFile) AQ.SaveFile.openRecover();   // the save couldn't be read: ask, never overwrite silently
     requestAnimationFrame(loop);
   };

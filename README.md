@@ -217,6 +217,17 @@ about 800 KB). Upload the zip as an HTML5 game (itch.io and similar), or put the
 host. It also works opened straight from disk. Run the build again after any change; `build/` is not
 kept in git. `node tools/check-game.js --build` checks every screen of the built file.
 
+**As a Claude artifact** (the built file published as a page on claude.ai), `src/host.js` uses what that
+page's host offers, and nothing changes anywhere else:
+- **Downloads:** the artifact's frame blocks ordinary downloads, so BACK UP MY GAME, the album's SAVE PNG
+  and its photo backup are offered through the host (the viewer confirms each). Backups are `.json` there
+  (RESTORE A BACKUP reads both). A photo snap goes into the album without a download each time.
+- **Cloud save:** a copy of the save in the viewer's own private space on their Claude account (nobody
+  else, not even the artifact's owner, can read it), following the browser's save at most every 20 s
+  and when the page is hidden. On opening, a newer copy (another device or browser) is offered: LOAD
+  IT or KEEP THIS ONE; a browser with no game at all (cleared, or a new device) takes it by itself.
+- The artifact declares `{ downloads: true, db: {}, user: {} }`. Tuning: `AQ.TUNING.host`.
+
 ## How it plays
 
 - **Title screen (home):** the world drifts by behind the logo. Continue, New Game (asks to
